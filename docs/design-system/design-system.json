@@ -1,0 +1,485 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-13T12:27:29Z"
+ },
+ "title": "Fix Appliance",
+ "namespace": "FixAppliance",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Appliances",
+  "Photography",
+  "Icons",
+  "Brands"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "fix-appliance-logo.png"
+   ],
+   "files": {
+    "fix-appliance-logo.png": {
+     "name": "fix-appliance-logo.png",
+     "blob": "fa434610d3070e31af0850967570e18d",
+     "size": 249892,
+     "type": "image/png"
+    }
+   }
+  },
+  "Appliances": {
+   "name": "Appliances",
+   "tile": "m",
+   "order": [
+    "cooktop.png",
+    "dishwasher.png",
+    "dryer.png",
+    "garbage-disposal.png",
+    "ice-maker.png",
+    "microwave.png",
+    "oven-range.png",
+    "refrigerator.png",
+    "washer.png"
+   ],
+   "files": {
+    "cooktop.png": {
+     "name": "cooktop.png",
+     "blob": "3548f8b6b7baee43768f5315c844cd20",
+     "size": 47580,
+     "type": "image/png"
+    },
+    "dishwasher.png": {
+     "name": "dishwasher.png",
+     "blob": "55957cef5159505033353cad1f62c0c8",
+     "size": 28427,
+     "type": "image/png"
+    },
+    "dryer.png": {
+     "name": "dryer.png",
+     "blob": "80e5f0f471731698368f36ee9a2b31ff",
+     "size": 50929,
+     "type": "image/png"
+    },
+    "garbage-disposal.png": {
+     "name": "garbage-disposal.png",
+     "blob": "d565c02da9d8f672a995653364e6b9ee",
+     "size": 42824,
+     "type": "image/png"
+    },
+    "ice-maker.png": {
+     "name": "ice-maker.png",
+     "blob": "65747623d197dded20ac0999f8a4b6c0",
+     "size": 42627,
+     "type": "image/png"
+    },
+    "microwave.png": {
+     "name": "microwave.png",
+     "blob": "b5283c87e727f75c0fe2d92411fc3870",
+     "size": 31908,
+     "type": "image/png"
+    },
+    "oven-range.png": {
+     "name": "oven-range.png",
+     "blob": "bb58c3eb0328a8ec09ef54cee564695e",
+     "size": 59376,
+     "type": "image/png"
+    },
+    "refrigerator.png": {
+     "name": "refrigerator.png",
+     "blob": "10ef085783ee8bb2937bd35c6ccc2422",
+     "size": 25186,
+     "type": "image/png"
+    },
+    "washer.png": {
+     "name": "washer.png",
+     "blob": "afcdadc04d1cc88556517028ad01aefd",
+     "size": 62369,
+     "type": "image/png"
+    }
+   }
+  },
+  "Photography": {
+   "name": "Photography",
+   "tile": "l",
+   "order": [
+    "about-kitchen.jpg",
+    "blog-dishwasher-loaded.jpg",
+    "blog-fridge-organized.jpg",
+    "blog-icebox-history.jpg",
+    "blog-loading-washer.jpg",
+    "hero-technician-washer.jpg",
+    "job-dishwasher-removed.jpg",
+    "job-tech-fridge-coils.jpg",
+    "job-tech-washer-checklist.jpg",
+    "job-washer-laundry.jpg",
+    "kitchen-stainless-suite.jpg",
+    "laundry-washer-dryer.jpg"
+   ],
+   "files": {
+    "about-kitchen.jpg": {
+     "name": "about-kitchen.jpg",
+     "blob": "9470914cd517faeb0f3b3bc5f7e3aa08",
+     "size": 220274,
+     "type": "image/jpeg"
+    },
+    "blog-dishwasher-loaded.jpg": {
+     "name": "blog-dishwasher-loaded.jpg",
+     "blob": "cb3d17fcd670f46f85967ee8d5c3570c",
+     "size": 20573,
+     "type": "image/jpeg"
+    },
+    "blog-fridge-organized.jpg": {
+     "name": "blog-fridge-organized.jpg",
+     "blob": "10c4c76c71fc8b4320a701affdcc70f4",
+     "size": 20278,
+     "type": "image/jpeg"
+    },
+    "blog-icebox-history.jpg": {
+     "name": "blog-icebox-history.jpg",
+     "blob": "58ef91dc974f389b5dd4394eb418b2cd",
+     "size": 25859,
+     "type": "image/jpeg"
+    },
+    "blog-loading-washer.jpg": {
+     "name": "blog-loading-washer.jpg",
+     "blob": "3f9fc0a1dfa6054427c21c8edbd84d2e",
+     "size": 19332,
+     "type": "image/jpeg"
+    },
+    "hero-technician-washer.jpg": {
+     "name": "hero-technician-washer.jpg",
+     "blob": "485bda352597cdd8ceaac841d020cd62",
+     "size": 204181,
+     "type": "image/jpeg"
+    },
+    "job-dishwasher-removed.jpg": {
+     "name": "job-dishwasher-removed.jpg",
+     "blob": "f3e6e46f0d255c942ab9347c23e85c32",
+     "size": 21099,
+     "type": "image/jpeg"
+    },
+    "job-tech-fridge-coils.jpg": {
+     "name": "job-tech-fridge-coils.jpg",
+     "blob": "5e6a225096678040c4a9f1afa5f549bc",
+     "size": 33955,
+     "type": "image/jpeg"
+    },
+    "job-tech-washer-checklist.jpg": {
+     "name": "job-tech-washer-checklist.jpg",
+     "blob": "c15b96baae0b040398adb00070cc9de1",
+     "size": 35627,
+     "type": "image/jpeg"
+    },
+    "job-washer-laundry.jpg": {
+     "name": "job-washer-laundry.jpg",
+     "blob": "65e8d484593ad100510d7a2e4e7d8554",
+     "size": 18512,
+     "type": "image/jpeg"
+    },
+    "kitchen-stainless-suite.jpg": {
+     "name": "kitchen-stainless-suite.jpg",
+     "blob": "d2a70dc13e11905fcea95e42ded7b777",
+     "size": 29465,
+     "type": "image/jpeg"
+    },
+    "laundry-washer-dryer.jpg": {
+     "name": "laundry-washer-dryer.jpg",
+     "blob": "299192ab9d87682682f1a5331c9e5e75",
+     "size": 14981,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "app-cooktop.svg",
+    "app-dishwasher.svg",
+    "app-disposal.svg",
+    "app-dryer.svg",
+    "app-icemaker.svg",
+    "app-microwave.svg",
+    "app-oven.svg",
+    "app-refrigerator.svg",
+    "app-washer.svg",
+    "arrow-right.svg",
+    "award.svg",
+    "badge-check.svg",
+    "bolt.svg",
+    "calendar.svg",
+    "check.svg",
+    "chevron-down.svg",
+    "chevron-right.svg",
+    "clock.svg",
+    "close.svg",
+    "document.svg",
+    "dollar.svg",
+    "home.svg",
+    "mail.svg",
+    "map-pin.svg",
+    "phone.svg",
+    "play.svg",
+    "shield-check.svg",
+    "star.svg",
+    "timer.svg",
+    "whatsapp.svg",
+    "wrench.svg"
+   ],
+   "files": {
+    "app-cooktop.svg": {
+     "name": "app-cooktop.svg",
+     "blob": "85697dd14a41e2673cd03096dd2cd84a",
+     "size": 366,
+     "type": "image/svg+xml"
+    },
+    "app-dishwasher.svg": {
+     "name": "app-dishwasher.svg",
+     "blob": "cf89d253b94719a9617602ed0e587bdb",
+     "size": 317,
+     "type": "image/svg+xml"
+    },
+    "app-disposal.svg": {
+     "name": "app-disposal.svg",
+     "blob": "15202d1939d34fea09cd9ad52d0466d1",
+     "size": 280,
+     "type": "image/svg+xml"
+    },
+    "app-dryer.svg": {
+     "name": "app-dryer.svg",
+     "blob": "1760382bceadc497e1c0cda991751450",
+     "size": 335,
+     "type": "image/svg+xml"
+    },
+    "app-icemaker.svg": {
+     "name": "app-icemaker.svg",
+     "blob": "7c536ade779ae7814b0ae584795f7f15",
+     "size": 277,
+     "type": "image/svg+xml"
+    },
+    "app-microwave.svg": {
+     "name": "app-microwave.svg",
+     "blob": "188a47f0e758f07b955738868a700538",
+     "size": 347,
+     "type": "image/svg+xml"
+    },
+    "app-oven.svg": {
+     "name": "app-oven.svg",
+     "blob": "c84bd3b57b3493e0d647b43e1147e9a4",
+     "size": 347,
+     "type": "image/svg+xml"
+    },
+    "app-refrigerator.svg": {
+     "name": "app-refrigerator.svg",
+     "blob": "c0a2c51eb1ce594ec8a99d8b1b277d2b",
+     "size": 291,
+     "type": "image/svg+xml"
+    },
+    "app-washer.svg": {
+     "name": "app-washer.svg",
+     "blob": "0ddd38a1877b63b672e846cc089d2d4d",
+     "size": 304,
+     "type": "image/svg+xml"
+    },
+    "arrow-right.svg": {
+     "name": "arrow-right.svg",
+     "blob": "58ee836559b8f3aad0068a165a6e96c5",
+     "size": 232,
+     "type": "image/svg+xml"
+    },
+    "award.svg": {
+     "name": "award.svg",
+     "blob": "09d8517a8be4998c2f026b2db200fc6b",
+     "size": 299,
+     "type": "image/svg+xml"
+    },
+    "badge-check.svg": {
+     "name": "badge-check.svg",
+     "blob": "77c5d8d55628197bff9f60989d8d262b",
+     "size": 261,
+     "type": "image/svg+xml"
+    },
+    "bolt.svg": {
+     "name": "bolt.svg",
+     "blob": "3c8cc2a7d6874476accd6c14bfada951",
+     "size": 245,
+     "type": "image/svg+xml"
+    },
+    "calendar.svg": {
+     "name": "calendar.svg",
+     "blob": "f3f4edf7ff8980d91fd27788b020e6d3",
+     "size": 314,
+     "type": "image/svg+xml"
+    },
+    "check.svg": {
+     "name": "check.svg",
+     "blob": "b02bd7f82569656b2623345d403893ee",
+     "size": 219,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "name": "chevron-down.svg",
+     "blob": "2ca2830729fb9e1044a619905174a8a1",
+     "size": 209,
+     "type": "image/svg+xml"
+    },
+    "chevron-right.svg": {
+     "name": "chevron-right.svg",
+     "blob": "fcf99d4a578f8890676b1ed8573d9d3a",
+     "size": 209,
+     "type": "image/svg+xml"
+    },
+    "clock.svg": {
+     "name": "clock.svg",
+     "blob": "fc4440fc0a0a5203d4cb44cea9dd901a",
+     "size": 240,
+     "type": "image/svg+xml"
+    },
+    "close.svg": {
+     "name": "close.svg",
+     "blob": "993457c52f11b160dc264bf0236889df",
+     "size": 229,
+     "type": "image/svg+xml"
+    },
+    "document.svg": {
+     "name": "document.svg",
+     "blob": "c5fd41b18563f2dabecae6e788b76abb",
+     "size": 276,
+     "type": "image/svg+xml"
+    },
+    "dollar.svg": {
+     "name": "dollar.svg",
+     "blob": "963d57ae036e0bc88505d81b486040ca",
+     "size": 311,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "name": "home.svg",
+     "blob": "cb834e06c1a90f04c41e0daf7a1a6e11",
+     "size": 283,
+     "type": "image/svg+xml"
+    },
+    "mail.svg": {
+     "name": "mail.svg",
+     "blob": "a6c2a4ca7dcb319d11f4d85e13028a9f",
+     "size": 270,
+     "type": "image/svg+xml"
+    },
+    "map-pin.svg": {
+     "name": "map-pin.svg",
+     "blob": "65c27477f5776c97a2d104beb6487857",
+     "size": 272,
+     "type": "image/svg+xml"
+    },
+    "phone.svg": {
+     "name": "phone.svg",
+     "blob": "59f0b044175082ed44acbb2b9d05fc06",
+     "size": 320,
+     "type": "image/svg+xml"
+    },
+    "play.svg": {
+     "name": "play.svg",
+     "blob": "90c3ffe047d64cd7f1b823f955bedc92",
+     "size": 142,
+     "type": "image/svg+xml"
+    },
+    "shield-check.svg": {
+     "name": "shield-check.svg",
+     "blob": "e7aa571c70c560d081a296bdb7200f43",
+     "size": 308,
+     "type": "image/svg+xml"
+    },
+    "star.svg": {
+     "name": "star.svg",
+     "blob": "25224cbd6f0724088acc3f3c97b2a921",
+     "size": 202,
+     "type": "image/svg+xml"
+    },
+    "timer.svg": {
+     "name": "timer.svg",
+     "blob": "9c63a801a6f158fe53598ce5a360c5f4",
+     "size": 267,
+     "type": "image/svg+xml"
+    },
+    "whatsapp.svg": {
+     "name": "whatsapp.svg",
+     "blob": "6287a414beb5b497b1c2385a35589e71",
+     "size": 550,
+     "type": "image/svg+xml"
+    },
+    "wrench.svg": {
+     "name": "wrench.svg",
+     "blob": "77cda87c261a27ae0cea99e04228f344",
+     "size": 297,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Brands": {
+   "name": "Brands",
+   "tile": "s",
+   "order": [
+    "amana.png",
+    "bosch.png",
+    "electrolux.png",
+    "ge.png",
+    "sub-zero.png",
+    "whirlpool.png"
+   ],
+   "files": {
+    "amana.png": {
+     "name": "amana.png",
+     "blob": "182c80d6f9d3f9dd2b9702dc3ab4fe71",
+     "size": 8096,
+     "type": "image/png"
+    },
+    "bosch.png": {
+     "name": "bosch.png",
+     "blob": "1d8eab5e9e5bc3c7eaba99c315ac8617",
+     "size": 9682,
+     "type": "image/png"
+    },
+    "electrolux.png": {
+     "name": "electrolux.png",
+     "blob": "d0e3492262adeca6cf8cb56e6c93082c",
+     "size": 9423,
+     "type": "image/png"
+    },
+    "ge.png": {
+     "name": "ge.png",
+     "blob": "9ed3728823c455c0fc2aab398960c41e",
+     "size": 9489,
+     "type": "image/png"
+    },
+    "sub-zero.png": {
+     "name": "sub-zero.png",
+     "blob": "1de494c3f76a982f2ca4d8bef5e50ddb",
+     "size": 10533,
+     "type": "image/png"
+    },
+    "whirlpool.png": {
+     "name": "whirlpool.png",
+     "blob": "c2fb7d6e9b1bcb5d7e1cfe98294181a3",
+     "size": 9155,
+     "type": "image/png"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Farid",
+  "at": "2026-10-14T10:25:00Z",
+  "via": "Claude",
+  "note": "Brand logo files renamed to match their artwork (they were swapped). Added GE; no Thermador logo is supplied."
+ }
+}

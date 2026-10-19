@@ -1,0 +1,6 @@
+node_modules/
+.next/
+agents/
+spec-kit/
+fix-appliance/
+*.tsbuildinfo

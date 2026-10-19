@@ -1,0 +1,5 @@
+{
+  "integration": "claude",
+  "script": "ps",
+  "feature_numbering": "sequential"
+}

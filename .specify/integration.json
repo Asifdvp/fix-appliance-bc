@@ -1,0 +1,5 @@
+{
+  "integration": "claude",
+  "script": "ps",
+  "installed_by": "manual"
+}

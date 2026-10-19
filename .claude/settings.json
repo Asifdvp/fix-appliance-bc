@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(curl -sf http://localhost:3000)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(npm run *)",
+      "Bash(node -e ' *)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(git push *)",
+      "Bash(npm uninstall *)",
+      "Bash(node -e 'for \\(const p of [\"tailwindcss\",\"next\",\"react\",\"typescript\"]\\) console.log\\(p, require\\(\"./node_modules/\"+p+\"/package.json\"\\).version\\)')",
+      "Bash(echo \"tsc exit: $?\")",
+      "Bash(npx next *)",
+      "PowerShell($c = @\\(\"$env:ProgramFiles\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\", \"${env:ProgramFiles\\(x86\\)}\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\", \"$env:LOCALAPPDATA\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\", \"${env:ProgramFiles\\(x86\\)}\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\", \"$env:ProgramFiles\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\"\\); $c | ? { Test-Path $_ })",
+      "PowerShell($out = \"$env:TEMP\\\\fa-shots\"; New-Item -ItemType Directory -Force $out | Out-Null; $prof = \"$env:TEMP\\\\fa-chrome-prof\"; & \"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\" --headless=new --disable-gpu --hide-scrollbars --no-first-run \"--user-data-dir=$prof\" --virtual-time-budget=6000 --window-size=375,7600 \"--screenshot=$out\\\\app-375.png\" \"http://localhost:3100/\" 2>&1 | Select-Object -Last 5; Start-Sleep -Seconds 1; Get-ChildItem $out | Select Name, Length)",
+      "PowerShell($p = \\(Get-NetTCPConnection -LocalPort 3100 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess | Select -Unique; foreach \\($id in $p\\) { Get-Process -Id $id | Select Id, ProcessName, Path; Stop-Process -Id $id -Force -Confirm:$false })",
+      "Read(//c/Users/AMUSTA~1/AppData/Local/Temp/claude/c--Users-amustafayev-Desktop-Private-Projects-fix-appliance-repair/7b3e9f80-945e-49d1-ba94-9f7e8d6a1d47/tasks/**)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(grep -o '\"message\":\"[^\"]\\\\{0,300\\\\}')",
+      "PowerShell($S = \"C:\\\\Users\\\\AMUSTA~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-amustafayev-Desktop-Private-Projects-fix-appliance-repair\\\\7b3e9f80-945e-49d1-ba94-9f7e8d6a1d47\\\\scratchpad\"; & \"$S\\\\pair.ps1\" -Dir \"$S\\\\shots\" -Left des375 -Right app375 -Out cmp375)",
+      "Bash(ls \"/c/Users/amustafayev/AppData/Local/Temp/claude/c--Users-amustafayev-Desktop-Private-Projects-fix-appliance-repair/7b3e9f80-945e-49d1-ba94-9f7e8d6a1d47/scratchpad/shots\" | sed 's/-[0-9]*\\\\.png//' | sort | uniq -c)",
+      "Read(//c/Users/amustafayev/AppData/Local/Temp/claude/c--Users-amustafayev-Desktop-Private-Projects-fix-appliance-repair/7b3e9f80-945e-49d1-ba94-9f7e8d6a1d47/scratchpad/shots/**)",
+      "Bash(powershell -NoProfile -Command '$p=\\(Get-NetTCPConnection -LocalPort 3100 -State Listen -EA SilentlyContinue\\).OwningProcess; if\\($p\\){Stop-Process -Id $p -Force}')",
+      "Bash(echo \"static weights:\")",
+      "Bash(curl -s -A 'Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/130 Safari/537.36' 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;800&display=swap')",
+      "Bash(curl -s -o /dev/null -w \"dev 3000: %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(grep -o \"Can't resolve[^\\\\\"]\\\\{0,80\\\\}\")"
+    ]
+  }
+}
