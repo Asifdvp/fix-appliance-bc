@@ -14,6 +14,7 @@ import {
 export const SERVICES: Service[] = [
   {
     slug: "refrigerator",
+    shortName: "Refrigerator",
     name: "Refrigerators",
     repairLabel: "Refrigerator Repair",
     bookingLabel: "Refrigerator",
@@ -27,6 +28,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "washer",
+    shortName: "Washer",
     name: "Washers",
     repairLabel: "Washer Repair",
     bookingLabel: "Washer",
@@ -40,6 +42,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "dryer",
+    shortName: "Dryer",
     name: "Dryers",
     repairLabel: "Dryer Repair",
     bookingLabel: "Dryer",
@@ -52,6 +55,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "oven",
+    shortName: "Oven",
     name: "Ovens & Ranges",
     repairLabel: "Oven & Range Repair",
     bookingLabel: "Oven & Range",
@@ -64,6 +68,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "dishwasher",
+    shortName: "Dishwasher",
     name: "Dishwashers",
     repairLabel: "Dishwasher Repair",
     bookingLabel: "Dishwasher",
@@ -76,6 +81,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "microwave",
+    shortName: "Microwave",
     name: "Microwaves",
     repairLabel: "Microwave Repair",
     bookingLabel: "Microwave",
@@ -88,6 +94,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "disposal",
+    shortName: "Disposal",
     name: "Garbage Disposals",
     repairLabel: "Garbage Disposal Repair",
     bookingLabel: "Garbage Disposal",
@@ -100,6 +107,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "cooktop",
+    shortName: "Cooktop",
     name: "Cooktops & Stoves",
     repairLabel: "Cooktop & Stove Repair",
     bookingLabel: "Cooktop & Stove",
@@ -112,6 +120,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "icemaker",
+    shortName: "Ice Maker",
     name: "Ice Makers",
     repairLabel: "Ice Maker Repair",
     bookingLabel: "Ice Maker",

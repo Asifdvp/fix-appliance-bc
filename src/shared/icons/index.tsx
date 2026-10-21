@@ -260,3 +260,22 @@ export const IceMakerIcon = stroke(
   </>,
   1.8,
 );
+
+// About page
+export const DocumentIcon = stroke(
+  <>
+    <path d="M6 2.8h8l4 4V21H6z" />
+    <path d="M14 2.8v4h4" />
+    <path d="M9 12h6" />
+    <path d="M9 16h6" />
+  </>,
+);
+export const WrenchIcon = stroke(
+  <path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6l-2.1 2.1-1.3-1.3-7.7 7.7a2 2 0 0 1-2.8-2.8l7.7-7.7-1.3-1.3L15.6 7.2z" />,
+);
+export const UserIcon = stroke(
+  <>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" />
+  </>,
+);

@@ -15,6 +15,8 @@ export type Service = {
   name: string;
   /** Menu / link label, e.g. "Refrigerator Repair" */
   repairLabel: string;
+  /** Word used in "View … Service", e.g. "Oven" */
+  shortName: string;
   /** Short label used by the booking chips, e.g. "Refrigerator" */
   bookingLabel: string;
   models: string;
@@ -72,7 +74,8 @@ export type PostCategory = "Maintenance checklist" | "Troubleshooting" | "Homeow
 
 export type Post = {
   slug: string;
-  category: PostCategory;
+  /** Known categories get their design colour; others use the brand tone. */
+  category: PostCategory | (string & {});
   cover: string;
   coverAlt: string;
   readTime: string;
@@ -90,4 +93,27 @@ export type MapPin = {
   town: string;
   /** Tailwind position classes inside the map panel */
   position: string;
+};
+
+export type ServiceProblem = { title: string; description: string };
+
+export type ServiceJob = {
+  title: string;
+  description: string;
+  town: string;
+  brand: string;
+  before: string;
+  after: string;
+};
+
+export type ServiceDetail = {
+  /** Display name used in headings, e.g. "Oven & Range" */
+  name: string;
+  aboutTitle: string;
+  intro: [string, string];
+  types: string[];
+  problems: ServiceProblem[];
+  jobs: ServiceJob[];
+  guides: Post[];
+  faqs: FaqItem[];
 };

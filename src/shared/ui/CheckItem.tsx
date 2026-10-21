@@ -19,6 +19,18 @@ export function CheckItem({ children, className }: { children: ReactNode; classN
   );
 }
 
+/** Solid brand disc with a white check (dark CheckList variant, comparison and commitment lists). */
+export function CheckDisc({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("flex size-5 shrink-0 items-center justify-center rounded-full bg-brand text-white", className)}
+    >
+      <CheckIcon className="size-3" strokeWidth={2.8} />
+    </span>
+  );
+}
+
 type StarsProps = {
   className?: string;
   /** Icon size utility, e.g. "size-3.5" */

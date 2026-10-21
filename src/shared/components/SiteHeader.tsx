@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BOOK_HREF, CONTACT, NAV_LINKS, ROUTES, SITE_NAME } from "@/constants";
+import { BOOK_HREF, CONTACT, ROUTES, SITE_NAME } from "@/constants";
 import { PhoneIcon } from "@/shared/icons";
 import { Button } from "@/shared/ui";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 import { ServicesMenu } from "./ServicesMenu";
 import { TopBar } from "./TopBar";
 
@@ -34,15 +35,7 @@ export function SiteHeader() {
             className="mr-auto ml-1 hidden items-center gap-5 text-sm font-semibold text-ink-700 lg:flex xl:ml-4 xl:gap-7"
           >
             <ServicesMenu />
-            {NAV_LINKS.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="border-b-2 border-transparent py-1.5 text-ink-700 hover:border-brand hover:text-brand"
-              >
-                {label}
-              </Link>
-            ))}
+            <NavLinks />
           </nav>
 
           <div className="flex items-center gap-3">

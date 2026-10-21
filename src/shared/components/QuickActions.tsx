@@ -18,7 +18,7 @@ export function ActionBar() {
         className={`${BAR_LINK} flex-[0.8_1_0] bg-surface-muted text-ink hover:text-ink`}
       >
         <PhoneIcon className="size-4.5 shrink-0" />
-        <span className="max-[380px]:sr-only">Call</span>
+        <span className="max-[359px]:sr-only">Call</span>
       </a>
       <a
         href={CONTACT.whatsappHref}

@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { ROUTES } from "@/constants";
+import { FAQS } from "@/content/faq";
+import BookCta from "@/sections/services/BookCta";
+import ServiceGrid from "@/sections/services/ServiceGrid";
+import WhyChooseUs from "@/sections/services/WhyChooseUs";
+import BrandStrip from "@/sections/shared/BrandStrip";
+import Faq from "@/sections/shared/Faq";
+import Reviews from "@/sections/shared/Reviews";
+import { PageHero } from "@/shared/components/PageHero";
+import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+
+// TODO(BACKLOG): canonical URL, OpenGraph and Service JSON-LD once the domain is known.
+export const metadata: Metadata = {
+  title: "Appliance Repair Services in Baltimore County",
+  description:
+    "Refrigerator, washer, dryer, oven, dishwasher, microwave, disposal, cooktop and ice maker repair in Baltimore County. Same-day service, upfront pricing, written warranty.",
+};
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero
+        crumbs={[{ label: "Home", href: ROUTES.home }, { label: "Services" }]}
+        rating
+        size="md"
+        title="Appliance Repair Services in Baltimore County"
+        trust={["Same-Day Service", "Licensed & Insured", "EPA 608 & 609 Certified", "90-Day to 1-Yr Warranty"]}
+        image="/images/photos/hero-technician-washer.jpg"
+        imageAlt="Appliance technician repairing a front-load washer"
+      />
+      <ServiceGrid />
+      <BrandStrip />
+      <WhyChooseUs />
+      <Reviews tone="subtle" />
+      <Faq items={FAQS} />
+      <BookCta />
+      <RevealOnScroll />
+    </>
+  );
+}

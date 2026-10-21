@@ -4,9 +4,15 @@ import { REVIEWS } from "@/content/reviews";
 import { Section, SectionHeader, Stars, TextLink } from "@/shared/ui";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 
-export default function Reviews() {
+export default function Reviews({ tone = "surface" }: { tone?: "surface" | "subtle" }) {
   return (
-    <Section id="reviews" aria-labelledby="reviews-title" containerClassName="flex flex-col gap-5 lg:gap-8" data-reveal>
+    <Section
+      id="reviews"
+      tone={tone}
+      aria-labelledby="reviews-title"
+      containerClassName="flex flex-col gap-5 lg:gap-8"
+      data-reveal
+    >
       <SectionHeader
         id="reviews-title"
         eyebrow="Customer reviews"

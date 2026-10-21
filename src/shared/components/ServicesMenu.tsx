@@ -1,15 +1,25 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ROUTES } from "@/constants";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon, ChevronDownIcon } from "@/shared/icons";
+import { cn } from "@/shared/lib/utils";
 
 /** Desktop "Services" link with a CSS-only two-column mega-menu (hover or keyboard focus). */
 export function ServicesMenu() {
+  const pathname = usePathname();
+  const current = pathname === ROUTES.services || pathname.startsWith(`${ROUTES.services}/`);
   return (
     <div className="group relative">
       <Link
         href={ROUTES.services}
-        className="flex items-center gap-1 border-b-2 border-transparent py-1.5 text-ink-700 hover:border-brand hover:text-brand"
+        aria-current={current ? "page" : undefined}
+        className={cn(
+          "flex items-center gap-1 border-b-2 py-1.5 hover:border-brand hover:text-brand",
+          current ? "border-brand text-brand" : "border-transparent text-ink-700",
+        )}
       >
         Services
         <ChevronDownIcon className="size-3 transition-transform duration-180 group-hover:rotate-180 group-focus-within:rotate-180" />

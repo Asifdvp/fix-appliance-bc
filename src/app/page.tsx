@@ -1,14 +1,15 @@
 ﻿import type { Metadata } from "next";
 import About from "@/sections/home/About";
-import BrandStrip from "@/sections/home/BrandStrip";
-import Faq from "@/sections/home/Faq";
+import BrandStrip from "@/sections/shared/BrandStrip";
+import Faq from "@/sections/shared/Faq";
 import Guides from "@/sections/home/Guides";
 import Hero from "@/sections/home/Hero";
 import Process from "@/sections/home/Process";
 import RecentJobs from "@/sections/home/RecentJobs";
-import Reviews from "@/sections/home/Reviews";
+import Reviews from "@/sections/shared/Reviews";
 import ServiceArea from "@/sections/home/ServiceArea";
 import Services from "@/sections/home/Services";
+import { FAQS } from "@/content/faq";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 
 // TODO(BACKLOG): full SEO metadata, canonical URL and JSON-LD once the domain is known.
@@ -30,7 +31,7 @@ export default function HomePage() {
       <Reviews />
       <ServiceArea />
       <Guides />
-      <Faq />
+      <Faq items={FAQS} />
       <RevealOnScroll />
     </>
   );
