@@ -1,13 +1,8 @@
 import Image from "next/image";
 import { TEAM } from "@/content/about";
 import { UserIcon } from "@/shared/icons";
+import { initials } from "@/shared/lib/utils";
 import { Section, SectionHeader } from "@/shared/ui";
-
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 
 export default function Team() {
   return (

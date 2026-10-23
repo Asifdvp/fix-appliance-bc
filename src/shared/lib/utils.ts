@@ -29,3 +29,10 @@ const twMerge = extendTailwindMerge({
 export function cn(...classes: (string | undefined | null | false)[]): string {
   return twMerge(classes.filter(Boolean).join(" "));
 }
+
+/** "Michael Carter" → "MC" (avatar placeholders). */
+export const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");

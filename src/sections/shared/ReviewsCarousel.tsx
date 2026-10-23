@@ -49,6 +49,8 @@ export function ReviewsCarousel({ children, count }: { children: ReactNode; coun
       <ul
         ref={trackRef}
         aria-label="Customer reviews"
+        // Focusable so keyboard users can scroll the strip with arrow keys (WCAG 2.1.1).
+        tabIndex={0}
         className="scrollbar-none -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-4 sm:contents"
       >
         {children}

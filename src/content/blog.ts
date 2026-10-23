@@ -1,13 +1,11 @@
 import type { BlogPost, BlogSection } from "@/types";
+import { TECHNICIANS } from "./team";
 
 // Content from the Blog design export (14 posts). Only "fridge-running-constantly" has a full custom article in the
 // design; the others use the design's generic three-part template until real articles are written (BACKLOG).
 
-export const BLOG_AUTHORS = {
-  mc: { name: "Michael Carter", role: "Master Technician" },
-  jw: { name: "James Whitaker", role: "Senior Technician" },
-  db: { name: "Daniel Brooks", role: "Laundry Specialist" },
-} as const;
+/** Blog bylines are our technicians. */
+export const BLOG_AUTHORS = TECHNICIANS;
 
 export const BLOG_POSTS: BlogPost[] = [
   {

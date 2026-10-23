@@ -5,8 +5,10 @@ import { cn } from "@/shared/lib/utils";
 
 type TocItem = { id: string; label: string };
 
-/** "In this guide" links; highlights the section currently being read (scroll-spy). */
-export function TocNav({ items }: { items: TocItem[] }) {
+type TocNavProps = { items: TocItem[]; title?: string };
+
+/** Section links ("In this guide"); highlights the section currently being read (scroll-spy). */
+export function TocNav({ items, title = "In this guide" }: TocNavProps) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,7 +37,7 @@ export function TocNav({ items }: { items: TocItem[] }) {
         id="toc-title"
         className="text-[13px] font-extrabold tracking-[0.8px] text-ink-500 uppercase lg:tracking-[0.6px]"
       >
-        In this guide
+        {title}
       </h2>
       <ol className="flex flex-col gap-1">
         {items.map(({ id, label }) => {

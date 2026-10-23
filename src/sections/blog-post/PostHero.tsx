@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES, SITE_NAME } from "@/constants";
 import { ChevronRightIcon } from "@/shared/icons";
+import { initials } from "@/shared/lib/utils";
 import { Badge, type BadgeTone } from "@/shared/ui";
 import type { BlogPost } from "@/types";
 
@@ -10,12 +11,6 @@ export const CATEGORY_TONE: Record<string, BadgeTone> = {
   Troubleshooting: "amber",
   "Homeowner Tips": "green",
 };
-
-export const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 
 /** Article opener: cover photo banner with badges, title (h1), excerpt and author/date/read-time row. */
 export default function PostHero({ post }: { post: BlogPost }) {

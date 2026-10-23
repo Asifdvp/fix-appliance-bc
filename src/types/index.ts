@@ -37,6 +37,70 @@ export type Brand = {
   displayHeight: number;
 };
 
+/** "built-in" = luxury/built-in lines, "everyday" = mainstream brands (design tiers). */
+export type BrandTier = "built-in" | "everyday";
+
+export type BrandProfile = {
+  slug: string;
+  name: string;
+  tier: BrandTier;
+  /** Card line, e.g. "Refrigerators · Washers · Dryers" */
+  products: string;
+  /** Service slugs this brand page links to, in display order */
+  appliances: string[];
+  lead: string;
+  logo?: Brand;
+};
+
+export type BrandProblem = {
+  title: string;
+  description: string;
+  fix: string;
+  sameDay: boolean;
+};
+
+/** Brand-page view of an appliance: headline issue + the six problems we fix most. */
+export type ApplianceProblems = {
+  /** Plural label, e.g. "Ovens & Ranges" */
+  label: string;
+  /** Singular badge label, e.g. "Oven & Range" */
+  singular: string;
+  issue: string;
+  issueDetail: string;
+  problems: BrandProblem[];
+};
+
+export type JobPhotoTag = "Before" | "During" | "After" | "Old Part" | "New Part";
+
+export type JobPhoto = { src: string; tag: JobPhotoTag; caption?: string };
+
+/** Technician / author (About team, blog bylines, job pages). */
+export type Technician = { name: string; role: string };
+
+/** A finished job: card fields plus the technician notes shown on its detail page. */
+export type JobLogEntry = {
+  slug: string;
+  title: string;
+  /** Service slug */
+  appliance: string;
+  /** Brand slug */
+  brand: string;
+  town: string;
+  date: string;
+  symptom: string;
+  /** Appliance type, e.g. "French-door refrigerator" */
+  model: string;
+  timeOnSite: string;
+  visit: "Same-day" | "Next-day";
+  technician: Technician;
+  problem: string;
+  diagnosis: string;
+  repair: string;
+  parts: string[];
+  /** Any number of tagged photos, in shooting order */
+  photos: JobPhoto[];
+};
+
 export type Job = {
   slug: string;
   town: string;
@@ -118,7 +182,7 @@ export type ServiceDetail = {
   faqs: FaqItem[];
 };
 
-export type BlogAuthor = { name: string; role: string };
+export type BlogAuthor = Technician;
 
 /** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
 export type BlogPost = Post & {
@@ -132,3 +196,7 @@ export type BlogSection = {
   list?: string[];
   tip?: string;
 };
+
+export type LegalSection = { heading: string; paragraphs: string[]; list?: string[] };
+
+export type LegalDocument = { title: string; updated: string; intro: string; sections: LegalSection[] };

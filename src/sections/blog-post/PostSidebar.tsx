@@ -3,7 +3,7 @@ import { CONTACT, ROUTES } from "@/constants";
 import { ArrowRightIcon, PhoneIcon } from "@/shared/icons";
 import type { BlogPost, BlogSection } from "@/types";
 import { sectionId } from "./PostArticle";
-import { TocNav } from "./TocNav";
+import { TocNav } from "@/shared/components/TocNav";
 
 type PostSidebarProps = { post: BlogPost; sections: BlogSection[] };
 
@@ -20,7 +20,7 @@ export default function PostSidebar({ post, sections }: PostSidebarProps) {
         <p className="text-[22px] leading-7 font-extrabold tracking-[-0.3px] text-white">
           Need {post.appliance.name.toLowerCase()} repair?
         </p>
-        <p className="text-sm leading-5.25 text-brand-100 lg:leading-5.5 lg:text-white">
+        <p className="text-sm leading-5.25 text-white lg:leading-5.5">
           Same-day service across Baltimore County. Upfront quote before any work begins.
         </p>
         <a

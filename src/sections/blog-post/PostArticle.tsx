@@ -1,7 +1,7 @@
 import { SITE_NAME } from "@/constants";
 import { CheckDisc } from "@/shared/ui";
 import type { BlogPost, BlogSection } from "@/types";
-import { initials } from "./PostHero";
+import { initials } from "@/shared/lib/utils";
 
 export const sectionId = (index: number) => `sec-${index + 1}`;
 

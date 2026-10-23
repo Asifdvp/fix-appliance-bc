@@ -36,6 +36,7 @@ export const ROUTES = {
   services: "/services",
   service: (slug: string) => `/services/${slug}`,
   brands: "/brands",
+  brand: (slug: string) => `/brands/${slug}`,
   about: "/about",
   jobs: "/jobs",
   job: (slug: string) => `/jobs/${slug}`,

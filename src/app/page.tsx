@@ -7,7 +7,7 @@ import Hero from "@/sections/home/Hero";
 import Process from "@/sections/home/Process";
 import RecentJobs from "@/sections/home/RecentJobs";
 import Reviews from "@/sections/shared/Reviews";
-import ServiceArea from "@/sections/home/ServiceArea";
+import ServiceArea from "@/sections/shared/ServiceArea";
 import Services from "@/sections/home/Services";
 import { FAQS } from "@/content/faq";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";

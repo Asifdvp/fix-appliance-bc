@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { RATING } from "@/constants";
 import { CheckIcon, ChevronRightIcon } from "@/shared/icons";
@@ -13,22 +14,35 @@ type PageHeroProps = {
   eyebrow?: string;
   /** Show the Google rating row in place of the eyebrow (design: Services hero). */
   rating?: boolean;
-  /** Desktop banner height: sm 360px (Service Detail), md 420px (Services), lg 440px (default). */
-  size?: "sm" | "md" | "lg";
+  /** Desktop banner height: sm 360px (Service Detail), base 400px (Brands), md 420px (Services), lg 440px (default). */
+  size?: "sm" | "base" | "md" | "lg";
   title: string;
   lead?: string;
   trust: string[];
   image: string;
   imageAlt: string;
+  /** Extra row under the trust list, e.g. phone-only Book/Call buttons (design: Brand). */
+  actions?: ReactNode;
 };
 
-const MIN_HEIGHT = { sm: "lg:min-h-90", md: "lg:min-h-105", lg: "lg:min-h-110" } as const;
+const MIN_HEIGHT = { sm: "lg:min-h-90", base: "" /* sm:min-h-100 */, md: "lg:min-h-105", lg: "lg:min-h-110" } as const;
 
 /**
  * Opener of every inner page (design: PageHero): dark photo banner with breadcrumb, eyebrow, the page `h1`,
  * lead paragraph and a trust row. Phones use a vertical scrim; desktop keeps the subject visible on the right.
  */
-export function PageHero({ crumbs, eyebrow, rating, size = "lg", title, lead, trust, image, imageAlt }: PageHeroProps) {
+export function PageHero({
+  crumbs,
+  eyebrow,
+  rating,
+  size = "lg",
+  title,
+  lead,
+  trust,
+  image,
+  imageAlt,
+  actions,
+}: PageHeroProps) {
   return (
     <section
       aria-labelledby="page-title"
@@ -119,6 +133,7 @@ export function PageHero({ crumbs, eyebrow, rating, size = "lg", title, lead, tr
               </li>
             ))}
           </ul>
+          {actions}
         </div>
       </div>
     </section>

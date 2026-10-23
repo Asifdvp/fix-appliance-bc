@@ -146,6 +146,13 @@ export const ClockIcon = stroke(
     <path d="M12 7.5V12l3 2" />
   </>,
 );
+export const MailIcon = stroke(
+  <>
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m4 7 8 6 8-6" />
+  </>,
+);
+export const SendIcon = stroke(<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" />);
 export const BoltIcon = stroke(<path d="M13.5 2.5L5 13.8h5.5L9.8 21.5 18.5 10h-5.5l.5-7.5Z" />);
 
 export const PlayIcon = solid(<path d="M8 5.2l11 6.8-11 6.8V5.2Z" />);

@@ -12,9 +12,7 @@ export default function BookCta() {
         >
           Appliance acting up? Get it fixed today.
         </h2>
-        <p className="text-[15px] leading-5.5 text-brand-100">
-          Same-day service across Baltimore County. {HOURS.short}.
-        </p>
+        <p className="text-[15px] leading-5.5 text-white">Same-day service across Baltimore County. {HOURS.short}.</p>
         <div className="flex gap-2.5 pt-1 sm:max-w-120">
           <a
             href={BOOK_HREF}
