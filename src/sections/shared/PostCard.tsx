@@ -5,15 +5,26 @@ import { ArrowRightIcon, ClockIcon } from "@/shared/icons";
 import { Badge, type BadgeTone } from "@/shared/ui";
 import type { Post } from "@/types";
 
-/** Fixed category colours (design: Badge). Any other category uses the brand tone. */
+/** Fixed category colours (design: Badge), matched case-insensitively. Any other category uses the brand tone. */
 const CATEGORY_TONES: Record<string, BadgeTone> = {
-  "Maintenance checklist": "brand",
-  Troubleshooting: "amber",
-  "Homeowner tips": "green",
+  "maintenance checklist": "brand",
+  maintenance: "brand",
+  troubleshooting: "amber",
+  "homeowner tips": "green",
+};
+
+type PostCardProps = {
+  post: Post;
+  /** Override the category colour (service pages use brand for every guide). */
+  tone?: BadgeTone;
+  /** Optional second badge with the appliance name (Blog listing). */
+  appliance?: string;
+  /** Load the cover eagerly (first row above the fold). */
+  priority?: boolean;
 };
 
 /** Article teaser (design: BlogCard); the whole card is the link to the post. */
-export function PostCard({ post, tone }: { post: Post; tone?: BadgeTone }) {
+export function PostCard({ post, tone, appliance, priority = false }: PostCardProps) {
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-mobile-card bg-surface shadow-card transition-all duration-180 lg:rounded-card lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover">
       <div className="relative h-50 bg-surface-muted">
@@ -22,14 +33,22 @@ export function PostCard({ post, tone }: { post: Post; tone?: BadgeTone }) {
           alt={post.coverAlt}
           fill
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          priority={priority}
           className="object-cover"
         />
-        <Badge
-          tone={tone ?? CATEGORY_TONES[post.category] ?? "brand"}
-          className="absolute top-3.5 left-3.5 px-2.5 py-1 lg:top-4 lg:left-4 lg:tracking-[0.4px]"
-        >
-          {post.category}
-        </Badge>
+        <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 lg:top-4 lg:left-4">
+          <Badge
+            tone={tone ?? CATEGORY_TONES[post.category.toLowerCase()] ?? "brand"}
+            className="px-2.5 py-1 lg:tracking-[0.4px]"
+          >
+            {post.category}
+          </Badge>
+          {appliance && (
+            <Badge tone="ink" className="bg-ink/85 px-2.5 py-1 lg:bg-ink lg:tracking-[0.4px]">
+              {appliance}
+            </Badge>
+          )}
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 px-5 pt-4.5 pb-5.5 lg:gap-2.5 lg:p-6">
         <p className="inline-flex items-center gap-1.25 text-[13px] text-ink-500 lg:font-semibold">

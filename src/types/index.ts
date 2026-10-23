@@ -117,3 +117,18 @@ export type ServiceDetail = {
   guides: Post[];
   faqs: FaqItem[];
 };
+
+export type BlogAuthor = { name: string; role: string };
+
+/** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
+export type BlogPost = Post & {
+  appliance: { slug: string; name: string };
+  author: BlogAuthor;
+};
+
+export type BlogSection = {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  tip?: string;
+};

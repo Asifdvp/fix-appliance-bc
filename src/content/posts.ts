@@ -2,9 +2,9 @@ import type { Post } from "@/types";
 
 export const LATEST_POSTS: Post[] = [
   {
-    slug: "seasonal-appliance-maintenance-checklist",
+    slug: "seasonal-maintenance-checklist",
     category: "Maintenance checklist",
-    cover: "/images/blog/seasonal-maintenance-checklist.jpg",
+    cover: "/images/blog/home-seasonal-maintenance.jpg",
     coverAlt: "Technician working through a seasonal appliance maintenance checklist",
     readTime: "5 min read",
     date: "Oct 12, 2024",
@@ -13,9 +13,9 @@ export const LATEST_POSTS: Post[] = [
       "Prevent costly emergency breakdowns with this comprehensive seasonal checklist covering your washer, dryer, refrigerator, and range.",
   },
   {
-    slug: "refrigerator-running-constantly",
+    slug: "fridge-running-constantly",
     category: "Troubleshooting",
-    cover: "/images/blog/refrigerator-running-constantly.jpg",
+    cover: "/images/blog/home-fridge-running.jpg",
     coverAlt: "Technician checking refrigerator condenser coils",
     readTime: "4 min read",
     date: "Nov 04, 2024",
@@ -26,7 +26,7 @@ export const LATEST_POSTS: Post[] = [
   {
     slug: "extend-appliance-lifespan",
     category: "Homeowner tips",
-    cover: "/images/blog/extend-appliance-lifespan.jpg",
+    cover: "/images/blog/home-kitchen-appliances.jpg",
     coverAlt: "Bright kitchen with stainless steel appliances",
     readTime: "6 min read",
     date: "Dec 18, 2024",

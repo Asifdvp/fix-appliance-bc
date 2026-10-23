@@ -1,5 +1,6 @@
 <!--
 Sync Impact Report
+- 1.1.0 (2026-10-20): Principle VII — added `sections/shared/` for blocks reused across pages.
 - Version change: template → 1.0.0
 - Added principles: I–VII (all new)
 - Added sections: Technology Constraints, Development Workflow
@@ -63,7 +64,8 @@ The site sells one thing: a booked repair visit. Every page builds trust and the
 
 - Folder conventions: `app/` (routes), `sections/<page>/` (page sections), `shared/ui` (primitives),
   `shared/components` (site chrome), `shared/icons`, `shared/lib`, `content/`, `constants/`, `types/`.
-- Sections never import from other sections — only from `shared/`, `content/`, `constants/`.
+- Page sections never import from another page's sections — only from `sections/shared/` (blocks reused on several
+  pages, e.g. Reviews, FAQ), `shared/`, `content/`, `constants/`.
 - Named exports for shared components; default exports for routes. `cn()` for conditional classes.
 - Prefer composition over configuration; no abstraction until it has two real call sites.
 
@@ -89,4 +91,4 @@ This constitution supersedes ad-hoc preferences. Amendments require updating thi
 (MAJOR: principle removed/redefined; MINOR: principle or section added; PATCH: wording) and noting the change in
 the Sync Impact Report. Every plan must pass the Constitution Check before implementation.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-10-16
+**Version**: 1.1.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-10-20
