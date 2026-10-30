@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: `Call ${CONTACT.phone} or message us on WhatsApp. Open ${HOURS.long}. Questions, feedback or a concern about a past repair? We read every message.`,
 };
 
+
 export default function ContactPage() {
   return (
     <>
