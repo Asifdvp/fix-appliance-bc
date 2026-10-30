@@ -1,3 +1,4 @@
+import { WARRANTY } from "@/constants";
 import { SERVICES } from "@/content/services";
 import { ServiceCard } from "@/sections/shared/ServiceCard";
 import { CheckIcon } from "@/shared/icons";
@@ -8,12 +9,12 @@ export default function Services() {
     <Section id="services" padding="py-12 lg:py-10" containerClassName="flex flex-col gap-7 lg:gap-12" data-reveal>
       <SectionHeader
         eyebrow="Comprehensive home appliance repair"
-        title="Select Your Appliance for Fast Repair"
-        description="Factory-trained diagnostic service and genuine parts for all residential kitchen and laundry appliances."
+        title="Select Your Appliance to Book a Repair"
+        description="Professional diagnosis, a clear quote and suitable replacement parts for residential kitchen and laundry appliances."
         action={
           <span className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1.5 text-sm leading-4.5 font-semibold text-success-ink shadow-[inset_0_0_0_1px_var(--color-success-ring)] lg:gap-1.5 lg:text-[13px] lg:text-success">
             <CheckIcon className="size-3.25" strokeWidth={2.4} />
-            90-Day Parts &amp; Labor Warranty
+            {WARRANTY.title}
           </span>
         }
       />

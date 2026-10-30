@@ -1,9 +1,11 @@
 import type { NavLink } from "@/types";
 
-export const SITE_NAME = "Fix Appliance";
+export const SITE_NAME = "Fix Appliance Baltimore County";
+/** Two-line wordmark beside the logo (footer). */
+export const WORDMARK = { name: "Fix Appliance", region: "Baltimore County" } as const;
 export const SITE_REGION = "Baltimore County";
 export const SITE_DESCRIPTION =
-  "Fast, honest, and affordable appliance repair in Reisterstown, Owings Mills, and surrounding Baltimore County areas.";
+  "Locally owned appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Honest diagnosis, upfront quotes and same-day appointments when available.";
 
 /** TODO(BACKLOG): production domain — used later for canonical URLs, sitemap and JSON-LD. */
 export const SITE_URL = "http://localhost:3000";
@@ -12,9 +14,9 @@ export const CONTACT = {
   phone: "(443) 707-6173",
   phoneHref: "tel:+14437076173",
   whatsappHref: "https://wa.me/14437076173",
-  email: "info@fixappliance.com",
-  emailHref: "mailto:info@fixappliance.com",
+  // TODO(BACKLOG): add email / emailHref once the company confirms an active address.
   town: "Reisterstown, MD",
+  townLong: "Reisterstown, Maryland",
 } as const;
 
 export const HOURS = {
@@ -22,11 +24,37 @@ export const HOURS = {
   long: "Mon – Sun: 8:00 AM – 8:00 PM",
 } as const;
 
-export const AREA_LINE = "Proudly Serving Baltimore County & Surrounding Areas";
+/** Top bar (short) and service-area heading (full county list). */
+export const AREA_SHORT = "Proudly Serving Baltimore County & Surrounding Counties";
+export const AREA_LINE = "Proudly Serving Baltimore, Carroll, Harford, Howard & Anne Arundel Counties";
 
+/** Counties we serve (client brief, 2026-10-30). */
+export const SERVICE_COUNTIES = [
+  "Baltimore County",
+  "Carroll County",
+  "Harford County",
+  "Howard County",
+  "Anne Arundel County",
+] as const;
+
+/** One warranty statement for the whole site (client email, 2026-10-30). */
+export const WARRANTY = {
+  title: "90-Day to 1-Year Warranty",
+  terms:
+    "Our warranty ranges from 90 days to 1 year, depending on the type of repair and the appliance brand. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+} as const;
+
+/** Service call / diagnostic fee — fully applied toward the repair when the customer approves it. */
+export const DIAGNOSTIC_FEE = "$79";
+
+/** Safety guidance for a suspected gas leak — never treated as a regular booking. */
+export const GAS_LEAK_NOTICE =
+  "Smell gas? Leave the home right away and call your gas utility or 911 from outside. Do not use light switches, phones or appliances near the leak.";
+
+/** Google Business Profile figures, confirmed by the client (2026-10-30). */
 export const RATING = {
   value: "5.0",
-  count: "115+",
+  count: "167",
   source: "Google Reviews",
 } as const;
 
@@ -72,5 +100,5 @@ export const SOCIAL_LINKS = [
   { label: "X", href: "#", icon: "x" },
 ] as const;
 
-/** TODO(BACKLOG): link to the Google reviews page once the profile URL is known. */
-export const REVIEWS_HREF = "#";
+/** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
+export const REVIEWS_HREF = "";

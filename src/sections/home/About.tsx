@@ -29,16 +29,16 @@ export default function About() {
           aria-hidden="true"
         />
         <figcaption className="absolute inset-x-5 bottom-4.5 flex flex-col gap-1 text-white lg:gap-0.5">
-          <span className="text-[19px] font-extrabold lg:text-lg">Real Repairs. Real People.</span>
+          <span className="text-[19px] font-extrabold lg:text-lg">Local, Owner-Operated Service</span>
           <span className="text-sm leading-4.5 text-line lg:text-[13px] lg:font-medium lg:text-white/85">
-            See how we help Baltimore County homeowners every day.
+            Honest repairs for homeowners across central Maryland.
           </span>
         </figcaption>
       </figure>
 
       <div className="flex flex-col gap-7 lg:gap-5">
         <div className="flex flex-col gap-3 lg:gap-5">
-          <Eyebrow>About Fix Appliance</Eyebrow>
+          <Eyebrow>About us</Eyebrow>
           <h2
             id="about-title"
             className="text-[28px] leading-8.25 font-extrabold tracking-[-0.7px] text-ink lg:text-4xl lg:leading-10 lg:tracking-[-0.9px]"
@@ -46,9 +46,10 @@ export default function About() {
             More Than Repairs. <br className="hidden lg:block" />A Local Company You Can Trust.
           </h2>
           <p className="text-[15px] leading-5.75 text-ink-600 lg:text-sm lg:leading-5.5">
-            At Fix Appliance Baltimore County, we provide fast, reliable, and affordable appliance repair services in
-            Reisterstown, Owings Mills, and surrounding areas. We take pride in honest work, quality repairs, and
-            treating every customer like a neighbor.
+            At Fix Appliance Baltimore County, we are a locally owned appliance repair business serving Reisterstown,
+            Owings Mills and nearby Maryland communities. We take personal responsibility for a careful diagnosis, a
+            clear quote before any work begins and professional workmanship, and we treat every customer like a
+            neighbor.
           </p>
         </div>
 
@@ -74,7 +75,7 @@ export default function About() {
             Book With Confidence
           </Button>
           <TextLink href={CONTACT.phoneHref} className="justify-center">
-            Speak Directly to a Tech
+            Talk to Us Directly
           </TextLink>
         </div>
       </div>

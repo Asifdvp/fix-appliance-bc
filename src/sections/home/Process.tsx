@@ -27,7 +27,7 @@ export default function Process() {
         align="center"
         eyebrow="Straightforward experience"
         title="Our Simple 4-Step Process"
-        description="Get your appliance working like new again — in just four seamless steps."
+        description="From your request to a completed repair, in four clear steps."
       />
       <div className="relative">
         <div aria-hidden="true" className="hidden lg:block">

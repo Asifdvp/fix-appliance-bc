@@ -35,7 +35,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
     ["Completed", job.date],
     ["Time on site", job.timeOnSite],
     ["Visit", job.visit],
-    ["Warranty", "90-day labor · up to 1-yr parts"],
+    ["Warranty", "See your invoice"],
   ];
 
   return (
@@ -139,9 +139,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
                     Technician
                   </span>
                   <span className="text-base font-extrabold text-ink">{job.technician.name}</span>
-                  <span className="text-xs text-ink-500 lg:text-[13px]">
-                    {job.technician.role} · EPA 608 &amp; 609 certified
-                  </span>
+                  <span className="text-xs text-ink-500 lg:text-[13px]">{job.technician.role} · EPA 608 certified</span>
                 </p>
               </div>
             </div>

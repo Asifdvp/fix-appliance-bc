@@ -6,7 +6,6 @@ import Certifications from "@/sections/about/Certifications";
 import Comparison from "@/sections/about/Comparison";
 import Mission from "@/sections/about/Mission";
 import Story from "@/sections/about/Story";
-import Team from "@/sections/about/Team";
 import Warranty from "@/sections/about/Warranty";
 import Faq from "@/sections/shared/Faq";
 import Reviews from "@/sections/shared/Reviews";
@@ -15,9 +14,9 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Organization JSON-LD once the domain is known.
 export const metadata: Metadata = {
-  title: "About Us — Master-Certified Appliance Repair Since 2011",
+  title: "About Us — A Local Appliance Repair Company Built on Trust",
   description:
-    "Meet Fix Appliance: locally owned, EPA 608 & 609 certified, licensed and insured technicians serving Baltimore County since 2011, with a written repair warranty.",
+    "Fix Appliance Baltimore County is a locally owned appliance repair company built on honesty, respect and personal service. EPA 608 certified, with upfront quotes and honest recommendations.",
 };
 
 export default function AboutPage() {
@@ -28,7 +27,6 @@ export default function AboutPage() {
       <Certifications />
       <Story />
       <Mission />
-      <Team />
       <Comparison />
       <Warranty />
       <Reviews />

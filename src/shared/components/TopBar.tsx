@@ -1,4 +1,4 @@
-import { AREA_LINE, CONTACT, HOURS } from "@/constants";
+import { AREA_SHORT, CONTACT, HOURS } from "@/constants";
 import { PhoneIcon } from "@/shared/icons";
 
 export function TopBar() {
@@ -7,17 +7,19 @@ export function TopBar() {
       <div className="mx-auto flex h-7.5 max-w-7xl items-center justify-between gap-6 lg:h-auto">
         <div className="hidden items-center gap-2 font-medium text-ink-600 lg:flex">
           <span className="size-2 rounded-full bg-success-bright" aria-hidden="true" />
-          <span>{AREA_LINE}</span>
+          <span>{AREA_SHORT}</span>
         </div>
-        <div className="flex w-full items-center justify-between gap-6 sm:justify-center lg:w-auto">
-          <p className="flex items-center gap-1.5 font-semibold text-emergency">
+        <div className="flex w-full items-center justify-between gap-3 sm:justify-center sm:gap-6 lg:w-auto">
+          <p className="flex items-center gap-1.5 font-semibold whitespace-nowrap text-emergency">
             <span
               className="size-1.75 rounded-full bg-emergency motion-safe:animate-pulse-dot lg:size-2"
               aria-hidden="true"
             />
-            Emergency Service Available
+            <span>
+              Same-Day Appointments<span className="hidden sm:inline"> Available</span>
+            </span>
           </p>
-          <p className="flex items-center gap-1 font-medium text-ink-600">
+          <p className="flex items-center gap-1 font-medium whitespace-nowrap text-ink-600">
             <span className="hidden sm:inline">Call:</span>
             <a
               href={CONTACT.phoneHref}

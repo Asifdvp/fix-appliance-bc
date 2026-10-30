@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CONTACT, ROUTES, SITE_NAME } from "@/constants";
 import { TocNav } from "@/shared/components/TocNav";
-import { ChevronRightIcon, MailIcon, PhoneIcon } from "@/shared/icons";
+import { ChevronRightIcon, PhoneIcon } from "@/shared/icons";
 import { CheckDisc, Eyebrow } from "@/shared/ui";
 import type { LegalDocument } from "@/types";
 
@@ -99,13 +99,6 @@ export default function LegalPage({ doc }: { doc: LegalDocument }) {
                 >
                   <PhoneIcon className="size-4 text-brand" />
                   {CONTACT.phone}
-                </a>
-                <a
-                  href={CONTACT.emailHref}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4.5 text-sm font-bold text-ink-800 shadow-ring hover:text-brand-hover"
-                >
-                  <MailIcon className="size-4 text-brand" />
-                  {CONTACT.email}
                 </a>
               </div>
             </aside>

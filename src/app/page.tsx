@@ -16,7 +16,7 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 export const metadata: Metadata = {
   title: "Appliance Repair in Baltimore County, MD | Fix Appliance",
   description:
-    "Same-day appliance repair in Reisterstown, Owings Mills & Baltimore County. 5.0★ from 115+ Google reviews, upfront pricing, 90-day to 1-year warranty.",
+    "Locally owned appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Same-day appointments when available, upfront quotes and a 90-day to 1-year warranty.",
 };
 
 export default function HomePage() {

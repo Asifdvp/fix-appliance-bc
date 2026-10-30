@@ -37,7 +37,7 @@ export default function BrandJobs({ brand, jobs }: BrandJobsProps) {
           <p className="flex max-w-155 flex-col gap-1">
             <span className="text-lg font-extrabold text-ink">No {brand.name} job photos published yet</span>
             <span className="text-sm leading-5.25 text-ink-600">
-              We repair this brand every week. Job photos will appear here as our technicians add them.
+              Photos and details will appear here as we add completed repairs.
             </span>
           </p>
           <a

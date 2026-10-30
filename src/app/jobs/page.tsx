@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ROUTES } from "@/constants";
+import { ROUTES, WARRANTY } from "@/constants";
 import { JOB_FAQS } from "@/content/faq";
 import JobGrid from "@/sections/jobs/JobGrid";
 import Faq from "@/sections/shared/Faq";
@@ -22,12 +22,7 @@ export default function JobsPage() {
         eyebrow="Proof of work"
         title="Recent Appliance Repair Jobs in Baltimore County"
         lead="Real jobs completed by our technicians across Reisterstown, Owings Mills, Pikesville and nearby communities."
-        trust={[
-          "EPA 608 & 609 Certified",
-          "Licensed & Insured in Maryland",
-          "Factory-Trained Technicians",
-          "90-Day to 1-Yr Warranty",
-        ]}
+        trust={["EPA 608 Certified", "Upfront Quotes", "Locally Owned", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Appliance technician at work"
       />

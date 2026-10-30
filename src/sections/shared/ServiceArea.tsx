@@ -71,7 +71,7 @@ export default function ServiceArea() {
             Not sure if we service your area?
           </h3>
           <p className="text-sm leading-4.75 text-ink-500 lg:text-[13px] lg:leading-4.5">
-            Enter your Maryland 5-digit ZIP code to check instant technician availability.
+            Enter your Maryland 5-digit ZIP code and we will confirm whether we serve your area.
           </p>
         </div>
         <ZipCheck />

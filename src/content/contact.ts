@@ -6,7 +6,7 @@ export const CONTACT_CHANNELS = [
     id: "phone",
     label: "Call us",
     value: CONTACT.phone,
-    note: "Fastest way to book a same-day repair",
+    note: "Fastest way to book an appointment",
     href: CONTACT.phoneHref,
   },
   {
@@ -16,15 +16,9 @@ export const CONTACT_CHANNELS = [
     note: "Send a photo of the problem or model sticker",
     href: CONTACT.whatsappHref,
   },
-  {
-    id: "email",
-    label: "Email",
-    value: CONTACT.email,
-    note: "We reply within 2 business hours",
-    href: CONTACT.emailHref,
-  },
+  // TODO(BACKLOG): email card returns once the company confirms an active address.
   { id: "hours", label: "Hours", value: "Mon – Sun", note: HOURS.long.replace("Mon – Sun: ", "") },
-  { id: "area", label: "Based in", value: CONTACT.town, note: "Serving Baltimore County" },
+  { id: "area", label: "Based in", value: CONTACT.town, note: "Serving central Maryland" },
 ] as const;
 
 export type ContactChannelId = (typeof CONTACT_CHANNELS)[number]["id"];

@@ -1,48 +1,52 @@
+import { CONTACT, DIAGNOSTIC_FEE, GAS_LEAK_NOTICE, HOURS, WARRANTY } from "@/constants";
 import type { FaqItem } from "@/types";
+
+// Shared answers so the same policy reads the same everywhere (client brief, 2026-10-30).
+const WARRANTY_ANSWER = `Yes. We stand behind every repair. ${WARRANTY.terms}`;
+const AREA_ANSWER =
+  "We serve Reisterstown, Owings Mills, Pikesville, Westminster, Towson, Cockeysville, Parkville, White Marsh, Severna Park and nearby communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties.";
+const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully applied toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
+const SAME_DAY_ANSWER = `Same-day appointments are available when our schedule allows. Call ${CONTACT.phone} to check today’s availability. Some repairs need replacement parts to be ordered, which can add a return visit.`;
 
 export const FAQS: FaqItem[] = [
   {
     question: "Which appliances do you repair?",
     answer:
-      "We repair refrigerators, washers, dryers, ovens and ranges, dishwashers, and other residential kitchen and laundry appliances, including built-in and high-end models.",
+      "We repair refrigerators and freezers (including sealed-system repairs), washers, dryers, dishwashers, gas and electric ranges, ovens, cooktops and stoves, garbage disposals, and ice makers built into refrigerators.",
   },
+  { question: "Do you offer same-day service?", answer: SAME_DAY_ANSWER },
   {
-    question: "Do you offer same-day service?",
-    answer:
-      "Yes. Same-day appointments are available across Baltimore County whenever our schedule allows. Call (443) 707-6173 to check today’s availability.",
+    question: "How much is the service call?",
+    answer: `${FEE_ANSWER} You always get a clear quote before any work begins, and nothing is repaired without your approval.`,
   },
   {
     question: "Which brands do you service?",
-    answer: "We repair all major brands, including Bosch, Electrolux, Amana, Whirlpool, Sub-Zero and Thermador.",
+    answer: "We work on most major residential brands, including Whirlpool, GE, Samsung, LG, Bosch and Sub-Zero.",
+  },
+  { question: "Is your work guaranteed?", answer: WARRANTY_ANSWER },
+  {
+    question: "Are you certified?",
+    answer:
+      "Yes. We are EPA Section 608 certified (Type I and Type II), the certification required to handle refrigerant, including refrigerator sealed-system repairs.",
   },
   {
-    question: "Is your work guaranteed?",
-    answer: "Every repair is backed by a 90-day to 1-year parts and labor warranty.",
+    question: "Do you offer discounts for returning customers or veterans?",
+    answer:
+      "Yes. Returning and regular customers can receive better pricing through our customer loyalty program, and our Support Our Veterans program offers special assistance to U.S. military veterans. Mention it when you book.",
   },
-  {
-    question: "Are your technicians licensed and insured?",
-    answer: "Yes. We are fully licensed and insured, and our master technician is EPA 608 & 609 certified.",
-  },
-  {
-    question: "Will I know the price before the repair starts?",
-    answer: "Yes. We diagnose the problem first and give you a transparent, upfront quote before any work begins.",
-  },
-  {
-    question: "Which areas do you serve?",
-    answer: "We serve Reisterstown, Owings Mills, Pikesville and the surrounding Baltimore County area.",
-  },
+  { question: "Which areas do you serve?", answer: AREA_ANSWER },
 ];
 
 export const BRAND_FAQS: FaqItem[] = [
   {
     question: "Do you repair high-end built-in brands?",
     answer:
-      "Yes. Our technicians are factory-trained on Sub-Zero, Thermador, Bosch and other built-in brands, including sealed-system work that needs EPA 608 certification.",
+      "Yes. We work on built-in brands such as Sub-Zero, Thermador and Bosch, including sealed-system work that requires EPA Section 608 certification.",
   },
   {
-    question: "Do you use genuine manufacturer parts?",
+    question: "What replacement parts do you use?",
     answer:
-      "We install OEM parts whenever they are available and tell you up front if an equivalent-quality part is the better option.",
+      "We use suitable replacement parts for your model and explain the options, including manufacturer parts when they are available, before any work begins.",
   },
   {
     question: "My appliance is still under the manufacturer’s warranty. Can you fix it?",
@@ -57,59 +61,42 @@ export const BRAND_FAQS: FaqItem[] = [
 ];
 
 export const JOB_FAQS: FaqItem[] = [
-  {
-    question: "How quickly can you come out?",
-    answer:
-      "Same-day appointments are available across Baltimore County whenever our schedule allows. Most jobs are completed within 24 hours of your call.",
-  },
+  { question: "How quickly can you come out?", answer: SAME_DAY_ANSWER },
   {
     question: "Are these photos from real jobs?",
-    answer: "Yes. Every photo on this page was taken by our technicians on completed repairs in local homes.",
+    answer: "We only publish photos and details from repairs we have actually completed.",
   },
   {
     question: "Do you fix most problems on the first visit?",
-    answer: "Our vans carry the most common parts, so the majority of repairs are finished during the first visit.",
+    answer:
+      "We carry common parts, so many repairs are finished on the first visit. If a part has to be ordered, we explain the timeline and schedule a return visit.",
   },
   {
     question: "Will I get a quote before the repair?",
-    answer: "Yes. We diagnose the problem first and give you a written, upfront quote before any work begins.",
+    answer: "Yes. We diagnose the problem first and give you a clear, upfront quote. You decide whether to proceed.",
   },
-  {
-    question: "Is the repair guaranteed?",
-    answer: "Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-  },
-  {
-    question: "Which areas do you serve?",
-    answer: "We serve Reisterstown, Owings Mills, Pikesville and the surrounding Baltimore County area.",
-  },
+  { question: "Is the repair guaranteed?", answer: WARRANTY_ANSWER },
+  { question: "Which areas do you serve?", answer: AREA_ANSWER },
 ];
 
 export const CONTACT_FAQS: FaqItem[] = [
   {
-    question: "How quickly can a technician get to me?",
-    answer:
-      "Most calls placed before noon get a same-day visit. Otherwise we schedule the next available 2-hour window, 7 days a week.",
+    question: "When are you open?",
+    answer: `Our hours are ${HOURS.long}. You can send an appointment request online at any time, and we will contact you during business hours.`,
   },
-  {
-    question: "Do you charge for the diagnostic visit?",
-    answer:
-      "Yes, a flat diagnostic fee applies. When you approve the repair, that fee is credited toward the final price.",
-  },
+  { question: "Do you charge for the diagnostic visit?", answer: FEE_ANSWER },
   {
     question: "Will I get a price before work starts?",
-    answer: "Always. The technician gives you a written quote and nothing is done until you approve it.",
+    answer: "Always. We give you a clear quote and nothing is repaired until you approve it.",
   },
   {
     question: "What information should I have ready?",
     answer:
       "The appliance brand, model number (usually on a sticker inside the door or on the back) and a short description of the problem.",
   },
+  { question: "Which areas do you serve?", answer: AREA_ANSWER },
   {
-    question: "Which areas do you serve?",
-    answer: "We serve Reisterstown, Owings Mills, Pikesville and the surrounding Baltimore County area.",
-  },
-  {
-    question: "Do you handle emergencies?",
-    answer: "Yes. For leaks, a fridge that stopped cooling or a gas smell, call us directly for priority dispatch.",
+    question: "What should I do if I smell gas?",
+    answer: `${GAS_LEAK_NOTICE} A suspected gas leak is an emergency for your gas utility, not a repair appointment.`,
   },
 ];

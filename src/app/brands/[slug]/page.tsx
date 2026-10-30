@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BOOK_HREF, CONTACT, ROUTES } from "@/constants";
+import { BOOK_HREF, CONTACT, ROUTES, WARRANTY } from "@/constants";
 import { BRAND_PROFILES, getBrand, getBrandJobs } from "@/content/brands";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
   if (!brand) return {};
   return {
     title: `${brand.name} Appliance Repair in Baltimore County`,
-    description: `${brand.name} appliance repair in Baltimore County. Same-day service, factory-trained technicians, genuine OEM parts and an upfront written quote.`,
+    description: `${brand.name} appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Same-day appointments when available and a clear quote before any work begins.`,
   };
 }
 
@@ -41,10 +41,10 @@ export default async function BrandPage({ params }: BrandPageProps) {
         title={`${brand.name} Repair in Baltimore County`}
         lead={brand.lead}
         trust={[
-          `Factory-Trained on ${brand.name}`,
-          "Genuine OEM Parts",
+          `Experienced With ${brand.name}`,
+          "Suitable Replacement Parts",
           "Upfront Written Quote",
-          "90-Day to 1-Yr Warranty",
+          WARRANTY.title,
         ]}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Fix Appliance technician at work"

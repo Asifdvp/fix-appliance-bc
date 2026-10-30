@@ -1,17 +1,23 @@
-import type { ServiceDetail } from "@/types";
+import { WARRANTY } from "@/constants";
+import type { FaqItem, ServiceDetail } from "@/types";
 
 // Content from the Service Detail design export. Job and guide photos are shared placeholders from the design.
 // TODO(BACKLOG): replace with real job photos per appliance; confirm brands and job details with the owner.
 
 const W = "/images/work";
 
+const WARRANTY_FAQ: FaqItem = {
+  question: "Is the repair covered by a warranty?",
+  answer: WARRANTY.terms,
+};
+
 export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   refrigerator: {
-    name: "Refrigerator",
-    aboutTitle: "Fast, Reliable Refrigerator Repair",
+    name: "Refrigerator & Freezer",
+    aboutTitle: "Reliable Refrigerator & Freezer Repair",
     intro: [
-      "A warm refrigerator puts your food at risk within hours. Our technicians diagnose cooling, ice and water problems on the first visit and carry common parts on the truck, so most repairs are finished the same day.",
-      "We work on standard and built-in models, including sealed-system repairs that require EPA 608 certification.",
+      "A warm refrigerator puts your food at risk within hours. We diagnose cooling, ice and water problems, explain what we find and give you a clear quote before any work begins. We carry common parts, so many repairs can be finished on the first visit; others need a part to be ordered.",
+      "We also perform refrigerator sealed-system repairs — refrigerant leaks, compressors, evaporators and condensers. We are EPA Section 608 certified, which is required for this work. We service freezers and built-in models too.",
     ],
     types: ["French-door", "Side-by-side", "Top & bottom freezer", "Built-in", "Counter-depth", "Wine & beverage"],
     problems: [
@@ -19,7 +25,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Freezer frost build-up", description: "Defrost heater, timer or sensor failures." },
       { title: "Water leaking", description: "Clogged drain line, cracked tubing or a bad inlet valve." },
       { title: "Ice maker not working", description: "No ice, small cubes or a jammed ejector." },
-      { title: "Loud or unusual noise", description: "Worn fan motors, compressor or condenser issues." },
+      { title: "Sealed-system problems", description: "Refrigerant leaks, a failed compressor or a blocked system." },
       { title: "Constantly running", description: "Dirty coils, failing thermostat or door seal gaps." },
     ],
     jobs: [
@@ -84,7 +90,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "How quickly can you repair my refrigerator?",
         answer:
-          "Same-day appointments are available across Baltimore County whenever our schedule allows. Most refrigerator repairs are completed on the first visit.",
+          "Same-day appointments are available when our schedule allows. Many repairs are completed on the first visit; if a part has to be ordered, we schedule a return visit to finish the job.",
       },
       {
         question: "Do you repair built-in and high-end refrigerators?",
@@ -93,20 +99,17 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "Can you fix sealed-system problems?",
         answer:
-          "Yes. Our master technician is EPA 608 & 609 certified to handle refrigerant and sealed-system repairs.",
+          "Yes. We perform refrigerator sealed-system repairs, including refrigerant leaks, compressor, evaporator and condenser work. We are EPA Section 608 certified (Type I and Type II), which is required to handle refrigerant.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   washer: {
     name: "Washer",
-    aboutTitle: "Washer Repair Done Right the First Time",
+    aboutTitle: "Washer Repair Done Right",
     intro: [
       "When your washer stops mid-cycle, laundry piles up fast. We repair top-load and front-load machines, from drain and spin problems to control board faults and error codes.",
-      "Our technicians carry pumps, belts, lid switches and door locks for the most common brands.",
+      "We carry common parts such as pumps, belts, lid switches and door locks, and order model-specific parts when needed.",
     ],
     types: ["Top-load", "Front-load", "High-efficiency", "Stackable", "Washer-dryer combo"],
     problems: [
@@ -189,10 +192,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         answer:
           "Often, yes. We will tell you honestly whether the repair makes sense for the age and condition of your machine.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   dryer: {
@@ -200,7 +200,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Dryer Repair for Electric & Gas Models",
     intro: [
       "A dryer that runs without heat wastes energy and time. We repair heating elements, gas igniters, thermal fuses, belts and rollers on electric and natural gas dryers.",
-      "Every visit includes a vent airflow check, since restricted vents are a leading cause of dryer failures and fires.",
+      "We also check vent airflow, since restricted vents are a leading cause of dryer failures and fires.",
     ],
     types: ["Electric", "Natural gas", "Front-load", "Stackable", "Ventless"],
     problems: [
@@ -276,26 +276,114 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       },
       {
         question: "Why does my dryer take two cycles to dry?",
-        answer: "The most common cause is a restricted vent. We check airflow on every dryer visit.",
+        answer: "The most common cause is a restricted vent. We check airflow as part of the diagnosis.",
       },
       {
         question: "Is a burning smell dangerous?",
         answer: "It can be. Stop using the dryer, unplug it and call us to inspect it.",
       },
+      WARRANTY_FAQ,
+    ],
+  },
+  range: {
+    name: "Range",
+    aboutTitle: "Gas & Electric Range Repair",
+    intro: [
+      "We repair gas, electric, induction and dual-fuel ranges, from burners and surface elements to the oven below, including igniters, bake and broil elements, sensors and control boards.",
+      "After any gas repair we check the connections for leaks before we leave. If you smell gas, leave the home and call your gas utility or 911 first.",
+    ],
+    types: ["Gas range", "Electric range", "Induction range", "Dual fuel", "Slide-in", "Freestanding"],
+    problems: [
+      { title: "Uneven heating", description: "Failing element, sensor or convection fan." },
+      { title: "Oven won't heat", description: "Bad igniter, element or control board." },
+      { title: "Igniter keeps clicking", description: "Moisture, a worn switch or a faulty spark module." },
+      { title: "Burner won’t light", description: "Clogged burner ports or a worn igniter." },
+      { title: "Surface element not heating", description: "Failed element, switch or wiring." },
+      { title: "Error codes on display", description: "Control board and sensor faults." },
+    ],
+    jobs: [
       {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
+        title: "Gas Oven Not Heating",
+        description: "Replaced a weak bake igniter. Oven reaches temperature in 12 minutes.",
+        town: "Owings Mills, MD",
+        brand: "Thermador",
+        before: `${W}/washer-dryer-pair.jpg`,
+        after: `${W}/loading-washer.jpg`,
       },
+      {
+        title: "Oven Door Stuck Locked",
+        description: "Replaced the door lock motor after a self-clean cycle.",
+        town: "Pikesville, MD",
+        brand: "Bosch",
+        before: `${W}/tech-fridge-coils.jpg`,
+        after: `${W}/fridge-organized.jpg`,
+      },
+      {
+        title: "Burner Clicking Nonstop",
+        description: "Dried and replaced a shorted spark switch.",
+        town: "Reisterstown, MD",
+        brand: "Whirlpool",
+        before: `${W}/washer-laundry.jpg`,
+        after: `${W}/tech-washer-checklist.jpg`,
+      },
+    ],
+    guides: [
+      {
+        slug: "why-is-my-oven-heating-unevenly",
+        category: "Troubleshooting",
+        cover: `${W}/tech-fridge-coils.jpg`,
+        coverAlt: "Technician testing refrigerator condenser coils",
+        readTime: "5 min read",
+        date: "Sep 1, 2026",
+        title: "Why Is My Oven Heating Unevenly?",
+        excerpt: "Common causes and how to test with a simple thermometer.",
+      },
+      {
+        slug: "is-the-self-clean-cycle-safe-for-your-oven",
+        category: "Maintenance",
+        cover: `${W}/tech-washer-checklist.jpg`,
+        coverAlt: "Technician working through a washer repair checklist",
+        readTime: "4 min read",
+        date: "Aug 15, 2026",
+        title: "Is the Self-Clean Cycle Safe for Your Oven?",
+        excerpt: "What can fail during self-clean and how to avoid it.",
+      },
+      {
+        slug: "gas-range-safety-tips-for-homeowners",
+        category: "Safety",
+        cover: `${W}/fridge-organized.jpg`,
+        coverAlt: "Refrigerator cooling properly after repair",
+        readTime: "4 min read",
+        date: "Jul 25, 2026",
+        title: "Gas Range Safety Tips for Homeowners",
+        excerpt: "What to do if you smell gas or a burner won’t light.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you repair gas ranges?",
+        answer: "Yes. We repair gas, electric, induction and dual-fuel ranges.",
+      },
+      {
+        question: "What should I do if I smell gas near my range?",
+        answer:
+          "Leave the home right away and call your gas utility or 911 from outside. Do not use switches or appliances. Once the utility has made it safe, we can repair the range.",
+      },
+      {
+        question: "Can you recalibrate my oven temperature?",
+        answer: "Yes. We test the actual temperature and replace or recalibrate sensors as needed.",
+      },
+      WARRANTY_FAQ,
     ],
   },
   oven: {
-    name: "Oven & Range",
-    aboutTitle: "Oven & Range Repair You Can Count On",
+    name: "Oven",
+    aboutTitle: "Oven Repair You Can Count On",
     intro: [
-      "We repair electric, gas and induction ranges and wall ovens, including bake and broil elements, igniters, temperature sensors, control boards and door locks.",
-      "Gas repairs are completed with leak checks before we leave your home.",
+      "We repair wall ovens, double ovens and built-in ovens, including bake and broil elements, igniters, temperature sensors, convection fans, control boards and door locks.",
+      "For a range with burners on top, see our gas and electric range repair.",
     ],
-    types: ["Gas range", "Electric range", "Induction", "Wall oven", "Double oven", "Dual fuel"],
+    types: ["Wall oven", "Double oven", "Built-in", "Convection", "Steam", "Speed oven"],
     problems: [
       { title: "Uneven heating", description: "Failing element, sensor or convection fan." },
       { title: "Oven won't heat", description: "Bad igniter, element or control board." },
@@ -364,8 +452,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     ],
     faqs: [
       {
-        question: "Do you repair gas ranges?",
-        answer: "Yes. We repair gas, electric, induction and dual-fuel ranges and wall ovens.",
+        question: "Do you repair wall ovens?",
+        answer: "Yes. We repair single, double and built-in wall ovens, both electric and gas.",
       },
       {
         question: "My oven door is locked after self-clean. What should I do?",
@@ -376,17 +464,14 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         question: "Can you recalibrate my oven temperature?",
         answer: "Yes. We test the actual temperature and replace or recalibrate sensors as needed.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   dishwasher: {
     name: "Dishwasher",
     aboutTitle: "Dishwasher Repair Without the Mess",
     intro: [
-      "We fix dishwashers that won’t drain, leak, or leave dishes dirty. Our technicians repair pumps, spray arms, inlet valves, door latches and control boards on built-in and panel-ready models.",
+      "We fix dishwashers that won’t drain, leak, or leave dishes dirty. We repair pumps, spray arms, inlet valves, door latches and control boards on built-in and panel-ready models.",
       "We protect your floors and cabinets during every repair.",
     ],
     types: ["Built-in", "Panel-ready", "Stainless tub", "Drawer", "Portable"],
@@ -469,103 +554,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         question: "Can a leaking dishwasher damage my floors?",
         answer: "Yes. Turn off the water supply and call us so we can stop the leak quickly.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
-    ],
-  },
-  microwave: {
-    name: "Microwave",
-    aboutTitle: "Microwave Repair for Built-In Units",
-    intro: [
-      "We repair over-the-range and built-in microwaves, including magnetrons, diodes, door switches, turntable motors and control panels.",
-      "Microwaves store high voltage even when unplugged, so internal repairs should always be done by a trained technician.",
-    ],
-    types: ["Over-the-range", "Built-in", "Microwave drawer", "Convection"],
-    problems: [
-      { title: "Runs but no heat", description: "Failed magnetron, diode or capacitor." },
-      { title: "Turntable not spinning", description: "Worn motor or coupler." },
-      { title: "Sparks inside", description: "Damaged waveguide cover or cavity paint." },
-      { title: "Won't start", description: "Door switch or fuse failure." },
-      { title: "Keypad not responding", description: "Control panel or touchpad fault." },
-      { title: "Vent fan or light out", description: "Fan motor or bulb replacement." },
-    ],
-    jobs: [
-      {
-        title: "Microwave Not Heating",
-        description: "Replaced high-voltage diode and tested the magnetron.",
-        town: "Pikesville, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-      {
-        title: "Sparks During Use",
-        description: "Replaced the burned waveguide cover.",
-        town: "Reisterstown, MD",
-        brand: "Bosch",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-      {
-        title: "Turntable Stuck",
-        description: "Installed a new turntable motor and coupler.",
-        town: "Owings Mills, MD",
-        brand: "Electrolux",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-    ],
-    guides: [
-      {
-        slug: "why-your-microwave-runs-but-doesnt-heat",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Technician testing refrigerator condenser coils",
-        readTime: "4 min read",
-        date: "Sep 3, 2026",
-        title: "Why Your Microwave Runs but Doesn’t Heat",
-        excerpt: "The components behind the most common failure.",
-      },
-      {
-        slug: "is-it-safe-to-use-a-sparking-microwave",
-        category: "Safety",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Technician working through a washer repair checklist",
-        readTime: "3 min read",
-        date: "Aug 14, 2026",
-        title: "Is It Safe to Use a Sparking Microwave?",
-        excerpt: "What causes sparks and when to stop using it.",
-      },
-      {
-        slug: "cleaning-your-over-the-range-grease-filter",
-        category: "Maintenance",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "3 min read",
-        date: "Jul 20, 2026",
-        title: "Cleaning Your Over-the-Range Grease Filter",
-        excerpt: "Keep the vent fan working and odors down.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Is it worth repairing a built-in microwave?",
-        answer: "Usually, yes. Built-in units cost more to replace and many faults are repairable.",
-      },
-      {
-        question: "Can I fix my microwave myself?",
-        answer: "We advise against it. Capacitors hold high voltage even when the unit is unplugged.",
-      },
-      {
-        question: "Do you install replacement parts the same day?",
-        answer: "Common parts are on our truck. Others can usually be sourced within a few days.",
-      },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   disposal: {
@@ -573,7 +562,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Garbage Disposal Repair & Replacement",
     intro: [
       "We repair jammed, leaking and humming garbage disposals and install new units when a repair no longer makes sense.",
-      "Most disposal visits are completed in under an hour.",
+      "Many disposal problems can be fixed in a single visit.",
     ],
     types: ["Continuous feed", "Batch feed", "Under-sink"],
     problems: [
@@ -655,10 +644,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         question: "Why is my disposal leaking?",
         answer: "Most leaks come from worn seals or loose connections, which we can repair on the spot.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   cooktop: {
@@ -666,7 +652,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Cooktop & Stove Repair",
     intro: [
       "We repair ceramic glass, induction and gas cooktops, including surface elements, burners, spark modules, touch controls and infinite switches.",
-      "All gas work includes a leak check before we leave.",
+      "After any gas repair we check the connections for leaks before we leave.",
     ],
     types: ["Ceramic glass", "Induction", "Gas", "Coil electric", "Rangetop"],
     problems: [
@@ -748,27 +734,24 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         question: "Why won’t my gas burner light?",
         answer: "Usually clogged burner ports or a failed igniter, both of which we repair on site.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
   icemaker: {
     name: "Ice Maker",
     aboutTitle: "Ice Maker Repair",
     intro: [
-      "We repair freestanding, under-counter and built-in ice makers, including clear-ice machines. Common fixes include water valves, pumps, sensors and harvest components.",
-      "We also service ice makers built into refrigerators.",
+      "We repair ice makers built into refrigerators, including fill valves, fill tubes, ice maker modules, sensors and dispensers.",
+      "We do not service freestanding, under-counter or commercial ice machines.",
     ],
-    types: ["Under-counter", "Freestanding", "Clear ice", "Built-in fridge"],
+    types: ["Freezer ice maker", "Door dispenser", "French-door", "Side-by-side"],
     problems: [
       { title: "No ice production", description: "Water valve, sensor or harvest failure." },
       { title: "Water leaking", description: "Cracked lines, drain issues or overflow." },
-      { title: "Unusual noise", description: "Pump or fan motor wear." },
+      { title: "Dispenser not working", description: "Frozen chute, actuator or dispenser switch." },
       { title: "Small or hollow cubes", description: "Low water flow or a clogged filter." },
       { title: "Ice tastes bad", description: "Old filter or scale build-up." },
-      { title: "Machine freezes up", description: "Thermistor or defrost cycle issues." },
+      { title: "Fill tube freezes", description: "Low water pressure or a failing inlet valve." },
     ],
     jobs: [
       {
@@ -778,22 +761,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         brand: "Sub-Zero",
         before: `${W}/tech-fridge-coils.jpg`,
         after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Under-Counter Unit Leaking",
-        description: "Replaced the drain pump and cleaned the line.",
-        town: "Pikesville, MD",
-        brand: "Scotsman",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-      {
-        title: "Noisy Ice Machine",
-        description: "Installed a new circulation pump.",
-        town: "Owings Mills, MD",
-        brand: "U-Line",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
       },
     ],
     guides: [
@@ -808,43 +775,41 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
         excerpt: "The most common causes and quick checks.",
       },
       {
-        slug: "how-to-descale-an-under-counter-ice-machine",
+        slug: "how-to-keep-your-refrigerator-ice-maker-working",
         category: "Maintenance",
         cover: `${W}/tech-washer-checklist.jpg`,
         coverAlt: "Technician working through a washer repair checklist",
         readTime: "5 min read",
         date: "Aug 20, 2026",
-        title: "How to Descale an Under-Counter Ice Machine",
-        excerpt: "Keep ice clear and the machine running efficiently.",
+        title: "How to Keep Your Refrigerator Ice Maker Working",
+        excerpt: "Simple habits that prevent frozen fill tubes and slow ice.",
       },
       {
-        slug: "clear-ice-vs-standard-ice-makers",
+        slug: "when-to-change-your-refrigerator-water-filter",
         category: "Guide",
         cover: `${W}/fridge-organized.jpg`,
         coverAlt: "Refrigerator cooling properly after repair",
         readTime: "4 min read",
         date: "Jul 26, 2026",
-        title: "Clear Ice vs. Standard Ice Makers",
-        excerpt: "How they work and what fails most often.",
+        title: "When to Change Your Refrigerator Water Filter",
+        excerpt: "How a clogged filter affects ice and water flow.",
       },
     ],
     faqs: [
       {
         question: "Do you repair standalone ice machines?",
-        answer: "Yes. We repair under-counter, freestanding and clear-ice machines.",
+        answer:
+          "No. We only repair ice makers built into refrigerators, not freestanding, under-counter or commercial units.",
       },
       {
-        question: "How often should an ice maker be cleaned?",
-        answer: "Most manufacturers recommend descaling every 6 months.",
+        question: "How often should I change the refrigerator water filter?",
+        answer: "Most manufacturers recommend every 6 months. A clogged filter can slow ice production.",
       },
       {
         question: "Can you fix the ice maker inside my refrigerator?",
-        answer: "Yes. We repair built-in refrigerator ice makers as part of our refrigerator service.",
+        answer: "Yes. Ice makers built into refrigerators are the only kind we service.",
       },
-      {
-        question: "Is the repair covered by a warranty?",
-        answer: "Yes. Every repair is backed by a 90-day to 1-year parts and labor warranty.",
-      },
+      WARRANTY_FAQ,
     ],
   },
 };

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT, HOURS, ROUTES } from "@/constants";
+import { CONTACT, HOURS, ROUTES, WARRANTY } from "@/constants";
 import { CONTACT_FAQS } from "@/content/faq";
 import ContactChannels from "@/sections/contact/ContactChannels";
 import { FeedbackForm } from "@/sections/contact/FeedbackForm";
@@ -11,7 +11,7 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 // TODO(BACKLOG): canonical URL, OpenGraph and LocalBusiness JSON-LD once the domain is known.
 export const metadata: Metadata = {
   title: "Contact Us — Appliance Repair in Baltimore County",
-  description: `Call ${CONTACT.phone}, message us on WhatsApp or email ${CONTACT.email}. Open ${HOURS.long}. Share feedback about a past repair with our service manager.`,
+  description: `Call ${CONTACT.phone} or message us on WhatsApp. Open ${HOURS.long}. Questions, feedback or a concern about a past repair? We read every message.`,
 };
 
 export default function ContactPage() {
@@ -22,15 +22,10 @@ export default function ContactPage() {
         eyebrow="Contact us"
         size="base"
         title="We’re Here to Listen"
-        lead="Questions, feedback or a concern about a past repair? Reach us by phone, WhatsApp or email, or send us a message with the form below."
-        trust={[
-          "Every Message Read by Our Team",
-          "Warranty Issues Resolved Free",
-          HOURS.short,
-          "90-Day to 1-Yr Warranty",
-        ]}
+        lead="Questions, feedback or a concern about a past repair? Reach us by phone or WhatsApp, or send us a message with the form below."
+        trust={["Every Message Read by Our Team", "Locally Owned & Operated", HOURS.short, WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Fix Appliance master technician"
+        imageAlt="Appliance technician at work"
       />
       <section aria-labelledby="contact-title" className="bg-surface px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-4 lg:pb-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">

@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/constants";
+import { DIAGNOSTIC_FEE, GAS_LEAK_NOTICE, HOURS, SITE_NAME, WARRANTY } from "@/constants";
 import type { LegalDocument } from "@/types";
 
 // DRAFT (BACKLOG): plain-language templates written for the site. They must be reviewed by the owner or a lawyer
@@ -16,7 +16,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       list: [
         "Booking requests: appliance type, name, phone number, optional email, ZIP code, brand, preferred time and a description of the problem.",
         "Feedback messages: topic, rating, name, phone or email, date of service, invoice number and your message.",
-        "Calls, WhatsApp messages and emails you send us, including any photos of the appliance or model sticker.",
+        "Calls and WhatsApp messages you send us, including any photos of the appliance or model sticker.",
         "Basic technical data your browser sends automatically, such as device type, pages visited and approximate location derived from your IP address.",
       ],
     },
@@ -57,7 +57,7 @@ export const PRIVACY_POLICY: LegalDocument = {
     {
       heading: "Security",
       paragraphs: [
-        "We use reasonable safeguards to protect your information. No method of transmission or storage is completely secure, so please do not send payment card details by email or chat.",
+        "We use reasonable safeguards to protect your information. No method of transmission or storage is completely secure, so please do not send payment card details by message or chat.",
       ],
     },
     {
@@ -93,37 +93,35 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: "Booking and appointments",
       paragraphs: [
-        "A booking request made online, by phone or by message is confirmed once we contact you with an arrival window. Same-day visits are offered whenever our schedule allows and are not guaranteed.",
+        `Online appointment requests can be sent at any time; our business hours are ${HOURS.long}. A request is confirmed once we contact you with an arrival window. Same-day appointments are offered when our schedule allows and are not guaranteed.`,
         "Please let us know as early as possible if you need to reschedule or cancel.",
       ],
     },
     {
       heading: "Diagnosis, quotes and payment",
       paragraphs: [
-        "A flat diagnostic fee applies to each visit. If you approve the repair, the fee is credited toward the final price.",
+        `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully applied toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`,
         "Your technician gives you a written quote before any repair begins, and no work is done without your approval. Payment is due when the work is completed unless agreed otherwise in writing.",
       ],
     },
     {
       heading: "Parts",
       paragraphs: [
-        "We install genuine manufacturer (OEM) parts whenever they are available and will tell you before the repair if an equivalent-quality part is the better option. Special-order parts may require a second visit.",
+        "We use suitable replacement parts for your model and explain the options, including manufacturer parts when they are available, before the repair. Parts that have to be ordered may require a second visit.",
       ],
     },
     {
       heading: "Warranty",
-      paragraphs: [
-        "Repairs are covered by our parts and labor warranty for the period stated on your invoice (90 days to 1 year, depending on the repair and part). The warranty covers the parts we installed and the work we performed.",
-      ],
+      paragraphs: [`${WARRANTY.terms} The warranty covers the parts we installed and the work we performed.`],
       list: [
         "It does not cover unrelated failures, damage from misuse, power surges, water supply problems or work by others.",
-        "Contact us first with your invoice number; we will diagnose any warranty issue free of charge.",
+        "Contact us first with your invoice number so we can review the issue under the terms of your warranty.",
       ],
     },
     {
       heading: "Your responsibilities",
       paragraphs: [
-        "Please give our technician safe access to the appliance, its power, gas and water connections, and let us know about any known hazards. We may decline or stop work that we consider unsafe.",
+        `Please give us safe access to the appliance, its power, gas and water connections, and let us know about any known hazards. We may decline or stop work that we consider unsafe. ${GAS_LEAK_NOTICE}`,
       ],
     },
     {

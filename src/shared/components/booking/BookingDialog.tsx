@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from "react";
-import { CONTACT, RATING, SITE_NAME } from "@/constants";
+import { CONTACT, DIAGNOSTIC_FEE, RATING, SITE_NAME, WARRANTY } from "@/constants";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon, CheckIcon, CloseIcon, PhoneIcon } from "@/shared/icons";
 import { lockScroll } from "@/shared/lib/scrollLock";
@@ -14,10 +14,10 @@ import { submitBooking } from "./submitBooking";
 const APPLIANCES = [...SERVICES.map((s) => s.bookingLabel), "Other"];
 const TIMES = ["As soon as possible", "Morning (8 AM – 12 PM)", "Afternoon (12 – 4 PM)", "Evening (4 – 8 PM)"];
 const PROMISES = [
-  "Arrival within a 2-hour window",
-  "Written quote before any work begins",
-  "Diagnostic fee credited toward repair",
-  "90-day to 1-year warranty",
+  "Clear quote before any work begins",
+  `Free diagnostics with repair (${DIAGNOSTIC_FEE} applied)`,
+  WARRANTY.title,
+  "Same-day appointments when available",
 ];
 
 const FIELD =

@@ -1,5 +1,5 @@
 import { CONTACT_CHANNELS, type ContactChannelId } from "@/content/contact";
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/shared/icons";
+import { ClockIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/shared/icons";
 import { cn } from "@/shared/lib/utils";
 import { Eyebrow } from "@/shared/ui";
 import type { IconComponent } from "@/types";
@@ -7,7 +7,6 @@ import type { IconComponent } from "@/types";
 const ICONS: Record<ContactChannelId, IconComponent> = {
   phone: PhoneIcon,
   whatsapp: WhatsAppIcon,
-  email: MailIcon,
   hours: ClockIcon,
   area: MapPinIcon,
 };
@@ -15,7 +14,7 @@ const ICONS: Record<ContactChannelId, IconComponent> = {
 const CARD =
   "flex items-start gap-3.5 rounded-mobile-card bg-surface px-4.5 py-4 text-ink shadow-card lg:gap-4 lg:rounded-card lg:px-6 lg:py-5.5";
 
-/** Phone / WhatsApp / email cards, hours + base, and the emergency strip. */
+/** Phone / WhatsApp cards, hours + base, and the gas-safety strip. */
 export default function ContactChannels() {
   return (
     <div className="flex flex-col gap-6 lg:gap-4">
@@ -83,7 +82,8 @@ export default function ContactChannels() {
           aria-hidden="true"
           className="mt-1.5 size-2 shrink-0 animate-pulse-dot rounded-full bg-emergency motion-reduce:animate-none lg:mt-0"
         />
-        Emergency? Leaking, no cooling or a gas smell: call now for priority dispatch.
+        Smell gas? Leave the home right away and call your gas utility or 911 from outside. For a leak or a fridge that
+        stopped cooling, call us.
       </p>
     </div>
   );

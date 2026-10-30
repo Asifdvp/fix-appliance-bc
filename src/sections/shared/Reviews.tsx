@@ -17,7 +17,7 @@ export default function Reviews({ tone = "surface" }: { tone?: "surface" | "subt
         id="reviews-title"
         eyebrow="Customer reviews"
         title="Trusted by Your Neighbors"
-        action={<TextLink href={REVIEWS_HREF}>View All Reviews</TextLink>}
+        action={REVIEWS_HREF ? <TextLink href={REVIEWS_HREF}>View All Reviews</TextLink> : undefined}
       />
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-[0.8fr_repeat(3,minmax(0,1fr))]">
         <div className="flex flex-col items-center justify-center gap-1.5 rounded-mobile-card bg-surface-subtle p-7 text-center shadow-ring lg:gap-2 lg:rounded-card lg:p-6">
@@ -26,7 +26,7 @@ export default function Reviews({ tone = "surface" }: { tone?: "surface" | "subt
             <span className="sr-only"> out of 5 stars</span>
           </p>
           <Stars size="size-4.5" />
-          <p className="text-sm text-ink-500 lg:text-[13px]">Based on {RATING.count} verified reviews</p>
+          <p className="text-sm text-ink-500 lg:text-[13px]">Based on {RATING.count} Google reviews</p>
           <p className="text-sm font-bold text-ink-800 lg:text-[13px]">{RATING.source}</p>
         </div>
 

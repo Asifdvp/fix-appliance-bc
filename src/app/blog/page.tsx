@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ROUTES } from "@/constants";
+import { ROUTES, WARRANTY } from "@/constants";
 import BlogGrid from "@/sections/blog/BlogGrid";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
@@ -8,7 +8,7 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 export const metadata: Metadata = {
   title: "Appliance Care & Repair Guides",
   description:
-    "Maintenance tips, troubleshooting guides and energy-saving advice for refrigerators, washers, dryers, ovens and more from Fix Appliance’s certified technicians in Baltimore County.",
+    "Maintenance tips, troubleshooting guides and energy-saving advice for refrigerators, washers, dryers, ovens and more from Fix Appliance Baltimore County, a locally owned repair business.",
 };
 
 export default function BlogPage() {
@@ -18,13 +18,8 @@ export default function BlogPage() {
         crumbs={[{ label: "Home", href: ROUTES.home }, { label: "Blog" }]}
         eyebrow="Expert advice & insights"
         title="Appliance Care & Repair Guides"
-        lead="Maintenance tips, troubleshooting guides and energy-saving advice from our master certified technicians."
-        trust={[
-          "EPA 608 & 609 Certified",
-          "Licensed & Insured in Maryland",
-          "Factory-Trained Technicians",
-          "90-Day to 1-Yr Warranty",
-        ]}
+        lead="Maintenance tips, troubleshooting guides and energy-saving advice from our local appliance repair team."
+        trust={["EPA 608 Certified", "Upfront Quotes", "Locally Owned", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Appliance technician at work"
       />

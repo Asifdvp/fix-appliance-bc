@@ -10,7 +10,7 @@ export default function Guides() {
         id="guides-title"
         eyebrow="Expert advice & insights"
         title="Latest Appliance Care & Repair Guides"
-        description="Helpful maintenance tips, troubleshooting guides, and energy-saving advice directly from our master certified technicians."
+        description="Helpful maintenance tips, troubleshooting guides and energy-saving advice from our technicians."
         descriptionClassName="lg:max-w-160"
         action={<TextLink href={ROUTES.blog}>View All Articles</TextLink>}
       />

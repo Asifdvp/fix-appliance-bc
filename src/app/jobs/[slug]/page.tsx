@@ -49,7 +49,7 @@ export default async function JobPage({ params }: JobPageProps) {
       <CtaBanner
         id="job-cta-title"
         title={`Same Problem With Your ${appliance}?`}
-        description="Most calls placed before noon get a same-day visit. Upfront written quote, no surprises."
+        description="Same-day appointments when available. A clear quote before any work begins, no surprises."
         className="lg:pt-14"
       />
       <RevealOnScroll />

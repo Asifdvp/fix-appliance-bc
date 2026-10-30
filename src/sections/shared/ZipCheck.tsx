@@ -61,7 +61,7 @@ export function ZipCheck() {
       </button>
       <p className="inline-flex items-center gap-1.25 text-xs text-ink-500 lg:font-semibold">
         <BoltIcon className="size-3 text-brand" />
-        Guaranteed response within 15 minutes
+        We confirm coverage before scheduling
       </p>
     </form>
   );

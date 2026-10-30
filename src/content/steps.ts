@@ -1,36 +1,38 @@
 import type { Step } from "@/types";
 import { CalendarLinesIcon, ClipboardCheckIcon, MapPinIcon, ShieldCheckIcon } from "@/shared/icons";
 
+// Client wording (2026-10-30). Icons and layout stay; no promises we cannot support (ETA, first-visit fix, 1-year).
 export const STEPS: Step[] = [
   {
     label: "Step one",
-    title: "Book in 60 Sec",
-    description: "Pick a time that fits your life. Immediate dispatch confirmation with no upfront payment needed.",
-    tag: "24/7 Booking Portal",
+    title: "Request an Appointment",
+    description: "Choose your appliance and submit an appointment request online, or call us directly.",
+    tag: "Online Requests 24/7",
     tone: "blue",
     icon: CalendarLinesIcon,
   },
   {
     label: "Step two",
-    title: "Local Arrival",
-    description: "Our technician calls 30 minutes ahead and arrives with genuine OEM replacement parts in truck.",
-    tag: "Live ETA Updates",
+    title: "Professional Diagnosis",
+    description: "We inspect your appliance, identify the problem, and explain our findings.",
+    tag: "Clear Explanation",
     tone: "amber",
     icon: MapPinIcon,
   },
   {
     label: "Step three",
-    title: "Honest Diagnosis",
-    description: "Crystal-clear breakdown of the issue with fixed quote. Work starts only with your approval.",
-    tag: "No Hidden Surcharges",
+    title: "Upfront Repair Quote",
+    description: "Receive a clear repair quote before any work begins. You decide whether to proceed.",
+    tag: "No Work Without Approval",
     tone: "green",
     icon: ClipboardCheckIcon,
   },
   {
     label: "Step four",
-    title: "Warrantied Fix",
-    description: "Appliance runs whisper-quiet and safe. Protected by our 1-year parts & labor warranty.",
-    tag: "1-Year Peace of Mind",
+    title: "Quality Repair & Warranty",
+    description:
+      "We complete the approved repair using suitable replacement parts and provide applicable warranty coverage.",
+    tag: "90-Day to 1-Year Warranty",
     tone: "green",
     icon: ShieldCheckIcon,
   },

@@ -12,16 +12,16 @@ export default function Certifications() {
     >
       <SectionHeader
         id="certifications-title"
-        eyebrow="Certifications & licenses"
-        title="Credentials You Can Verify"
-        description="Every technician on our team carries current certifications. License and certificate numbers are listed so you can check them yourself."
+        eyebrow="Certification"
+        title="Certified for Refrigerant Work"
+        description="We only list what we can show you. Ask, and we will share the certificate."
         descriptionClassName="leading-5.5 lg:max-w-160 lg:leading-5.5 lg:text-ink-600"
       />
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+      <ul className="grid grid-cols-1 gap-3 lg:max-w-200">
         {CREDENTIALS.map(({ title, description, proof, icon: Icon }) => (
           <li
             key={title}
-            className="flex gap-3.5 rounded-mobile-card bg-surface p-4.5 shadow-card lg:flex-col lg:rounded-card lg:p-6 lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover"
+            className="flex gap-3.5 rounded-mobile-card bg-surface p-4.5 shadow-card lg:gap-5 lg:rounded-card lg:p-6 lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-item bg-brand-50 text-brand lg:size-12 lg:rounded-field lg:bg-brand-100 lg:text-brand-hover">
               <Icon className="size-5 lg:size-6" />

@@ -2,6 +2,40 @@
 
 Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
 
+## Müştəri düzəlişləri (2026-10-30)
+### Mətn düzəlişləri
+- [x] Şirkət adı: `SITE_NAME` = "Fix Appliance Baltimore County" (title, footer, legal)
+- [x] Hero: yerli şirkət, dürüst xidmət, "Same-day appointments when available", 5 county
+- [x] EPA 609, "Universal", "Master", "factory-trained", "OEM" iddiaları bütün saytdan silindi; yalnız EPA 608 (Type I & II)
+- [x] Zəmanət hər yerdə vahid: `WARRANTY` (constants) — Home, About, Services, servis FAQ-ları, booking, FAQ, Footer, Terms
+- [x] 4 addım: müştərinin mətnləri; ETA/30 dəq/1 il/"like new" vədləri silindi
+- [x] Xidmətlər: 9 xidmət, Microwave silindi (səhifə, booking, brend, iş, bloq yazısı), Range və Oven ayrıldı (`/services/range` yeni), Ice Maker yalnız soyuducuya daxili
+- [x] "Most Requested", "Same Day Fix" nişanları datadan silindi
+- [x] About: uydurma rəqəmlər, tarixçə, komanda, lisenziya nömrələri, BBB, sığorta məbləği silindi; yeni başlıq, mətn, dəyərlər, 3 real sertifikat
+- [x] $79 diagnostika haqqı (FAQ, About, booking, Terms); qaz sızması xəbərdarlığı (Contact, FAQ, Terms, Range səhifəsi)
+- [x] Loyalty və Veterans proqramları — FAQ və About-da mətn kimi (ayrıca bölmə dizayn mərhələsində)
+- [x] Xidmət ərazisi: 5 county, prioritet şəhərlər; ZIP mətni "instant"/"15 dəqiqə" vədsiz
+- [x] `info@fixappliance.com` silindi (footer, contact, legal)
+- [x] "Verified reviews" silindi; "View All Reviews" GBP linki gələnə qədər gizlidir
+- [x] Bloq müəllifləri və iş qeydlərindəki uydurma texnik adları → "Fix Appliance" komandası
+### Müştəri email-i (2026-10-30, ikinci tur)
+- [x] About: isti, şəxsi ton — yeni hero lead, Our Story (4 abzas), "How we work", Mission ("pul deyil, müştəri məmnuniyyəti")
+- [x] "What Sets Us Apart": rəqib müqayisə cədvəli silindi → 5 dəyər kartı (dürüst tövsiyə, şəffaf qiymət, hörmətli ünsiyyət, keyfiyyət, zəmanət)
+- [x] Sertifikat: yalnız EPA 608 — "Licensed & Insured" bütün saytdan silindi (trust chip-lər, perks, FAQ, metadata)
+- [x] Zəmanət: "90-Day to 1-Year Warranty" + zəmanət təmiri pulsuzdur (hər yerdə `WARRANTY`)
+- [x] $79: təsdiqlənən təmirdə tam çıxılır, əlavə ödəniş deyil — "Free diagnostics with repair"
+- [x] Sealed-system təmiri soyuducu səhifəsində, kartda və FAQ-da açıq yazıldı
+- [ ] Blog kateqoriya filtri (cihaz növünə görə) — müştəri təklifi, istəyə bağlı
+- [ ] Foto-lar üçün müştəriyə Telegram/email ünvanı verilməli
+### Növbəti (dizayn / material / qərar)
+- [ ] Mobil loqo böyüdülməsi; xidmət kartlarında şəkil böyüdülməsi + nişan yerinin götürülməsi (dizayn)
+- [ ] Loyalty və "Support Our Veterans" üçün ayrıca bölmə (dizayn)
+- [ ] Recent Jobs: nümunə işlər və stok foto-lar çıxarılmalı (Home, /jobs, brend, servis səhifələri) — qərar gözlənilir
+- [ ] Range üçün ayrıca şəkil yoxdur (Oven ilə eyni `oven-range.png`)
+- [x] Google reytinqi/rəy sayı — GBP-dən təsdiqləndi: 5.0 / 167 rəy
+- [ ] Rəy mətnləri (Jessica M., David R., Sarah T.) — GBP-dəki real rəylərlə əvəz olunmalı
+- [ ] Sahibkar adı/foto-su, real email, ZIP siyahısı, real foto-lar
+
 ## Placeholder kimi qalanlar (`#`) — `src/constants/index.ts`
 - [ ] Sosial şəbəkə linkləri (footer) — `SOCIAL_LINKS`
 - [ ] Domen (`fixappliance.com`?) — `SITE_URL` (indi `http://localhost:3000`)
@@ -12,7 +46,7 @@ Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələli
       Qeyd: `.env.local`-da köhnə Margus açarları qalıb (SerpApi, Telegram) — yeniləri ilə əvəz edilməlidir.
 - [ ] "Watch (1 min)" videosu — video faylı və ya linki yoxdur (indi About şəklinə scroll edir)
 - [ ] ZIP yoxlaması — xidmət ZIP siyahısı yoxdur (indi istənilən 5 rəqəmli ZIP booking-ə keçir)
-- [ ] Google reytinqi (5.0 / 115+) — statikdir; SerpApi ilə canlı data (Place ID) istəsən qoşularıq
+- [ ] Google reytinqi (5.0 / 167) — statikdir, yeni rəy gəldikcə əl ilə yenilənməlidir; SerpApi ilə canlı data (Place ID) istəsən qoşularıq
 - [ ] Analytics (GA4 / GTM) — ID lazımdır
 
 ## SEO (bütün səhifələr hazır olandan sonra)

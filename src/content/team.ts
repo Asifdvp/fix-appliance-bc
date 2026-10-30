@@ -1,8 +1,9 @@
 import type { Technician } from "@/types";
 
-/** Technicians named on job pages and blog bylines. */
+/**
+ * Byline for blog posts and job notes. The business is owner-operated, so no individual staff profiles are
+ * published (client brief, 2026-10-30). TODO(BACKLOG): owner name once confirmed.
+ */
 export const TECHNICIANS = {
-  mc: { name: "Michael Carter", role: "Master Technician" },
-  jw: { name: "James Whitaker", role: "Senior Technician" },
-  db: { name: "Daniel Brooks", role: "Laundry Specialist" },
+  team: { name: "Fix Appliance", role: "Appliance repair team" },
 } as const satisfies Record<string, Technician>;

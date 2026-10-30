@@ -4,7 +4,7 @@ import { TECHNICIANS } from "./team";
 // Content from the Blog design export (14 posts). Only "fridge-running-constantly" has a full custom article in the
 // design; the others use the design's generic three-part template until real articles are written (BACKLOG).
 
-/** Blog bylines are our technicians. */
+/** Blog bylines credit the company team (no individual staff profiles). */
 export const BLOG_AUTHORS = TECHNICIANS;
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -19,7 +19,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/fridge-running-constantly.jpg",
     coverAlt: "Technician testing refrigerator condenser coils",
-    author: BLOG_AUTHORS.mc,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "seasonal-maintenance-checklist",
@@ -32,7 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     cover: "/images/blog/seasonal-maintenance-checklist.jpg",
     coverAlt: "Technician working through an appliance maintenance checklist",
-    author: BLOG_AUTHORS.mc,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "extend-appliance-lifespan",
@@ -45,7 +45,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     cover: "/images/blog/extend-appliance-lifespan.jpg",
     coverAlt: "Dishwasher loaded with clean dishes",
-    author: BLOG_AUTHORS.jw,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "washer-wont-spin",
@@ -58,7 +58,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/washer-wont-spin.jpg",
     coverAlt: "Homeowner loading a front-load washing machine",
-    author: BLOG_AUTHORS.db,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "dryer-vent-cleaning",
@@ -71,7 +71,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "3 min read",
     cover: "/images/blog/dryer-vent-cleaning.jpg",
     coverAlt: "Washer and dryer pair in a laundry room",
-    author: BLOG_AUTHORS.db,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "oven-uneven-heat",
@@ -79,12 +79,12 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Burnt edges and raw centers usually point to a failing bake element, a faulty sensor or a door that no longer seals.",
     category: "Troubleshooting",
-    appliance: { slug: "oven", name: "Oven & Range" },
+    appliance: { slug: "oven", name: "Oven" },
     date: "Dec 15, 2025",
     readTime: "5 min read",
     cover: "/images/blog/oven-uneven-heat.jpg",
     coverAlt: "Modern kitchen with a built-in wall oven",
-    author: BLOG_AUTHORS.jw,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "lower-fridge-energy-bill",
@@ -97,7 +97,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/lower-fridge-energy-bill.jpg",
     coverAlt: "Well-organized refrigerator cooling properly",
-    author: BLOG_AUTHORS.mc,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "dishwasher-not-draining",
@@ -110,7 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     cover: "/images/blog/dishwasher-not-draining.jpg",
     coverAlt: "Dishwasher pulled out of the cabinet for service",
-    author: BLOG_AUTHORS.jw,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "repair-or-replace",
@@ -122,7 +122,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     cover: "/images/blog/repair-or-replace.jpg",
     coverAlt: "Vintage kitchen with an old-fashioned icebox",
-    author: BLOG_AUTHORS.mc,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "disposal-humming",
@@ -135,7 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "3 min read",
     cover: "/images/blog/disposal-humming.jpg",
     coverAlt: "Technician repairing a front-load washer",
-    author: BLOG_AUTHORS.db,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "cooktop-glass-care",
@@ -147,7 +147,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/cooktop-glass-care.jpg",
     coverAlt: "Bright kitchen with a glass cooktop and stainless appliances",
-    author: BLOG_AUTHORS.jw,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "ice-maker-not-making-ice",
@@ -160,7 +160,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/ice-maker-not-making-ice.jpg",
     coverAlt: "Refrigerator interior after an ice maker repair",
-    author: BLOG_AUTHORS.mc,
+    author: BLOG_AUTHORS.team,
   },
   {
     slug: "efficient-laundry-habits",
@@ -173,20 +173,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     cover: "/images/blog/efficient-laundry-habits.jpg",
     coverAlt: "Front-load washer with a pile of laundry",
-    author: BLOG_AUTHORS.db,
-  },
-  {
-    slug: "microwave-sparking",
-    title: "Why Is My Microwave Sparking?",
-    excerpt:
-      "Metal, a damaged waveguide cover or worn interior paint can cause arcing. Learn what is safe to use and when to stop.",
-    category: "Troubleshooting",
-    appliance: { slug: "microwave", name: "Microwave" },
-    date: "Aug 27, 2025",
-    readTime: "3 min read",
-    cover: "/images/blog/microwave-sparking.jpg",
-    coverAlt: "Kitchen appliance after repair",
-    author: BLOG_AUTHORS.jw,
+    author: BLOG_AUTHORS.team,
   },
 ];
 
@@ -232,7 +219,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "When to call a professional",
       paragraphs: [
-        "If you have cleaned the coils and checked the gaskets and the refrigerator still runs non-stop, the issue is likely electrical or in the sealed system. Our EPA-certified technicians can diagnose it on the first visit.",
+        "If you have cleaned the coils and checked the gaskets and the refrigerator still runs non-stop, the issue is likely electrical or in the sealed system. We are EPA 608 certified for sealed-system work and can diagnose the cause and give you a clear quote.",
       ],
     },
   ],
@@ -264,7 +251,7 @@ function genericBody(post: BlogPost): BlogSection[] {
     {
       heading: "When to call a professional",
       paragraphs: [
-        "If the problem continues after basic checks, or involves gas lines, refrigerant or internal electrical parts, it is time to call a licensed technician. Attempting these repairs without training can be unsafe and may void your warranty.",
+        "If the problem continues after basic checks, or involves gas lines, refrigerant or internal electrical parts, it is time to call a qualified technician. Attempting these repairs without training can be unsafe and may void your warranty.",
       ],
     },
   ];

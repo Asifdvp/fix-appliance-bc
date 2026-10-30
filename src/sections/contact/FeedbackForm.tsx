@@ -134,8 +134,7 @@ export function FeedbackForm() {
               Share Your Feedback
             </h2>
             <p className="text-sm leading-5.25 text-ink-600">
-              Had a repair with us? Send a complaint, suggestion or compliment. Our service manager reviews every
-              message.
+              Had a repair with us? Send a complaint, suggestion or compliment. We read every message.
             </p>
           </div>
 

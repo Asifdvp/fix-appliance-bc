@@ -1,3 +1,4 @@
+import { WARRANTY } from "@/constants";
 import { COMMITMENTS, WARRANTY_TERMS } from "@/content/about";
 import { CheckDisc, Eyebrow, Section } from "@/shared/ui";
 
@@ -17,7 +18,7 @@ export default function Warranty() {
             id="warranty-title"
             className="text-[28px] leading-8.25 font-extrabold tracking-[-0.7px] text-pretty text-white lg:text-4xl lg:leading-10 lg:tracking-[-0.9px]"
           >
-            Every Repair Is Guaranteed in Writing
+            {WARRANTY.title}
           </h2>
         </div>
         <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">

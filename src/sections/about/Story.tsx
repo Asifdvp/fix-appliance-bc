@@ -30,7 +30,7 @@ export default function Story() {
         </div>
       </div>
 
-      <ol aria-label="Company milestones" className="flex flex-col pl-1 lg:pt-2 lg:pl-0">
+      <ol aria-label="How we work" className="flex flex-col pl-1 lg:pt-2 lg:pl-0">
         {MILESTONES.map(({ year, title, description }, i) => {
           const last = i === MILESTONES.length - 1;
           return (

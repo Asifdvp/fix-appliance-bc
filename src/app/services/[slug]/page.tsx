@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ROUTES } from "@/constants";
+import { ROUTES, WARRANTY } from "@/constants";
 import { SERVICE_DETAILS } from "@/content/service-details";
 import { SERVICES } from "@/content/services";
 import ServiceGuides from "@/sections/service-detail/ServiceGuides";
@@ -13,7 +13,7 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 
 type Params = { slug: string };
 
-const TRUST = ["Same-Day Service", "Licensed & Insured", "EPA 608 & 609 Certified", "90-Day to 1-Yr Warranty"];
+const TRUST = ["Same-Day Appointments", "EPA 608 Certified", "Upfront Quotes", WARRANTY.title];
 
 export const dynamicParams = false;
 
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     description: `${detail.name} repair in Reisterstown, Owings Mills & Baltimore County. ${detail.problems
       .slice(0, 3)
       .map((p) => p.title.toLowerCase())
-      .join(", ")} and more — same-day service, upfront pricing, written warranty.`,
+      .join(", ")} and more — same-day appointments when available, upfront quotes and a 90-day to 1-year warranty.`,
   };
 }
 

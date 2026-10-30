@@ -67,7 +67,7 @@ export default function PostArticle({ post, sections }: { post: BlogPost; sectio
         <p className="flex flex-col gap-0.5">
           <span className="text-[15px] font-extrabold text-ink lg:text-base">Written by {post.author.name}</span>
           <span className="text-[13px] leading-4.5 text-ink-500 lg:text-sm lg:leading-5">
-            {post.author.role} at {SITE_NAME}, EPA 608 &amp; 609 certified
+            {post.author.role} at {SITE_NAME}, EPA 608 certified
           </span>
         </p>
       </footer>

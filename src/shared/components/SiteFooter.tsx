@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT, HOURS, ROUTES, SITE_NAME, SITE_REGION, SOCIAL_LINKS } from "@/constants";
+import { CONTACT, HOURS, ROUTES, SITE_NAME, SITE_REGION, SOCIAL_LINKS, WARRANTY, WORDMARK } from "@/constants";
 import { FOOTER_SERVICES } from "@/content/services";
 import {
   ArrowRightIcon,
@@ -51,14 +51,14 @@ export function SiteFooter() {
               />
               <p className="flex flex-col">
                 <span className="text-lg font-extrabold tracking-[-0.4px] whitespace-nowrap text-white">
-                  {SITE_NAME.toUpperCase()}
+                  {WORDMARK.name.toUpperCase()}
                 </span>
-                <span className="text-xs font-bold tracking-[1px] text-ink-400">{SITE_REGION.toUpperCase()}</span>
+                <span className="text-xs font-bold tracking-[1px] text-ink-400">{WORDMARK.region.toUpperCase()}</span>
               </p>
             </div>
             <p className="text-[13px] leading-4.75">
-              Professional residential appliance repair services in Baltimore County, MD. Dedicated to honest pricing,
-              prompt same-day service, and superior technical craftsmanship.
+              Locally owned residential appliance repair serving Reisterstown, Owings Mills and nearby Maryland
+              communities. Honest diagnosis, clear quotes and professional workmanship.
             </p>
             <ul className="flex gap-2" aria-label="Social media">
               {SOCIAL_LINKS.map(({ label, href, icon }) => {
@@ -105,7 +105,7 @@ export function SiteFooter() {
           </nav>
 
           <div className="flex flex-col gap-2.5 lg:gap-3">
-            <h2 className={HEADING}>Contact &amp; dispatch</h2>
+            <h2 className={HEADING}>Contact</h2>
             <a
               href={CONTACT.phoneHref}
               className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white hover:text-brand lg:text-sm"
@@ -113,16 +113,14 @@ export function SiteFooter() {
               {CONTACT.phone}
               <PhoneIcon className="size-3.75" />
             </a>
-            <a href={CONTACT.emailHref} className={LINK}>
-              {CONTACT.email}
-            </a>
             <p className="text-[13px]">{CONTACT.town}</p>
             <p className="text-[13px]">{HOURS.long}</p>
+            <p className="text-[13px]">{WARRANTY.title}</p>
             <a
               href={CONTACT.phoneHref}
               className="mt-1.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-3 text-sm font-bold text-white shadow-cta transition-all duration-180 hover:-translate-y-px hover:bg-brand-hover hover:text-white lg:mt-0"
             >
-              Call for Immediate Dispatch
+              Call to Book a Repair
               <ArrowRightIcon className="size-3.75" />
             </a>
           </div>

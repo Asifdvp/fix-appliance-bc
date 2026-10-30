@@ -1,217 +1,182 @@
-import { RATING } from "@/constants";
-import { AwardIcon, DocumentIcon, ShieldCheckIcon, WrenchIcon } from "@/shared/icons";
+import { DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { AwardIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
-// TODO(BACKLOG): every business fact on this page (licence/cert numbers, BBB, insurance, staff, repair counts)
-// comes from the design mock-up and must be confirmed by the owner before launch.
+// Client brief (2026-10-30, About Us): warm, personal and genuine — a locally owned business, not a corporation.
+// Only verifiable facts: no founding year, repair counts, staff profiles, licences or accreditations beyond EPA 608.
+// TODO(BACKLOG): owner name, photo and personal story; real company photos.
 
 export const ABOUT_HERO = {
-  eyebrow: "About Fix Appliance",
-  title: "Master-Certified Appliance Repair Since 2011",
-  lead: "A locally owned team of licensed technicians serving Baltimore County homes. We diagnose accurately, quote upfront and back every repair in writing.",
-  trust: [
-    "EPA 608 & 609 Certified",
-    "Licensed & Insured in Maryland",
-    "Factory-Trained Technicians",
-    "90-Day to 1-Yr Warranty",
-  ],
+  eyebrow: `About ${SITE_NAME}`,
+  title: "A Local Appliance Repair Company Built on Trust",
+  lead: "We are a locally owned repair company, and every job is personal to us. We communicate honestly, treat you and your home with respect, and stand behind every repair we make.",
+  trust: ["Locally Owned & Operated", "EPA 608 Certified", "Honest, Upfront Quotes", WARRANTY.title],
   image: "/images/photos/hero-technician-washer.jpg",
-  imageAlt: "Fix Appliance master technician repairing a front-load washer",
+  imageAlt: "Appliance technician repairing a front-load washer",
 };
 
 export type Stat = { value: string; label: string; note: string };
 
 export const ABOUT_STATS: Stat[] = [
-  { value: "15+", label: "Years in business", note: "Serving Baltimore County since 2011" },
-  { value: "12,400+", label: "Repairs completed", note: "Kitchen and laundry appliances" },
-  { value: RATING.value, label: "Google rating", note: `From ${RATING.count} verified reviews` },
-  { value: "92%", label: "Fixed on first visit", note: "Common parts carried on every van" },
+  { value: RATING.value, label: "Google rating", note: `From ${RATING.count} Google reviews` },
+  { value: DIAGNOSTIC_FEE, label: "Diagnostic fee", note: "Free when you go ahead with the repair" },
+  { value: "7 days", label: "Open every day", note: HOURS.long.replace("Mon – Sun: ", "") },
+  { value: "Up to 1 yr", label: "Warranty", note: "90 days to 1 year, by repair and brand" },
 ];
 
 export type Credential = { title: string; description: string; proof: string; icon: IconComponent };
 
 export const CREDENTIALS: Credential[] = [
   {
-    title: "EPA Section 608",
-    description: "Universal certification for sealed refrigerant systems in refrigerators, freezers and ice makers.",
-    proof: "Cert. #608-UNV-44217",
+    title: "EPA Section 608 Certified",
+    description:
+      "Type I and Type II certification to handle refrigerant — required for refrigerator and freezer sealed-system repairs.",
+    proof: "Certificate available on request",
     icon: AwardIcon,
-  },
-  {
-    title: "EPA Section 609",
-    description: "Certified refrigerant handling and recovery for all cooling appliances.",
-    proof: "Cert. #609-MD-30981",
-    icon: AwardIcon,
-  },
-  {
-    title: "Maryland HVACR License",
-    description: "State-licensed for residential appliance and refrigeration service.",
-    proof: "License #HVACR-71452",
-    icon: DocumentIcon,
-  },
-  {
-    title: "Fully Insured",
-    description: "$2M general liability and workers’ compensation on every job.",
-    proof: "Policy on file, available on request",
-    icon: ShieldCheckIcon,
-  },
-  {
-    title: "Factory Trained",
-    description: "Manufacturer training on Sub-Zero, Bosch, Thermador, Whirlpool and Electrolux.",
-    proof: "5 brand programs completed",
-    icon: WrenchIcon,
-  },
-  {
-    title: "BBB Accredited",
-    description: "A+ rating with the Better Business Bureau since 2014.",
-    proof: "Zero unresolved complaints",
-    icon: DocumentIcon,
   },
 ];
 
 export const STORY = {
-  title: "From One Van to Baltimore County’s Trusted Repair Team",
+  title: "A Local Business With a Personal Approach",
   paragraphs: [
-    "Fix Appliance began in 2011 when our founder, a factory-trained technician, saw neighbors replacing appliances that only needed a simple part. He set out to offer honest diagnoses and repairs that last.",
-    "Fifteen years later we are still locally owned. Our technicians live in the communities they serve, and most of our work comes from repeat customers and referrals.",
+    `${SITE_NAME} is a small, locally owned repair company. We live and work in the same communities as our customers, and we take personal responsibility for every repair.`,
+    "We are not a large corporation, and we do not try to look like one. We would rather know our customers by name, be easy to reach and earn your trust one repair at a time.",
+    "Our approach is simple: find the real cause of the problem, explain it in plain words, give you an honest price before any work begins and do the job right. If replacing your appliance makes more sense than repairing it, we will tell you.",
+    "Many of our customers come back to us and recommend us to family and neighbors. Our Google reviews say more about us than we ever could.",
   ],
   image: "/images/photos/kitchen-stainless-suite.jpg",
-  imageAlt: "Bright kitchen with stainless steel appliances serviced by Fix Appliance",
+  imageAlt: "Kitchen with stainless steel appliances",
 };
 
+/** "How we work" steps (rendered by `Story`; `year` is the step number). */
 export type Milestone = { year: string; title: string; description: string };
 
 export const MILESTONES: Milestone[] = [
   {
-    year: "2011",
-    title: "Founded in Reisterstown",
-    description: "Started as a one-van operation focused on refrigerator and washer repair.",
+    year: "01",
+    title: "We listen",
+    description: "Tell us what is happening with your appliance. We take the time to understand the problem.",
   },
   {
-    year: "2015",
-    title: "Expanded across the county",
-    description: "Added a second service van and began covering Owings Mills and Pikesville.",
+    year: "02",
+    title: "Honest diagnosis",
+    description: "We find the real cause and explain your options, including whether a repair is worth it.",
   },
   {
-    year: "2019",
-    title: "Master technician certification",
-    description: "Lead technician earned EPA Universal certification and factory training on premium brands.",
+    year: "03",
+    title: "Clear price first",
+    description: `You get a clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} fee is applied to the repair.`,
   },
   {
-    year: "2024",
-    title: "10,000th repair",
-    description: "Crossed ten thousand completed repairs with a 5.0 average rating.",
+    year: "04",
+    title: "We stand behind it",
+    description: "Every repair comes with a warranty, and any covered repair is done at no additional charge.",
   },
 ];
 
 export const MISSION = {
   statement:
-    "Keep Baltimore County homes running with fast, honest repairs that extend the life of the appliances families rely on every day.",
+    "Our priority isn’t just finishing another repair or making a profit. It’s making sure every customer feels respected, is treated fairly and is genuinely glad they chose us.",
   values: [
     {
-      title: "Honest diagnosis",
-      description: "If a repair isn’t worth the cost, we tell you. We never sell parts you don’t need.",
+      title: "Treated fairly",
+      description: "Honest advice and fair prices, even when the right answer is not to repair.",
     },
     {
-      title: "Done right the first time",
-      description: "Our vans carry the parts most jobs need, so most repairs finish in a single visit.",
+      title: "Treated with respect",
+      description: "Respect for your time, your home and your decision about whether to proceed.",
     },
     {
-      title: "Respect for your home",
-      description: "Shoe covers, drop cloths and a clean workspace when we leave, every time.",
+      title: "Glad you called us",
+      description: "We measure success by how you feel when we leave, not by the size of the invoice.",
     },
   ],
 };
 
-export type TeamMember = {
-  name: string;
-  role: string;
-  years: string;
-  credentials: string;
-  /** TODO(BACKLOG): real portrait, 4:5 */
-  photo?: string;
-};
+/** "What Sets Us Apart": what customers can count on, without comparisons to other companies. */
+export type Value = { title: string; description: string };
 
-export const TEAM: TeamMember[] = [
+export const VALUES: Value[] = [
   {
-    name: "Michael Carter",
-    role: "Founder & Master Technician",
-    years: "18 years",
-    credentials: "EPA Universal · Sub-Zero Certified",
+    title: "Honest recommendations",
+    description: "We tell you what your appliance really needs, and when replacing it makes more sense than a repair.",
   },
-  { name: "James Whitaker", role: "Senior Technician", years: "12 years", credentials: "EPA 608 · Bosch & Thermador" },
   {
-    name: "Daniel Brooks",
-    role: "Laundry Specialist",
-    years: "8 years",
-    credentials: "Whirlpool & Electrolux Trained",
+    title: "Transparent pricing",
+    description: `A clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} diagnostic fee is applied to your repair, not added on top.`,
   },
-  { name: "Anna Reyes", role: "Service Coordinator", years: "6 years", credentials: "Scheduling & customer care" },
-];
-
-export type Comparison = { topic: string; us: string; them: string };
-
-export const COMPARISON: Comparison[] = [
-  { topic: "Price", us: "Upfront written quote before work starts", them: "Price given after the job" },
-  { topic: "Certification", us: "EPA-certified for refrigerant repairs", them: "Often not certified" },
-  { topic: "Parts", us: "Common parts stocked on every van", them: "Return visit to order parts" },
-  { topic: "Warranty", us: "90-day to 1-year parts & labor warranty", them: "30 days or none" },
-  { topic: "Diagnostic fee", us: "Diagnostic fee credited toward repair", them: "Separate trip + diagnostic fees" },
-  { topic: "Scheduling", us: "Same-day appointments, 7 days a week", them: "Weekdays only, multi-day wait" },
+  {
+    title: "Respectful communication",
+    description: "Straight answers in plain words, and respect for your time and your home.",
+  },
+  {
+    title: "Quality workmanship",
+    description: "Careful, professional work on every repair, from the first diagnosis to the final test.",
+  },
+  {
+    title: "We stand behind our repairs",
+    description: `${WARRANTY.terms}`,
+  },
 ];
 
 export const WARRANTY_TERMS = [
-  { value: "90 days", label: "Labor warranty", description: "Covers the workmanship on every repair we perform." },
   {
-    value: "1 year",
-    label: "OEM parts warranty",
-    description: "Covers factory parts we install, including compressors and control boards.",
+    value: "90 days",
+    label: "Standard coverage",
+    description: "Parts and labor on the repairs we perform.",
+  },
+  {
+    value: "Up to 1 year",
+    label: "Extended coverage",
+    description: "Depending on the type of repair and the appliance brand.",
   },
   {
     value: "$0",
-    label: "Return visit fee",
-    description: "If the same problem comes back under warranty, the fix is on us.",
+    label: "Warranty repairs",
+    description: "Any repair covered under our warranty is done at no additional charge.",
   },
 ];
 
 export const COMMITMENTS = [
-  "Arrival within a 2-hour window, or $25 off your repair",
-  "Written quote approved by you before any work begins",
-  "Diagnostic fee credited toward the repair when you proceed",
-  "Genuine OEM or equivalent-quality parts only",
-  "Clean workspace, shoe covers and drop cloths on every visit",
+  "An honest diagnosis and a clear quote before any work begins",
+  `Free diagnostics when you go ahead — the ${DIAGNOSTIC_FEE} fee is applied to your repair`,
+  "Respectful, straightforward communication from start to finish",
+  "Warranty repairs at no additional charge",
+  "Better pricing for returning customers through our loyalty program",
+  "Special assistance for veterans through our Support Our Veterans program",
 ];
 
 export const ABOUT_FAQS: FaqItem[] = [
   {
-    question: "How long has Fix Appliance been in business?",
-    answer: "We have served Baltimore County homes since 2011, with more than 12,400 repairs completed.",
+    question: "Who will come to my home?",
+    answer:
+      "We are a small, locally owned business, so the people you speak with take personal responsibility for your repair.",
   },
   {
-    question: "Are your technicians certified?",
+    question: "What certification do you hold?",
     answer:
-      "Yes. Our technicians are EPA 608 & 609 certified, licensed in Maryland and factory-trained on major brands.",
-  },
-  {
-    question: "Are you licensed and insured?",
-    answer:
-      "We are fully licensed and carry $2M general liability and workers’ compensation coverage. Proof of insurance is available on request.",
+      "We are EPA Section 608 certified (Type I and Type II), the certification required to handle refrigerant, including refrigerator sealed-system repairs.",
   },
   {
     question: "What does your warranty cover?",
-    answer:
-      "Every repair includes a 90-day labor warranty and up to 1 year on OEM parts we install. If the same issue returns under warranty, the return visit is free.",
-  },
-  {
-    question: "Do you run background checks on technicians?",
-    answer: "Yes. Every technician is background-checked, uniformed and carries company ID.",
+    answer: WARRANTY.terms,
   },
   {
     question: "Is the diagnostic fee applied to the repair?",
-    answer: "Yes. When you approve the repair, the diagnostic fee is credited toward the final price.",
+    answer: `Yes. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total repair cost — it is not an extra charge on top of your quote.`,
+  },
+  {
+    question: "Will you tell me if a repair isn’t worth it?",
+    answer: "Yes. If replacing the appliance makes more financial sense than repairing it, we will tell you honestly.",
+  },
+  {
+    question: "Do you have programs for returning customers and veterans?",
+    answer:
+      "Yes. Returning and regular customers can receive better pricing through our loyalty program, and our Support Our Veterans program offers special assistance and consideration to U.S. military veterans.",
   },
   {
     question: "Which areas do you serve?",
-    answer: "We serve Reisterstown, Owings Mills, Pikesville and the surrounding Baltimore County area.",
+    answer:
+      "We serve Reisterstown, Owings Mills, Pikesville, Westminster, Towson, Cockeysville, Parkville, White Marsh, Severna Park and nearby communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties.",
   },
 ];

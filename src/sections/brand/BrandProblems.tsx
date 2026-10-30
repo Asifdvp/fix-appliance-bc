@@ -13,10 +13,10 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
     return service && app ? [{ slug, label: app.label, image: service.image, problems: app.problems }] : [];
   });
   const promises = [
-    "Diagnosis on the first visit",
-    `Common ${brand.name} parts on the truck`,
-    "Written quote before any work",
-    "Repair backed by our warranty",
+    "Careful diagnosis and clear findings",
+    `Experience with ${brand.name} appliances`,
+    "Clear quote before any work begins",
+    "90-day to 1-year warranty",
   ];
 
   return (
