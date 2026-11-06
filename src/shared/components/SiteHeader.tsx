@@ -25,8 +25,8 @@ export function SiteHeader() {
               width={520}
               height={349}
               priority
-              sizes="84px"
-              className="h-11 w-16.5 object-contain sm:h-14 sm:w-21"
+              sizes="(min-width: 640px) 108px, 90px"
+              className="h-15 w-22.5 object-contain sm:h-18 sm:w-27"
             />
           </Link>
 
