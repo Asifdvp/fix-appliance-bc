@@ -17,7 +17,7 @@ export function SiteHeader() {
     <div className="contents lg:sticky lg:top-0 lg:z-50 lg:block">
       <TopBar />
       <header className="sticky top-0 z-50 border-b border-surface-muted bg-white/95 px-4 sm:px-6 lg:static lg:border-b-0 lg:px-8 lg:shadow-header">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 sm:h-20 lg:gap-5 xl:gap-8">
+        <div className="mx-auto flex h-21 max-w-7xl items-center justify-between gap-3 sm:h-25 lg:gap-5 xl:gap-8">
           <Link href={ROUTES.home} aria-label={`${SITE_NAME} home`} className="shrink-0">
             <Image
               src="/images/brand/logo.png"
@@ -25,8 +25,8 @@ export function SiteHeader() {
               width={520}
               height={349}
               priority
-              sizes="(min-width: 640px) 108px, 90px"
-              className="h-15 w-22.5 object-contain sm:h-18 sm:w-27"
+              sizes="(min-width: 640px) 137px, 113px"
+              className="h-19 w-28.25 object-contain sm:h-23 sm:w-34.25"
             />
           </Link>
 

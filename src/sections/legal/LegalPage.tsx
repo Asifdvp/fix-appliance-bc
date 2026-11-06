@@ -104,7 +104,7 @@ export default function LegalPage({ doc }: { doc: LegalDocument }) {
             </aside>
           </article>
 
-          <div className="hidden rounded-card bg-surface p-6 shadow-card lg:sticky lg:top-37.5 lg:block">
+          <div className="hidden rounded-card bg-surface p-6 shadow-card lg:sticky lg:top-42.5 lg:block">
             <TocNav items={toc} title="On this page" />
           </div>
         </div>

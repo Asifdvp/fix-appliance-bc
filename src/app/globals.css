@@ -119,11 +119,11 @@
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     /* Keep focused/anchored content clear of the sticky header and the fixed mobile action bar (WCAG 2.4.11). */
-    scroll-padding-top: 88px;
+    scroll-padding-top: 108px;
     scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom));
 
     @variant lg {
-      scroll-padding-top: 124px;
+      scroll-padding-top: 144px;
       scroll-padding-bottom: 0;
     }
     @variant touch-tablet {

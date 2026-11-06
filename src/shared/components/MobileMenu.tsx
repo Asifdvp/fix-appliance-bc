@@ -70,7 +70,7 @@ export function MobileMenu() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-surface px-5 pt-27.5 pb-30 lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-surface px-5 pt-32.5 pb-30 lg:hidden"
           >
             <div className="mx-auto flex max-w-180 flex-col gap-5">
               <nav aria-label="Mobile">

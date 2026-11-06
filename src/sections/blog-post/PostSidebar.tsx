@@ -11,7 +11,7 @@ type PostSidebarProps = { post: BlogPost; sections: BlogSection[] };
 export default function PostSidebar({ post, sections }: PostSidebarProps) {
   const toc = sections.map((s, i) => ({ id: sectionId(i), label: s.heading }));
   return (
-    <aside aria-label="Guide navigation and help" className="flex flex-col gap-4.5 lg:sticky lg:top-37.5 lg:gap-5">
+    <aside aria-label="Guide navigation and help" className="flex flex-col gap-4.5 lg:sticky lg:top-42.5 lg:gap-5">
       <div className="rounded-mobile-card bg-surface p-5 shadow-card lg:rounded-card lg:p-6">
         <TocNav items={toc} />
       </div>

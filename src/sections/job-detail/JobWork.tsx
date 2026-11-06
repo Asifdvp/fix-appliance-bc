@@ -146,7 +146,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
           </div>
         </div>
 
-        <aside aria-label="Job summary" className="flex flex-col gap-4 lg:sticky lg:top-37.5">
+        <aside aria-label="Job summary" className="flex flex-col gap-4 lg:sticky lg:top-42.5">
           <div className="flex flex-col gap-4.5 rounded-mobile-card bg-surface p-5 shadow-card lg:rounded-card lg:p-6.5">
             <h2 className="text-xl leading-6.5 font-extrabold tracking-[-0.4px] text-ink">Job Summary</h2>
             <dl className="-mt-2">
