@@ -1,44 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT, HOURS, ROUTES, SITE_NAME, SITE_REGION, SOCIAL_LINKS, WARRANTY, WORDMARK } from "@/constants";
-import { FOOTER_SERVICES } from "@/content/services";
-import {
-  ArrowRightIcon,
-  FacebookIcon,
-  GoogleIcon,
-  HeartIcon,
-  LinkedInIcon,
-  PhoneIcon,
-  XIcon,
-  YouTubeIcon,
-} from "@/shared/icons";
+import { CONTACT, HOURS, ROUTES, SITE_NAME, WARRANTY, WORDMARK } from "@/constants";
+import { SERVICES } from "@/content/services";
 
-const SOCIAL_ICONS = {
-  facebook: FacebookIcon,
-  google: GoogleIcon,
-  linkedin: LinkedInIcon,
-  youtube: YouTubeIcon,
-  x: XIcon,
-} as const;
-
+// Design: Home — desktop (updated), 2026-11-05 — no social row, all nine services, plain call button.
 const QUICK_LINKS = [
   { label: "Home", href: ROUTES.home },
   { label: "Appliances", href: ROUTES.services },
   { label: "Brands", href: ROUTES.brands },
   { label: "About Us", href: ROUTES.about },
-  { label: "How It Works", href: `${ROUTES.home}#process` },
   { label: "Recent Jobs", href: ROUTES.jobs },
   { label: "Service Area", href: `${ROUTES.home}#area` },
 ];
 
 const LINK = "text-[13px] text-ink-400 hover:text-brand";
+/** 13px rows 10px apart (26px pitch, as in the design). */
+const LIST = "flex flex-col gap-2.5 text-[13px] leading-4";
 const HEADING = "text-[13px] font-extrabold tracking-[0.8px] text-white uppercase";
 
 export function SiteFooter() {
   return (
     <footer id="contact" data-menu-inert className="bg-ink px-4 pt-12 pb-6 text-ink-400 sm:px-6 lg:px-8 lg:pt-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:gap-10">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <Image
@@ -60,27 +44,11 @@ export function SiteFooter() {
               Locally owned residential appliance repair serving Reisterstown, Owings Mills and nearby Maryland
               communities. Honest diagnosis, clear quotes and professional workmanship.
             </p>
-            <ul className="flex gap-2" aria-label="Social media">
-              {SOCIAL_LINKS.map(({ label, href, icon }) => {
-                const Icon = SOCIAL_ICONS[icon];
-                return (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      aria-label={label}
-                      className="flex size-8 items-center justify-center rounded-full bg-ink-800 text-line hover:bg-brand hover:text-white"
-                    >
-                      <Icon className="size-3.75" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
 
           <nav aria-label="Quick links" className="flex flex-col gap-2.5">
             <h2 className={HEADING}>Quick links</h2>
-            <ul className="flex flex-col gap-2.5">
+            <ul className={LIST}>
               {QUICK_LINKS.map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className={LINK}>
@@ -93,8 +61,8 @@ export function SiteFooter() {
 
           <nav aria-label="Services" className="flex flex-col gap-2.5">
             <h2 className={HEADING}>Services</h2>
-            <ul className="flex flex-col gap-2.5">
-              {FOOTER_SERVICES.map(({ slug, repairLabel }) => (
+            <ul className={LIST}>
+              {SERVICES.map(({ slug, repairLabel }) => (
                 <li key={slug}>
                   <Link href={ROUTES.service(slug)} className={LINK}>
                     {repairLabel}
@@ -104,43 +72,37 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="flex flex-col gap-2.5 lg:gap-3">
+          <div className="flex flex-col gap-2.5 text-[13px] leading-4 lg:gap-3">
             <h2 className={HEADING}>Contact</h2>
-            <a
-              href={CONTACT.phoneHref}
-              className="inline-flex items-center gap-1.5 text-[15px] font-bold text-white hover:text-brand lg:text-sm"
-            >
+            <a href={CONTACT.phoneHref} className="text-[15px] font-bold text-white hover:text-brand lg:text-sm">
               {CONTACT.phone}
-              <PhoneIcon className="size-3.75" />
             </a>
             <p className="text-[13px]">{CONTACT.town}</p>
             <p className="text-[13px]">{HOURS.long}</p>
             <p className="text-[13px]">{WARRANTY.title}</p>
             <a
               href={CONTACT.phoneHref}
-              className="mt-1.5 flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-3 text-sm font-bold text-white shadow-cta transition-all duration-180 hover:-translate-y-px hover:bg-brand-hover hover:text-white lg:mt-0"
+              className="mt-1.5 flex min-h-11 items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-bold text-white shadow-cta transition-all duration-180 hover:-translate-y-px hover:bg-brand-hover hover:text-white lg:mt-0"
             >
-              Call to Book a Repair
-              <ArrowRightIcon className="size-3.75" />
+              Call to Schedule a Repair
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 border-t border-ink-800 pt-5 text-[13px] text-ink-400 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:border-t-0">
+        <div className="flex flex-col gap-2.5 border-t border-ink-800 pt-5 text-[13px] text-ink-400 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:gap-x-1.5">
             <Link href={ROUTES.privacy} className="whitespace-nowrap text-ink-400 hover:text-brand">
               Privacy Policy
             </Link>
+            <span aria-hidden="true" className="hidden lg:inline">
+              ·
+            </span>
             <Link href={ROUTES.terms} className="whitespace-nowrap text-ink-400 hover:text-brand">
               Terms of Service
             </Link>
-            <span className="whitespace-nowrap">
-              Built with <HeartIcon className="inline size-3 align-[-1px] text-emergency" />
-              <span className="sr-only">love</span> in {SITE_REGION}
-            </span>
           </div>
         </div>
       </div>

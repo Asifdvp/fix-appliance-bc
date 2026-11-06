@@ -91,14 +91,5 @@ export const MOBILE_NAV_LINKS: NavLink[] = [
   ...NAV_LINKS,
 ];
 
-/** TODO(BACKLOG): real profile URLs. */
-export const SOCIAL_LINKS = [
-  { label: "Facebook", href: "#", icon: "facebook" },
-  { label: "Google Business Profile", href: "#", icon: "google" },
-  { label: "LinkedIn", href: "#", icon: "linkedin" },
-  { label: "YouTube", href: "#", icon: "youtube" },
-  { label: "X", href: "#", icon: "x" },
-] as const;
-
 /** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
 export const REVIEWS_HREF = "";

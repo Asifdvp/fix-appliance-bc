@@ -2,6 +2,7 @@
 import About from "@/sections/home/About";
 import BrandStrip from "@/sections/shared/BrandStrip";
 import Faq from "@/sections/shared/Faq";
+import GivingBack from "@/sections/home/GivingBack";
 import Guides from "@/sections/home/Guides";
 import Hero from "@/sections/home/Hero";
 import Process from "@/sections/home/Process";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <BrandStrip />
       <Services />
       <About />
+      <GivingBack />
       <Process />
       <RecentJobs />
       <Reviews />

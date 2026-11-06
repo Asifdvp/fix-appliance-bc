@@ -2,14 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BOOK_HREF, ROUTES } from "@/constants";
 import { ArrowRightIcon } from "@/shared/icons";
-import { cn } from "@/shared/lib/utils";
-import { Badge, Chip } from "@/shared/ui";
+import { Chip } from "@/shared/ui";
 import type { Service } from "@/types";
-
-const BADGES = {
-  "most-requested": { label: "Most requested", tone: "brand" },
-  "same-day": { label: "Same day fix", tone: "amber" },
-} as const;
 
 const ACTION =
   "mt-auto flex min-h-11.5 items-center justify-center gap-2 rounded-full bg-surface-muted px-5 text-[15px] font-bold text-ink transition-colors duration-180 hover:bg-line hover:text-ink lg:min-h-0 lg:gap-1.5 lg:py-2.5 lg:text-sm lg:text-ink-800";
@@ -22,16 +16,8 @@ type ServiceCardProps = {
 
 /** One appliance per card (design: ServiceCard) — used on Home and Services. */
 export function ServiceCard({ service, action }: ServiceCardProps) {
-  const badge = service.badge ? BADGES[service.badge] : null;
   return (
     <li className="group relative flex flex-col gap-3.5 rounded-card bg-surface p-5 shadow-card transition-all duration-180 lg:gap-3 lg:p-5.25 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover">
-      {/* Badge slot keeps images aligned across a row on desktop. */}
-      <Badge
-        tone={badge?.tone}
-        className={cn("absolute top-4 left-5 lg:static lg:self-start", !badge && "hidden lg:invisible lg:inline-flex")}
-      >
-        {badge?.label ?? "Badge"}
-      </Badge>
       <div className="flex h-30 items-center justify-center overflow-hidden lg:h-37.5">
         <Image
           src={service.image}

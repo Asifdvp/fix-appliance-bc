@@ -3,9 +3,9 @@ import { ROUTES } from "@/constants";
 import { ABOUT_FAQS, ABOUT_HERO } from "@/content/about";
 import AboutStats from "@/sections/about/AboutStats";
 import Certifications from "@/sections/about/Certifications";
-import Comparison from "@/sections/about/Comparison";
-import Mission from "@/sections/about/Mission";
+import Programs from "@/sections/about/Programs";
 import Story from "@/sections/about/Story";
+import Values from "@/sections/about/Values";
 import Warranty from "@/sections/about/Warranty";
 import Faq from "@/sections/shared/Faq";
 import Reviews from "@/sections/shared/Reviews";
@@ -24,12 +24,12 @@ export default function AboutPage() {
     <>
       <PageHero crumbs={[{ label: "Home", href: ROUTES.home }, { label: "About Us" }]} {...ABOUT_HERO} />
       <AboutStats />
-      <Certifications />
       <Story />
-      <Mission />
-      <Comparison />
+      <Values />
+      <Certifications />
       <Warranty />
-      <Reviews />
+      <Programs />
+      <Reviews variant="compact" />
       <Faq items={ABOUT_FAQS} />
       <RevealOnScroll />
     </>

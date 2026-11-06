@@ -7,32 +7,28 @@ export default function Certifications() {
       id="certifications"
       tone="subtle"
       aria-labelledby="certifications-title"
-      containerClassName="flex flex-col gap-6 lg:gap-8"
+      padding="py-12 lg:py-18"
+      containerClassName="flex flex-col gap-6 lg:gap-10"
       data-reveal
     >
       <SectionHeader
         id="certifications-title"
-        eyebrow="Certification"
-        title="Certified for Refrigerant Work"
-        description="We only list what we can show you. Ask, and we will share the certificate."
-        descriptionClassName="leading-5.5 lg:max-w-160 lg:leading-5.5 lg:text-ink-600"
+        eyebrow="Qualifications"
+        title="Our Certification"
+        description="Only the qualifications we hold. We are happy to show documentation on request."
+        className="lg:[&_h2]:leading-10.5 [&>div]:gap-2 lg:[&>div]:gap-2.5"
+        descriptionClassName="leading-5.5 lg:text-base lg:leading-6.25 lg:text-ink-600"
       />
       <ul className="grid grid-cols-1 gap-3 lg:max-w-200">
-        {CREDENTIALS.map(({ title, description, proof, icon: Icon }) => (
-          <li
-            key={title}
-            className="flex gap-3.5 rounded-mobile-card bg-surface p-4.5 shadow-card lg:gap-5 lg:rounded-card lg:p-6 lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover"
-          >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-item bg-brand-50 text-brand lg:size-12 lg:rounded-field lg:bg-brand-100 lg:text-brand-hover">
-              <Icon className="size-5 lg:size-6" />
+        {CREDENTIALS.map(({ title, description, icon: Icon }) => (
+          <li key={title} className="flex gap-3.5 rounded-mobile-card bg-surface p-4.5 shadow-card lg:gap-5 lg:p-6.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-item bg-brand-50 text-brand lg:size-12 lg:rounded-field">
+              <Icon className="size-4.5" />
             </span>
-            <div className="flex flex-1 flex-col gap-1 lg:gap-3.5">
+            <div className="flex flex-col gap-1 lg:gap-2">
               <h3 className="text-base font-extrabold text-ink lg:text-lg lg:leading-6">{title}</h3>
-              <p className="text-[13px] leading-4.75 text-pretty text-ink-600 lg:text-sm lg:leading-5.25">
+              <p className="text-[13px] leading-4.75 text-pretty text-ink-600 lg:text-sm lg:leading-5.5">
                 {description}
-              </p>
-              <p className="mt-1 text-xs font-bold text-ink-700 lg:mt-auto lg:border-t lg:border-surface-muted lg:pt-3 lg:text-[13px] lg:text-ink-500">
-                {proof}
               </p>
             </div>
           </li>

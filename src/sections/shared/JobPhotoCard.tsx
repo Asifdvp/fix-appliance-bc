@@ -19,10 +19,12 @@ type JobPhotoCardProps = {
   photos: JobPhoto[];
   /** Appliance image shown when a job has no photos yet. */
   fallback?: string;
+  /** Show the "View Job Details" cue on desktop too (the Home design drops it from `lg`). */
+  desktopCta?: boolean;
 };
 
 /** Job teaser with a two-photo strip (e.g. Before | After). The title link covers the whole card. */
-export function JobPhotoCard({ slug, title, town, symptom, photos, fallback }: JobPhotoCardProps) {
+export function JobPhotoCard({ slug, title, town, symptom, photos, fallback, desktopCta = true }: JobPhotoCardProps) {
   const shown = photos.length > 1 ? [photos[0], photos[photos.length - 1]] : photos;
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-mobile-card bg-surface shadow-[0px_10px_30px_-5px_rgba(15,23,42,0.08)] transition-all duration-180 lg:rounded-card lg:shadow-photo lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover">
@@ -55,7 +57,10 @@ export function JobPhotoCard({ slug, title, town, symptom, photos, fallback }: J
         </h3>
         <p className="text-[13px] leading-4.25 text-ink-600">{symptom}</p>
         <span
-          className="inline-flex items-center gap-2 text-[15px] font-bold text-brand-hover group-hover:text-brand lg:gap-1.5 lg:text-sm"
+          className={cn(
+            "inline-flex items-center gap-2 text-[15px] font-bold text-brand-hover group-hover:text-brand lg:gap-1.5 lg:text-sm",
+            !desktopCta && "lg:hidden",
+          )}
           aria-hidden="true"
         >
           View Job Details

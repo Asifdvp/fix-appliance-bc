@@ -28,6 +28,7 @@ export default function RecentJobs() {
             title={job.title}
             town={job.town}
             symptom={job.symptom}
+            desktopCta={false}
             photos={[
               { src: job.before, tag: "Before" },
               { src: job.after, tag: "After" },

@@ -1,6 +1,29 @@
 ﻿# Fix Appliance — Backlog / Xatırlatmalar
 
-Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+
+## About dizayn yeniləməsi (2026-11-06, `specs/014-about-design-update`)
+- [x] Yeni sıra: hero, statistika, hekayə, dəyərlər, sertifikat, zəmanət, proqramlar, rəylər, FAQ
+- [x] Yeni: tünd dəyərlər bölməsi, Veterans + Loyalty bölməsi (`/about#giving-back`), kompakt rəylər (inisiallarla)
+- [x] Silindi: "How we work" timeline, müqayisə/Mission bölmələri, $79 statistikası (mətndə qalır)
+- [x] Export-dakı "Licensed & Insured", "90 days", "115+" götürülmədi — müştərinin son email-i əsasdır
+- [ ] **Sahibkar:** ad, foto, bir neçə cümlə → `OWNER` (`src/content/about.ts`). Boş olanda kart gizlidir, yerində şirkət şəkli var
+- [ ] **Foto:** xidmət maşını + alətlər → `STORY.gallery`. Boş olanda görünmür
+- [ ] Dizayndakı "Reliability — We show up when we say we will" götürülmədi (dəqiq gəliş vədi); müştəri istəsə əlavə olunar
+- [ ] Müştəri təsdiqləməli: "zəng edəndə birbaşa təmir edən adamla danışırsınız" ifadəsi; Licensed & Insured-in silinməsi; zəmanət (dizayn 90 gün, email 90 gün – 1 il)
+
+## Home dizayn yeniləməsi (2026-11-05, `specs/013-home-design-update`)
+- [x] Yeni export-lar (`fix-appliance/home/`) köhnə export-larla və canlı səhifə ilə müqayisə olundu (1440 / 768 / 390)
+- [x] Şəkillər: export-dakı 29 + 25 faylın hamısı `public/images`-dəkilərlə eynidir — yeni şəkil yoxdur
+- [x] Xidmət kartları: nişan sırası tam götürüldü (şəkil kartın ilk elementidir)
+- [x] Yeni "Support Our Veterans" + "Customer Loyalty Program" bölməsi (About-dan sonra, About səhifəsinə link)
+- [x] Recent Jobs (desktop): "View Job Details" götürüldü (mobildə qalır, `/jobs` səhifəsində dəyişməyib)
+- [x] Footer: sosial ikonlar, "How It Works", "Built with ♥" götürüldü; 9 xidmət; düymə "Call to Schedule a Repair"; 4 bərabər sütun; link addımı 26px
+- [x] A11y: About statistika qeydlərinin kontrastı düzəldildi (4.37 → 7:1)
+- [ ] Header: yeni export-da "Services" dropdown oxu yoxdur — dropdown saxlanıldı, müştəri ilə dəqiqləşdirilməli
+- [ ] Mobil loqo və kart şəkilləri: yeni dizaynda ölçülər dəyişməyib (66×44, 150px) — müştəri böyütmə istəmişdi, qərar lazımdır
+- [ ] WhatsApp düyməsi: ağ mətn `#25d366` üzərində 1.98:1 kontrast (WCAG 1.4.3) — dizayn rəngidir, müştəri ilə razılaşdırılmalı
+- [ ] Mobil export bölməni Recent Jobs-dan sonra qoyur, desktop isə About-dan sonra — desktop qaydası tətbiq olundu
 
 ## Müştəri düzəlişləri (2026-10-30)
 ### Mətn düzəlişləri
@@ -28,8 +51,9 @@ Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələli
 - [ ] Blog kateqoriya filtri (cihaz növünə görə) — müştəri təklifi, istəyə bağlı
 - [ ] Foto-lar üçün müştəriyə Telegram/email ünvanı verilməli
 ### Növbəti (dizayn / material / qərar)
-- [ ] Mobil loqo böyüdülməsi; xidmət kartlarında şəkil böyüdülməsi + nişan yerinin götürülməsi (dizayn)
-- [ ] Loyalty və "Support Our Veterans" üçün ayrıca bölmə (dizayn)
+- [ ] Mobil loqo böyüdülməsi; xidmət kartlarında şəkil böyüdülməsi (yuxarıdakı Home dizayn yeniləməsinə bax)
+- [x] Xidmət kartlarında nişan yerinin götürülməsi (2026-11-05)
+- [x] Loyalty və "Support Our Veterans" üçün ayrıca bölmə — Home-da (2026-11-05)
 - [ ] Recent Jobs: nümunə işlər və stok foto-lar çıxarılmalı (Home, /jobs, brend, servis səhifələri) — qərar gözlənilir
 - [ ] Range üçün ayrıca şəkil yoxdur (Oven ilə eyni `oven-range.png`)
 - [x] Google reytinqi/rəy sayı — GBP-dən təsdiqləndi: 5.0 / 167 rəy
@@ -37,7 +61,7 @@ Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələli
 - [ ] Sahibkar adı/foto-su, real email, ZIP siyahısı, real foto-lar
 
 ## Placeholder kimi qalanlar (`#`) — `src/constants/index.ts`
-- [ ] Sosial şəbəkə linkləri (footer) — `SOCIAL_LINKS`
+- [x] Sosial şəbəkə linkləri — yeni footer dizaynında sosial sıra yoxdur, `SOCIAL_LINKS` silindi (real profillər olsa geri əlavə oluna bilər)
 - [ ] Domen (`fixappliance.com`?) — `SITE_URL` (indi `http://localhost:3000`)
 - [ ] Google rəylər səhifəsi — `REVIEWS_HREF` ("View All Reviews")
 - [ ] Contact səhifəsindəki rəy (feedback) formu — `src/sections/contact/submitFeedback.ts` stub-dır, heç yerə göndərmir (booking ilə eyni backend-ə qoşulacaq)
@@ -69,12 +93,6 @@ Bütün səhifələr hazırdır (`specs/001`–`012`). Aşağıdakılar hələli
 - [x] Job Detail — 12 səhifə `/jobs/<slug>` (`specs/010-job-detail`)
 - [x] Contact `/contact` (`specs/011-contact-page`)
 - [x] Privacy Policy + Terms of Service (`specs/012-legal-pages`) — dizayn yox idi, design system ilə quruldu
-
-## About səhifəsi — sahibkar təsdiqləməlidir (`src/content/about.ts`)
-- [ ] Lisenziya / sertifikat nömrələri: EPA 608 `#608-UNV-44217`, EPA 609 `#609-MD-30981`, MD HVACR `#HVACR-71452`
-- [ ] BBB A+ (2014-dən), $2M sığorta, "5 brand programs", "12,400+ repairs", "92% first visit", 2011/2015/2019/2024 tarixçəsi
-- [ ] Komanda: adlar, vəzifələr, təcrübə illəri və **foto-lar** (hazırda inisiallı placeholder; 4:5 portret lazımdır)
-- [ ] "$25 off" gecikmə zəmanəti, "$0 return visit" şərtləri
 
 ## Service Detail — məzmun (`src/content/service-details.ts`)
 - [ ] İş və bələdçi fotoları dizaynda bütün xidmətlər üçün eyni 8 placeholder-dir (məs. soyuducu işində qabyuyan foto) — hər cihaz üçün real before/after foto lazımdır

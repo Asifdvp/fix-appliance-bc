@@ -1,16 +1,21 @@
-import { DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
-import { AwardIcon } from "@/shared/icons";
+import { CONTACT, DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
-// Client brief (2026-10-30, About Us): warm, personal and genuine — a locally owned business, not a corporation.
-// Only verifiable facts: no founding year, repair counts, staff profiles, licences or accreditations beyond EPA 608.
-// TODO(BACKLOG): owner name, photo and personal story; real company photos.
+// Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
+// differ: EPA 608 only (no licence or insurance), warranty 90 days to 1 year, $79 fully applied to an approved repair.
+// TODO(BACKLOG): owner name, photo and bio; service vehicle and tools photos; real company photos.
 
 export const ABOUT_HERO = {
-  eyebrow: `About ${SITE_NAME}`,
-  title: "A Local Appliance Repair Company Built on Trust",
-  lead: "We are a locally owned repair company, and every job is personal to us. We communicate honestly, treat you and your home with respect, and stand behind every repair we make.",
-  trust: ["Locally Owned & Operated", "EPA 608 Certified", "Honest, Upfront Quotes", WARRANTY.title],
+  eyebrow: "About Fix Appliance",
+  title: "A Local Appliance Repair Company Built on Trust.",
+  lead: `At ${SITE_NAME}, we believe appliance repair should be straightforward, honest, and dependable. As a locally owned business, we take personal responsibility for the quality of our work and the experience of every customer we serve.`,
+  trust: [
+    "Locally Owned & Operated",
+    "EPA Section 608 Certified (Type I & II)",
+    "Honest, Upfront Quotes",
+    WARRANTY.title,
+  ],
   image: "/images/photos/hero-technician-washer.jpg",
   imageAlt: "Appliance technician repairing a front-load washer",
 };
@@ -19,141 +24,127 @@ export type Stat = { value: string; label: string; note: string };
 
 export const ABOUT_STATS: Stat[] = [
   { value: RATING.value, label: "Google rating", note: `From ${RATING.count} Google reviews` },
-  { value: DIAGNOSTIC_FEE, label: "Diagnostic fee", note: "Free when you go ahead with the repair" },
   { value: "7 days", label: "Open every day", note: HOURS.long.replace("Mon – Sun: ", "") },
   { value: "Up to 1 yr", label: "Warranty", note: "90 days to 1 year, by repair and brand" },
-];
-
-export type Credential = { title: string; description: string; proof: string; icon: IconComponent };
-
-export const CREDENTIALS: Credential[] = [
-  {
-    title: "EPA Section 608 Certified",
-    description:
-      "Type I and Type II certification to handle refrigerant — required for refrigerator and freezer sealed-system repairs.",
-    proof: "Certificate available on request",
-    icon: AwardIcon,
-  },
+  { value: "24/7", label: "Online requests", note: "Book anytime, we confirm in business hours" },
 ];
 
 export const STORY = {
-  title: "A Local Business With a Personal Approach",
+  title: "Owner-Operated, Personally Accountable",
   paragraphs: [
-    `${SITE_NAME} is a small, locally owned repair company. We live and work in the same communities as our customers, and we take personal responsibility for every repair.`,
-    "We are not a large corporation, and we do not try to look like one. We would rather know our customers by name, be easy to reach and earn your trust one repair at a time.",
-    "Our approach is simple: find the real cause of the problem, explain it in plain words, give you an honest price before any work begins and do the job right. If replacing your appliance makes more sense than repairing it, we will tell you.",
-    "Many of our customers come back to us and recommend us to family and neighbors. Our Google reviews say more about us than we ever could.",
+    "We are not a call center or a national chain. When you call Fix Appliance, you deal directly with the person who will diagnose and repair your appliance.",
+    "Our approach is simple: carefully diagnose the problem, explain the available options, provide a clear repair quote, and complete the work professionally.",
+    "We believe customers deserve honest recommendations, even when replacing an appliance makes more financial sense than repairing it.",
   ],
+  /** Shown until `OWNER` is filled in. */
   image: "/images/photos/kitchen-stainless-suite.jpg",
   imageAlt: "Kitchen with stainless steel appliances",
+  /** TODO(BACKLOG): service vehicle and tools & equipment photos; the two tiles appear once added. */
+  gallery: [] as { src: string; alt: string }[],
 };
 
-/** "How we work" steps (rendered by `Story`; `year` is the step number). */
-export type Milestone = { year: string; title: string; description: string };
+export type Owner = { name: string; role: string; bio: string; photo: string; photoAlt: string };
 
-export const MILESTONES: Milestone[] = [
-  {
-    year: "01",
-    title: "We listen",
-    description: "Tell us what is happening with your appliance. We take the time to understand the problem.",
-  },
-  {
-    year: "02",
-    title: "Honest diagnosis",
-    description: "We find the real cause and explain your options, including whether a repair is worth it.",
-  },
-  {
-    year: "03",
-    title: "Clear price first",
-    description: `You get a clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} fee is applied to the repair.`,
-  },
-  {
-    year: "04",
-    title: "We stand behind it",
-    description: "Every repair comes with a warranty, and any covered repair is done at no additional charge.",
-  },
-];
+/** TODO(BACKLOG): "Meet the owner" card; it stays hidden until the client sends a name, photo and a few sentences. */
+export const OWNER: Owner | null = null;
 
-export const MISSION = {
+export const VALUES_INTRO = {
+  eyebrow: "What we stand for",
+  title: "The Values Our Company Is Built On",
   statement:
     "Our priority isn’t just finishing another repair or making a profit. It’s making sure every customer feels respected, is treated fairly and is genuinely glad they chose us.",
-  values: [
-    {
-      title: "Treated fairly",
-      description: "Honest advice and fair prices, even when the right answer is not to repair.",
-    },
-    {
-      title: "Treated with respect",
-      description: "Respect for your time, your home and your decision about whether to proceed.",
-    },
-    {
-      title: "Glad you called us",
-      description: "We measure success by how you feel when we leave, not by the size of the invoice.",
-    },
-  ],
 };
 
-/** "What Sets Us Apart": what customers can count on, without comparisons to other companies. */
 export type Value = { title: string; description: string };
 
 export const VALUES: Value[] = [
   {
     title: "Honest recommendations",
-    description: "We tell you what your appliance really needs, and when replacing it makes more sense than a repair.",
+    description: "We tell you what we find, what it will cost and whether the repair is worth it.",
   },
   {
     title: "Transparent pricing",
-    description: `A clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} diagnostic fee is applied to your repair, not added on top.`,
+    description: `A clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} fee goes toward your repair.`,
   },
   {
     title: "Respectful communication",
-    description: "Straight answers in plain words, and respect for your time and your home.",
+    description: "Straight answers in plain words, and care for your home, your time and your budget.",
   },
   {
     title: "Quality workmanship",
-    description: "Careful, professional work on every repair, from the first diagnosis to the final test.",
+    description: "Careful diagnosis, suitable parts and work done properly.",
   },
   {
-    title: "We stand behind our repairs",
-    description: `${WARRANTY.terms}`,
+    title: "Standing behind our repairs",
+    description: "Our warranty runs 90 days to 1 year, and covered repairs are done at no additional charge.",
   },
 ];
 
-export const WARRANTY_TERMS = [
+export type Credential = { title: string; description: string; icon: IconComponent };
+
+export const CREDENTIALS: Credential[] = [
   {
-    value: "90 days",
-    label: "Standard coverage",
-    description: "Parts and labor on the repairs we perform.",
+    title: "EPA Section 608 — Type I & Type II",
+    description:
+      "Certified to handle refrigerant on small appliances (Type I) and high-pressure systems (Type II), including refrigerator sealed-system repairs.",
+    icon: ShieldCheckIcon,
+  },
+];
+
+export const WARRANTY_TERMS: Value[] = [
+  {
+    title: "Standard coverage",
+    description: "90 days on installed parts and labor.",
   },
   {
-    value: "Up to 1 year",
-    label: "Extended coverage",
-    description: "Depending on the type of repair and the appliance brand.",
+    title: "Extended coverage",
+    description:
+      "Up to 1 year, depending on the type of repair and the appliance brand. Your exact coverage is listed on your invoice.",
   },
   {
-    value: "$0",
-    label: "Warranty repairs",
-    description: "Any repair covered under our warranty is done at no additional charge.",
+    title: "Free warranty repairs",
+    description: "Any repair covered under our warranty is performed at no additional charge.",
   },
 ];
 
 export const COMMITMENTS = [
-  "An honest diagnosis and a clear quote before any work begins",
-  `Free diagnostics when you go ahead — the ${DIAGNOSTIC_FEE} fee is applied to your repair`,
-  "Respectful, straightforward communication from start to finish",
-  "Warranty repairs at no additional charge",
-  "Better pricing for returning customers through our loyalty program",
-  "Special assistance for veterans through our Support Our Veterans program",
+  "We inspect your appliance, identify the problem and explain our findings.",
+  "You receive a clear repair quote before any work begins. You decide whether to proceed.",
+  `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total cost.`,
+  "If replacing makes more financial sense than repairing, we will tell you.",
+  "We complete the approved repair using suitable replacement parts.",
+  `Open ${HOURS.long.replace("Mon – Sun: ", "")}, seven days a week. Online requests accepted 24/7.`,
 ];
+
+export const VETERANS_PROGRAM = {
+  eyebrow: "Support Our Veterans",
+  title: "Support Our Veterans — Giving Back to Those Who Served",
+  paragraphs: [
+    `At ${SITE_NAME}, we proudly recognize and honor the men and women who have served our country.`,
+    "We believe that appreciation should go beyond words. That’s why we have a special support program dedicated to helping veterans with their appliance repair needs.",
+    "Our goal is simple: to give back to those who have given so much through respectful service, personal attention, and meaningful assistance.",
+  ],
+  cta: "Ask About Veteran Support",
+  href: CONTACT.phoneHref,
+  note: "Veterans: please mention your service when you book.",
+};
+
+export const LOYALTY_PROGRAM = {
+  eyebrow: "Customer Loyalty Program",
+  title: "Better Pricing for Returning Customers",
+  description:
+    "Returning and regular customers have the opportunity to receive better pricing on our repair services. It is our way of showing appreciation to customers who continue to choose our company for their appliance repair needs.",
+  cta: "Ask About Loyalty Pricing",
+  href: CONTACT.phoneHref,
+};
 
 export const ABOUT_FAQS: FaqItem[] = [
   {
-    question: "Who will come to my home?",
-    answer:
-      "We are a small, locally owned business, so the people you speak with take personal responsibility for your repair.",
+    question: "Are you a local company?",
+    answer: `Yes. ${SITE_NAME} is a locally owned, owner-operated residential appliance repair business.`,
   },
   {
-    question: "What certification do you hold?",
+    question: "What certifications do you hold?",
     answer:
       "We are EPA Section 608 certified (Type I and Type II), the certification required to handle refrigerant, including refrigerator sealed-system repairs.",
   },
@@ -162,17 +153,16 @@ export const ABOUT_FAQS: FaqItem[] = [
     answer: WARRANTY.terms,
   },
   {
-    question: "Is the diagnostic fee applied to the repair?",
-    answer: `Yes. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total repair cost — it is not an extra charge on top of your quote.`,
+    question: "Will I know the price before the repair starts?",
+    answer: `Yes. We diagnose the problem first and give you a clear repair quote. No work begins until you approve it. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total repair cost — it is not an extra charge on top of your quote.`,
   },
   {
-    question: "Will you tell me if a repair isn’t worth it?",
+    question: "Will you tell me if a repair is not worth it?",
     answer: "Yes. If replacing the appliance makes more financial sense than repairing it, we will tell you honestly.",
   },
   {
-    question: "Do you have programs for returning customers and veterans?",
-    answer:
-      "Yes. Returning and regular customers can receive better pricing through our loyalty program, and our Support Our Veterans program offers special assistance and consideration to U.S. military veterans.",
+    question: "What are your hours?",
+    answer: `We work ${HOURS.long.replace("Mon – Sun: ", "").replace(" – ", " to ")}, seven days a week. You can submit an appointment request online at any time.`,
   },
   {
     question: "Which areas do you serve?",

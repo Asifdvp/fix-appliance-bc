@@ -7,8 +7,6 @@ export type NavLink = {
   href: string;
 };
 
-export type ServiceBadge = "most-requested" | "same-day";
-
 export type Service = {
   slug: string;
   /** Card title, e.g. "Refrigerators" */
@@ -22,7 +20,6 @@ export type Service = {
   models: string;
   symptoms: [string, string, string];
   cta: string;
-  badge?: ServiceBadge;
   image: string;
   imageAlt: string;
   icon: IconComponent;

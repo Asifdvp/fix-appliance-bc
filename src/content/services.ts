@@ -131,6 +131,3 @@ export const SERVICES: Service[] = [
     icon: IceMakerIcon,
   },
 ];
-
-/** Footer shows the first seven services, as in the design. */
-export const FOOTER_SERVICES = SERVICES.slice(0, 7);

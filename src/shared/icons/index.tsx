@@ -108,6 +108,15 @@ export const ShieldCheckIcon = stroke(
     <path d="M8.8 11.9l2.3 2.3 4.1-4.5" />
   </>,
 );
+export const ShieldStarIcon = stroke(
+  <>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+    <path d="m12 7.5 1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4Z" />
+  </>,
+);
+export const HeartOutlineIcon = stroke(
+  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z" />,
+);
 export const StopwatchIcon = stroke(
   <>
     <circle cx="12" cy="13" r="8" />
