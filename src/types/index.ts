@@ -111,7 +111,6 @@ export type Review = {
   quote: string;
   author: string;
   town: string;
-  avatar: string;
 };
 
 export type Tone = "blue" | "amber" | "green";

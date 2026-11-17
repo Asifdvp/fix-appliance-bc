@@ -5,7 +5,7 @@ import type { FaqItem } from "@/types";
 const WARRANTY_ANSWER = `Yes. We stand behind every repair. ${WARRANTY.terms}`;
 const AREA_ANSWER =
   "We serve Reisterstown, Owings Mills, Pikesville, Westminster, Towson, Cockeysville, Parkville, White Marsh, Severna Park and nearby communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties.";
-const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully applied toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
+const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
 const SAME_DAY_ANSWER = `Same-day appointments are available when our schedule allows. Call ${CONTACT.phone} to check today’s availability. Some repairs need replacement parts to be ordered, which can add a return visit.`;
 
 export const FAQS: FaqItem[] = [

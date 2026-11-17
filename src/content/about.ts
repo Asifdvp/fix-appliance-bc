@@ -3,7 +3,8 @@ import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
-// differ: EPA 608 only (no licence or insurance), warranty 90 days to 1 year, $79 fully applied to an approved repair.
+// differ: EPA 608 certified, warranty 90 days to 1 year, $79 fully credited to an approved repair.
+// "Licensed & Insured" was restored at the client's request (2026-11-08).
 // TODO(BACKLOG): owner name, photo and bio; service vehicle and tools photos; real company photos.
 
 export const ABOUT_HERO = {
@@ -12,6 +13,7 @@ export const ABOUT_HERO = {
   lead: `At ${SITE_NAME}, we believe appliance repair should be straightforward, honest, and dependable. As a locally owned business, we take personal responsibility for the quality of our work and the experience of every customer we serve.`,
   trust: [
     "Locally Owned & Operated",
+    "Licensed & Insured",
     "EPA Section 608 Certified (Type I & II)",
     "Honest, Upfront Quotes",
     WARRANTY.title,
@@ -110,7 +112,7 @@ export const WARRANTY_TERMS: Value[] = [
 export const COMMITMENTS = [
   "We inspect your appliance, identify the problem and explain our findings.",
   "You receive a clear repair quote before any work begins. You decide whether to proceed.",
-  `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total cost.`,
+  `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total cost.`,
   "If replacing makes more financial sense than repairing, we will tell you.",
   "We complete the approved repair using suitable replacement parts.",
   `Open ${HOURS.long.replace("Mon – Sun: ", "")}, seven days a week. Online requests accepted 24/7.`,
@@ -154,7 +156,7 @@ export const ABOUT_FAQS: FaqItem[] = [
   },
   {
     question: "Will I know the price before the repair starts?",
-    answer: `Yes. We diagnose the problem first and give you a clear repair quote. No work begins until you approve it. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully applied toward the total repair cost — it is not an extra charge on top of your quote.`,
+    answer: `Yes. We diagnose the problem first and give you a clear repair quote. No work begins until you approve it. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total repair cost — it is not an extra charge on top of your quote.`,
   },
   {
     question: "Will you tell me if a repair is not worth it?",

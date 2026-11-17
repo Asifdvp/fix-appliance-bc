@@ -47,6 +47,9 @@ export const WARRANTY = {
 /** Service call / diagnostic fee — fully applied toward the repair when the customer approves it. */
 export const DIAGNOSTIC_FEE = "$79";
 
+/** The client's wording for the fee policy (2026-11-08). */
+export const FEE_POLICY = `${DIAGNOSTIC_FEE} Service Call Fee — Fully Credited Toward Your Repair When Approved`;
+
 /** Safety guidance for a suspected gas leak — never treated as a regular booking. */
 export const GAS_LEAK_NOTICE =
   "Smell gas? Leave the home right away and call your gas utility or 911 from outside. Do not use light switches, phones or appliances near the leak.";

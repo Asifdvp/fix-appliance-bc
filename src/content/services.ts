@@ -10,7 +10,10 @@ import {
   WasherIcon,
 } from "@/shared/icons";
 
-/** The nine services we advertise (client brief, 2026-10-30). Microwave repair is not offered. */
+/**
+ * The nine services we advertise (client brief, 2026-10-30). Microwave repair is not offered.
+ * Card problem labels and the refrigerator line follow the client's wording of 2026-11-08.
+ */
 export const SERVICES: Service[] = [
   {
     slug: "refrigerator",
@@ -18,8 +21,8 @@ export const SERVICES: Service[] = [
     name: "Refrigerators & Freezers",
     repairLabel: "Refrigerator & Freezer Repair",
     bookingLabel: "Refrigerator & Freezer",
-    models: "All styles, built-in & sealed-system repair",
-    symptoms: ["Not Cooling", "Frost Build-Up", "Leaking"],
+    models: "Residential Refrigerator & Freezer Diagnostics and Repair",
+    symptoms: ["Not Cooling", "Frost Buildup", "Water Leaking"],
     cta: "Book Refrigerator Repair",
     image: "/images/appliances/refrigerator.png",
     imageAlt: "Refrigerator and freezer repair",
@@ -32,7 +35,7 @@ export const SERVICES: Service[] = [
     repairLabel: "Washer Repair",
     bookingLabel: "Washer",
     models: "Top-load & front-load high efficiency",
-    symptoms: ["Won't Spin", "Water Leak", "Error Codes"],
+    symptoms: ["Not Draining", "Won't Spin", "Water Leaking"],
     cta: "Book Washer Repair",
     image: "/images/appliances/washer.png",
     imageAlt: "Washing machine repair",
@@ -45,7 +48,7 @@ export const SERVICES: Service[] = [
     repairLabel: "Dryer Repair",
     bookingLabel: "Dryer",
     models: "Electric & natural gas models",
-    symptoms: ["No Heat", "Squeaking Drum", "Long Cycles"],
+    symptoms: ["Not Heating", "Not Spinning", "Making Noise"],
     cta: "Book Dryer Repair",
     image: "/images/appliances/dryer.png",
     imageAlt: "Dryer repair",
@@ -58,7 +61,7 @@ export const SERVICES: Service[] = [
     repairLabel: "Dishwasher Repair",
     bookingLabel: "Dishwasher",
     models: "Built-in stainless & panel ready",
-    symptoms: ["Not Draining", "Door Leak", "Poor Wash"],
+    symptoms: ["Not Draining", "Not Cleaning Properly", "Water Leaking"],
     cta: "Book Dishwasher Repair",
     image: "/images/appliances/dishwasher.png",
     imageAlt: "Dishwasher repair",
@@ -71,9 +74,9 @@ export const SERVICES: Service[] = [
     repairLabel: "Gas & Electric Range Repair",
     bookingLabel: "Gas & Electric Range",
     models: "Freestanding, slide-in & dual-fuel ranges",
-    symptoms: ["Burner Won't Light", "Oven Not Heating", "Control Error"],
+    symptoms: ["Burner Won't Light", "Oven Not Heating", "Control Errors"],
     cta: "Book Range Repair",
-    image: "/images/appliances/oven-range.png",
+    image: "/images/appliances/range.png",
     imageAlt: "Gas and electric range repair",
     icon: OvenIcon,
   },
@@ -84,10 +87,10 @@ export const SERVICES: Service[] = [
     repairLabel: "Oven Repair",
     bookingLabel: "Oven",
     models: "Wall ovens, double & built-in ovens",
-    symptoms: ["Uneven Heat", "Won't Preheat", "Door Lock"],
+    symptoms: ["Not Heating", "Uneven Heating", "Door Lock Issues"],
     cta: "Book Oven Repair",
-    image: "/images/appliances/oven-range.png",
-    imageAlt: "Oven repair",
+    image: "/images/appliances/oven.png",
+    imageAlt: "Built-in wall oven repair",
     icon: OvenIcon,
   },
   {
@@ -97,7 +100,7 @@ export const SERVICES: Service[] = [
     repairLabel: "Cooktop & Stove Repair",
     bookingLabel: "Cooktop & Stove",
     models: "Ceramic glass, induction & gas tops",
-    symptoms: ["Surface Won't Heat", "Burner Clicking", "Touch Control Error"],
+    symptoms: ["Surface Won't Heat", "Burner Clicking", "Touch Control Issues"],
     cta: "Book Cooktop Repair",
     image: "/images/appliances/cooktop.png",
     imageAlt: "Cooktop and stove repair",
@@ -110,7 +113,7 @@ export const SERVICES: Service[] = [
     repairLabel: "Garbage Disposal Repair",
     bookingLabel: "Garbage Disposal",
     models: "Under-sink continuous & batch feed",
-    symptoms: ["Humming / Jammed", "Leaking Under Sink", "Won't Power On"],
+    symptoms: ["Humming or Jammed", "Leaking Under Sink", "Won't Turn On"],
     cta: "Book Disposal Service",
     image: "/images/appliances/garbage-disposal.png",
     imageAlt: "Garbage disposal repair",
@@ -124,10 +127,10 @@ export const SERVICES: Service[] = [
     bookingLabel: "Ice Maker",
     // Client: only ice makers built into refrigerators — no freestanding, under-counter or commercial units.
     models: "Built-in refrigerator ice makers only",
-    symptoms: ["No Ice Production", "Water Leak", "Small or Hollow Cubes"],
+    symptoms: ["Not Making Ice", "Water Leaking", "Small or Hollow Ice"],
     cta: "Book Ice Maker Repair",
     image: "/images/appliances/ice-maker.png",
-    imageAlt: "Refrigerator ice maker repair",
+    imageAlt: "Refrigerator ice maker assembly repair",
     icon: IceMakerIcon,
   },
 ];

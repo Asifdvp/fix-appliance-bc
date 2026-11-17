@@ -1,15 +1,15 @@
-import Image from "next/image";
 import { RATING, REVIEWS_HREF } from "@/constants";
 import { REVIEWS } from "@/content/reviews";
-import { cn } from "@/shared/lib/utils";
+import { cn, initials } from "@/shared/lib/utils";
 import { Section, SectionHeader, Stars, TextLink } from "@/shared/ui";
 import { ReviewsCarousel } from "./ReviewsCarousel";
 
-const initials = (name: string) => name.replace(/[^A-Z]/g, "");
-
 type ReviewsProps = {
   tone?: "surface" | "subtle";
-  /** `compact` (About): summary row on phones only, three larger quote cards and initials instead of photos. */
+  /**
+   * `compact` (About): summary row on phones only, three larger quote cards.
+   * Both variants show the reviewer's initials: no photos, real or stock (client, 2026-11-08).
+   */
   variant?: "full" | "compact";
 };
 
@@ -61,7 +61,7 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
         )}
 
         <ReviewsCarousel count={REVIEWS.length}>
-          {REVIEWS.map(({ quote, author, town, avatar }) => (
+          {REVIEWS.map(({ quote, author, town }) => (
             <li
               key={author}
               className={cn(
@@ -84,23 +84,15 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
                   compact ? "lg:pt-4" : "lg:gap-2.5 lg:pt-3",
                 )}
               >
-                {compact ? (
-                  <span
-                    aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-hover lg:size-10.5"
-                  >
-                    {initials(author)}
-                  </span>
-                ) : (
-                  <Image
-                    src={avatar}
-                    alt=""
-                    width={80}
-                    height={80}
-                    sizes="40px"
-                    className="size-10 rounded-full object-cover"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-hover",
+                    compact && "lg:size-10.5",
+                  )}
+                >
+                  {initials(author)}
+                </span>
                 <p className="flex flex-col">
                   <span className={cn("text-sm font-bold text-ink", compact ? "lg:text-[15px]" : "lg:text-[13px]")}>
                     {author}

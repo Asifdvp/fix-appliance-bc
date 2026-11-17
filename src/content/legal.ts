@@ -100,7 +100,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: "Diagnosis, quotes and payment",
       paragraphs: [
-        `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully applied toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`,
+        `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`,
         "Your technician gives you a written quote before any repair begins, and no work is done without your approval. Payment is due when the work is completed unless agreed otherwise in writing.",
       ],
     },
