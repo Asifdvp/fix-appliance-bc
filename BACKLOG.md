@@ -1,6 +1,42 @@
 ﻿# Fix Appliance — Backlog / Xatırlatmalar
 
-Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+Bütün səhifələr hazırdır (`specs/001`–`017`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+
+## Service Area səhifəsi (2026-11-30, `specs/017-service-area-page`)
+- [x] `/service-area`: hero, şəhər kartları (ZIP, county, kart booking-i açır), 9 xidmət linki, "Don’t See Your Town?", FAQ
+- [x] Header, footer və Home bölməsindəki "View Full Service Area" bura aparır
+- [x] SEO: title, 158 simvolluq description, OpenGraph, LocalBusiness JSON-LD (9 şəhər + 5 county `areaServed`, küçə ünvanı yoxdur), h1 → h2 → h3
+- [x] Export-dakı nümunə şəhərlər və köhnə faktlar ("90-Day Warranty", "$79 generally") götürülmədi
+- [ ] ZIP-lər USPS-in şəhər ZIP-ləridir; müştəri dəqiq ZIP siyahısı versə yenilənəcək
+- [ ] SEO (agent review): hər şəhər üçün bir real yerli detal (müştəridən) — indi 8 kartda eyni şablon cümlə var
+- [ ] SEO: servis səhifələrinin mətnində `/service-area`-ya bir kontekst linki ("…across our service area")
+- [ ] SEO: Home title-ı template ilə uyğunlaşdırmaq (`src/app/page.tsx`); domen gələndə LocalBusiness JSON-LD-ni layout/Home-a köçürmək, `sameAs` = Google Business Profile
+- [ ] Domen gələndə: canonical, OG URL/şəkil, `sitemap.ts`, `robots.ts`, BreadcrumbList və JSON-LD-də `url` / `@id`
+
+## Home — Service Area + Google xəritə (2026-11-30, `specs/016-home-service-area-map`)
+- [x] Yeni export-lar köhnələrlə sətir-sətir müqayisə olundu: yalnız Service Area bölməsi, header və footer dəyişib
+- [x] Bir kart: mətn + şəhərlər solda, Google xəritə sağda (mobildə yuxarıda); ZIP yoxlama kartı silindi
+- [x] Xəritə: `@vis.gl/react-google-maps` — hər şəhərə marker, Reisterstown-a böyük pin; skript yalnız bölməyə yaxınlaşanda yüklənir
+- [x] Header-də "Service Area" linki (`lg`–`xl` arası telefon düyməsi gizlənir, nömrə top bar-da qalır)
+- [ ] **Google Maps API açarı:** `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (+ `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`) — addımlar `.env.example`-da. Açar olmayanda şəhər pinləri **görünmür**, açarsız Google embed görünür
+- [ ] **Qərar (sonra danışılacaq):** Google-da qalmaq (açar, ayda 10,000 yüklənmə pulsuz, gündəlik limit) və ya Margus kimi Leaflet + OpenStreetMap (açarsız pinlər, amma Google xəritəsi deyil — müştəri Google istəyib). Hər iki halda: siyahıdan şəhərə basanda xəritə ora yaxınlaşsın (`flyTo`); Google-da `reuseMaps`
+- [ ] **Google Business Profile linki** → `GOOGLE_PROFILE_HREF`; hələlik çip Google Maps-də biznes adını axtarır. Profil ünvan göstərirmi, yoxsa yalnız xidmət ərazisi?
+- [x] **Service Area səhifəsi:** export gəldi, quruldu (`specs/017`); "View Full Service Area" geri qaytarıldı
+- [ ] Export-dakı nümunə şəhərlər (Randallstown, Catonsville, Lutherville-Timonium) götürülmədi — müştərinin siyahısı qaldı
+
+## Müştəri düzəlişləri — noyabr (2026-11-08, `specs/015-client-revisions-nov`)
+- [x] Hero və About: "Licensed & Insured" — "Locally Owned"-dan sonra (müştəri məcburi istədi)
+- [x] Yeni xidmət şəkilləri: fonu şəffaf edildi, 640px; Range və Oven fərqli şəkil; Ice Maker — soyuducudakı buz qurğusu
+- [x] 27 problem etiketi və soyuducu sətri: "Residential Refrigerator & Freezer Diagnostics and Repair"
+- [x] "$79 Service Call Fee — Fully Credited Toward Your Repair When Approved" (booking pəncərəsi, Home perk, FAQ/Terms/About)
+- [x] Rəylərdə stok avatarlar silindi, yerinə baş hərflər
+- [ ] **Dizayner:** mobil xidmət kartında şəkli böyütmək, boşluğu azaltmaq (#2)
+- [ ] **Dizayner:** "Special Discount Available for Online Bookings — Call Us for Details!" — "Book a Repair" yanında (#6)
+- [x] **Dizayner:** xəritə bölməsinin görünüşü (#4) — gəldi, quruldu (2026-11-30)
+- [ ] **Dizayner:** Recent Jobs şəkil layout-u və retuş (#5)
+- [ ] **Müştəri:** real Google rəyləri (orijinal mətn və ad) + Google Business Profile linki → `REVIEWS`, `REVIEWS_HREF` (#3). Rəy mətnləri hələ nümunədir
+- [x] Real Google xəritə (#4) — `specs/016`; açar və profil linki yuxarıda
+- [ ] **Müştəri:** iş şəkilləri (Google Drive / Dropbox qovluğu, orijinal keyfiyyət) (#5); yeni üsluba uyğun garbage disposal şəkli
 
 ## About dizayn yeniləməsi (2026-11-06, `specs/014-about-design-update`)
 - [x] Yeni sıra: hero, statistika, hekayə, dəyərlər, sertifikat, zəmanət, proqramlar, rəylər, FAQ
@@ -10,7 +46,7 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
 - [ ] **Sahibkar:** ad, foto, bir neçə cümlə → `OWNER` (`src/content/about.ts`). Boş olanda kart gizlidir, yerində şirkət şəkli var
 - [ ] **Foto:** xidmət maşını + alətlər → `STORY.gallery`. Boş olanda görünmür
 - [ ] Dizayndakı "Reliability — We show up when we say we will" götürülmədi (dəqiq gəliş vədi); müştəri istəsə əlavə olunar
-- [ ] Müştəri təsdiqləməli: "zəng edəndə birbaşa təmir edən adamla danışırsınız" ifadəsi; Licensed & Insured-in silinməsi; zəmanət (dizayn 90 gün, email 90 gün – 1 il)
+- [ ] Müştəri təsdiqləməli: "zəng edəndə birbaşa təmir edən adamla danışırsınız" ifadəsi; zəmanət (dizayn 90 gün, email 90 gün – 1 il). Licensed & Insured — müştəri geri qaytarmağı istədi (2026-11-08), edildi
 
 ## Home dizayn yeniləməsi (2026-11-05, `specs/013-home-design-update`)
 - [x] Yeni export-lar (`fix-appliance/home/`) köhnə export-larla və canlı səhifə ilə müqayisə olundu (1440 / 768 / 390)
@@ -21,7 +57,8 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
 - [x] Footer: sosial ikonlar, "How It Works", "Built with ♥" götürüldü; 9 xidmət; düymə "Call to Schedule a Repair"; 4 bərabər sütun; link addımı 26px
 - [x] A11y: About statistika qeydlərinin kontrastı düzəldildi (4.37 → 7:1)
 - [ ] Header: yeni export-da "Services" dropdown oxu yoxdur — dropdown saxlanıldı, müştəri ilə dəqiqləşdirilməli
-- [ ] Mobil loqo və kart şəkilləri: yeni dizaynda ölçülər dəyişməyib (66×44, 150px) — müştəri böyütmə istəmişdi, qərar lazımdır
+- [x] Loqo və header böyüdüldü (2026-11-06): header 84px / `sm`-dən 100px, loqo 113×76 / 137×92, yuxarı-aşağı 4px boşluq
+- [ ] Kart şəkilləri: mobil böyütmə dizaynerə verildi (bax noyabr düzəlişləri, #2)
 - [ ] WhatsApp düyməsi: ağ mətn `#25d366` üzərində 1.98:1 kontrast (WCAG 1.4.3) — dizayn rəngidir, müştəri ilə razılaşdırılmalı
 - [ ] Mobil export bölməni Recent Jobs-dan sonra qoyur, desktop isə About-dan sonra — desktop qaydası tətbiq olundu
 
@@ -51,7 +88,7 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
 - [ ] Blog kateqoriya filtri (cihaz növünə görə) — müştəri təklifi, istəyə bağlı
 - [ ] Foto-lar üçün müştəriyə Telegram/email ünvanı verilməli
 ### Növbəti (dizayn / material / qərar)
-- [ ] Mobil loqo böyüdülməsi; xidmət kartlarında şəkil böyüdülməsi (yuxarıdakı Home dizayn yeniləməsinə bax)
+- [ ] Xidmət kartlarında şəkil böyüdülməsi (yuxarıdakı Home dizayn yeniləməsinə bax)
 - [x] Xidmət kartlarında nişan yerinin götürülməsi (2026-11-05)
 - [x] Loyalty və "Support Our Veterans" üçün ayrıca bölmə — Home-da (2026-11-05)
 - [ ] Recent Jobs: nümunə işlər və stok foto-lar çıxarılmalı (Home, /jobs, brend, servis səhifələri) — qərar gözlənilir
@@ -69,7 +106,7 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
       Telegram üçün yeni bot token + chat ID lazımdır (`/api/book` route yazılacaq).
       Qeyd: `.env.local`-da köhnə Margus açarları qalıb (SerpApi, Telegram) — yeniləri ilə əvəz edilməlidir.
 - [ ] "Watch (1 min)" videosu — video faylı və ya linki yoxdur (indi About şəklinə scroll edir)
-- [ ] ZIP yoxlaması — xidmət ZIP siyahısı yoxdur (indi istənilən 5 rəqəmli ZIP booking-ə keçir)
+- [x] ZIP yoxlaması — yeni dizaynda kart silindi (2026-11-30); ZIP yalnız booking formunda soruşulur
 - [ ] Google reytinqi (5.0 / 167) — statikdir, yeni rəy gəldikcə əl ilə yenilənməlidir; SerpApi ilə canlı data (Place ID) istəsən qoşularıq
 - [ ] Analytics (GA4 / GTM) — ID lazımdır
 
@@ -93,6 +130,7 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
 - [x] Job Detail — 12 səhifə `/jobs/<slug>` (`specs/010-job-detail`)
 - [x] Contact `/contact` (`specs/011-contact-page`)
 - [x] Privacy Policy + Terms of Service (`specs/012-legal-pages`) — dizayn yox idi, design system ilə quruldu
+- [x] Service Area `/service-area` (`specs/017-service-area-page`)
 
 ## Service Detail — məzmun (`src/content/service-details.ts`)
 - [ ] İş və bələdçi fotoları dizaynda bütün xidmətlər üçün eyni 8 placeholder-dir (məs. soyuducu işində qabyuyan foto) — hər cihaz üçün real before/after foto lazımdır
@@ -125,3 +163,5 @@ Bütün səhifələr hazırdır (`specs/001`–`014`). Aşağıdakılar hələli
 ## Deploy
 - [x] `deploy.yml`: server yolu `/var/www/fix-appliance`, pm2 adı `fix-appliance`
 - [ ] Server və GitHub secrets yeni layihə üçün qurulmalıdır
+- [ ] GitHub secrets: `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` (`deploy.yml` build addımı oxuyur; build zamanı səhifəyə yazılır)
+- [ ] `npm audit`: Next.js 16.2.4 üçün kritik advisory-lər var (DoS, cache poisoning, XSS) — 16.4.5+ versiyasına yeniləmək lazımdır

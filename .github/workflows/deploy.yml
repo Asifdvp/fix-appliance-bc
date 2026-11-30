@@ -15,6 +15,10 @@ jobs:
           node-version: 20
           cache: npm
       - name: Build
+        env:
+          # Built into the page (browser key, restricted by referrer). Empty → keyless map embed.
+          NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID }}
         run: |
           npm ci
           npm run build

@@ -76,12 +76,14 @@ export const ROUTES = {
   contact: "/contact",
   privacy: "/privacy-policy",
   terms: "/terms-of-service",
+  area: "/service-area",
 } as const;
 
 export const BOOK_HREF = "#book";
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Brands", href: ROUTES.brands },
+  { label: "Service Area", href: ROUTES.area },
   { label: "About", href: ROUTES.about },
   { label: "Recent Jobs", href: ROUTES.jobs },
   { label: "Blog", href: ROUTES.blog },
@@ -96,3 +98,9 @@ export const MOBILE_NAV_LINKS: NavLink[] = [
 
 /** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
 export const REVIEWS_HREF = "";
+
+/** TODO(BACKLOG): Google Business Profile link. Until it is set, map links open a Google Maps search for the business. */
+export const GOOGLE_PROFILE_HREF = "";
+export const MAPS_HREF =
+  GOOGLE_PROFILE_HREF ||
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE_NAME}, ${CONTACT.town}`)}`;

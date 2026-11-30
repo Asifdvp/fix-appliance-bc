@@ -1,8 +1,17 @@
 # ServiceArea
 
-The coverage card: town checklist beside a stylised pin map, paired with a ZIP-check card (2fr / 1fr).
+One coverage card (design: Home, 2026-11-30): copy and town list beside a Google map. Used on Home and Contact.
 
-- Card `fa-card`, 32px padding; eyebrow + heading in style `h2-sm`.
-- Towns: 2-column list, 14px/600 `ink-800`, each with a check icon (in the source the check is `success` green; the shared icon file is `brand-hover`).
-- Map panel: `brand-50`, `radius-tile`, `brand-100` ring; white town pins (`shadow-pin`, 12px/600) around a central `brand` hub pill with `shadow-cta`.
-- ZIP check card: 44px `brand-50` icon tile, `h3` question, `body-sm` note, overline label, a pill input and a full-width primary "Check Availability", then a `meta` reassurance line.
+- Card: `surface`, `radius-mobile-card` + `shadow-ring` on phones, `radius-card` + `shadow-card` from `lg`;
+  `overflow: hidden`. From `lg` two columns, 5fr copy / 7fr map; below `lg` the map sits on top.
+- Copy: eyebrow, heading in style `h2-sm`, a 14/21 `ink-500` intro, then a 2-column town list (14px, 500 on phones /
+  600 desktop, `ink-800`, `success` check) ending with "And nearby areas".
+- Actions: primary button + "Call {phone}" link; full-width button on phones, one row from `sm`; from `lg` the row is
+  pushed to the bottom above a `surface-muted` rule. The design's "View Full Service Area" returns with the Service
+  Area page.
+- Map panel: `brand-50` while loading; 240px phones, 320px tablets, min 460px desktop. Google Maps JavaScript API with a
+  `brand` dot per town and a larger `brand` pin on the home base; keyless Google embed when no API key is set.
+- Chip: white pill with a `brand` map-pin icon, 12px/700 (13px from `lg`), `shadow-chip`, 12px (phone) / 20px
+  (desktop) from the top-left corner of the interactive map. Over the keyless embed it moves to the top-right (from `sm`)
+  or under the map (phones), because the embed's own "Open in Maps" button sits top-left. It links to Google Maps; its hit area is enlarged to 44px.
+- Never show a street address: markers are town centres.

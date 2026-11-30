@@ -1,80 +1,73 @@
-import { AREA_LINE, ROUTES } from "@/constants";
-import { MAP_HUB, MAP_PINS, SERVICE_TOWNS } from "@/content/service-area";
-import { CheckIcon, MapPinIcon } from "@/shared/icons";
-import { cn } from "@/shared/lib/utils";
-import { Eyebrow, Section, TextLink } from "@/shared/ui";
-import { ZipCheck } from "./ZipCheck";
+import { AREA_LINE, CONTACT, ROUTES } from "@/constants";
+import { AREA_COPY, SERVICE_TOWNS } from "@/content/service-area";
+import { CheckIcon } from "@/shared/icons";
+import { Button, Eyebrow, Section } from "@/shared/ui";
+import { ServiceAreaMap } from "./ServiceAreaMap";
+import { AreaEmbed, MapChip } from "./ServiceAreaMapParts";
 
-const CARD = "rounded-mobile-card bg-surface px-5 py-6 shadow-ring lg:rounded-card lg:p-8 lg:shadow-card";
+// TODO(BACKLOG): Maps JavaScript API key and Map ID (both needed for the markers). Until then: keyless Google embed.
+const MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+const MAPS_MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID;
 
+const TOWN = "flex items-center gap-2 text-sm leading-5 font-medium text-ink-800 lg:font-semibold";
+
+/**
+ * Coverage card (design: Home, 2026-11-30): copy and town list beside a Google map; the map sits on top on phones.
+ * `id="book"` keeps the no-JS fallback of every "Book a Repair" link pointing at a way to reach us.
+ */
 export default function ServiceArea() {
   return (
-    <Section
-      id="area"
-      tone="subtle"
-      aria-labelledby="area-title"
-      containerClassName="grid gap-5 lg:grid-cols-[2fr_1fr] lg:gap-6"
-      data-reveal
-    >
-      <div className={cn(CARD, "flex flex-col gap-4.5 lg:gap-5")}>
-        <Eyebrow>Our service area</Eyebrow>
-        <h2
-          id="area-title"
-          className="text-2xl leading-7.5 font-extrabold tracking-[-0.6px] text-ink lg:text-[30px] lg:leading-9 lg:tracking-[-0.8px]"
-        >
-          {AREA_LINE}
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <ul className="grid grid-cols-2 content-start gap-x-2.5 gap-y-3 lg:gap-x-5 lg:gap-y-2">
-            {SERVICE_TOWNS.map((town) => (
-              <li
-                key={town}
-                className="flex items-center gap-2 text-sm leading-5 font-medium text-ink-800 lg:min-h-8 lg:font-semibold"
-              >
+    <Section id="area" tone="subtle" aria-labelledby="area-title" data-reveal>
+      <div
+        id="book"
+        className="grid scroll-mt-28 overflow-hidden rounded-mobile-card bg-surface shadow-ring lg:grid-cols-[5fr_7fr] lg:rounded-card lg:shadow-card"
+      >
+        <div className="flex flex-col gap-4.5 px-5 py-6 sm:px-8 sm:py-8 lg:gap-5 lg:p-10">
+          <Eyebrow>Our service area</Eyebrow>
+          <h2
+            id="area-title"
+            className="text-2xl leading-7.5 font-extrabold tracking-[-0.6px] text-ink lg:text-[30px] lg:leading-9 lg:tracking-[-0.8px]"
+          >
+            {AREA_LINE}
+          </h2>
+          <p className="text-sm leading-5.25 text-ink-500">{AREA_COPY.intro}</p>
+          <ul className="grid grid-cols-2 gap-x-2.5 gap-y-3 lg:gap-x-5">
+            {[...SERVICE_TOWNS.map((t) => t.name), AREA_COPY.nearby].map((name) => (
+              <li key={name} className={TOWN}>
                 <CheckIcon className="size-3.5 shrink-0 text-success" strokeWidth={2.4} />
-                {town}
+                {name}
               </li>
             ))}
           </ul>
-          <div
-            className="relative hidden min-h-57.5 rounded-tile bg-brand-50 shadow-[inset_0_0_0_1px_var(--color-brand-100)] md:block"
-            aria-hidden="true"
-          >
-            {MAP_PINS.map(({ town, position }) => (
-              <span
-                key={town}
-                className={cn(
-                  "absolute rounded-full bg-surface px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-ink-700 shadow-pin",
-                  position,
-                )}
-              >
-                {town}
-              </span>
-            ))}
-            <span className="absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-[13px] font-bold whitespace-nowrap text-white shadow-cta">
-              <MapPinIcon className="size-3.25" strokeWidth={2.2} />
-              {MAP_HUB}
-            </span>
+          <div className="mt-1.5 flex flex-col items-stretch gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 lg:mt-auto lg:border-t lg:border-surface-muted lg:pt-5">
+            <Button href={ROUTES.area} className="min-h-12 text-[15px] lg:min-h-11 lg:px-5.5 lg:text-sm">
+              View Full Service Area
+            </Button>
+            <a
+              href={CONTACT.phoneHref}
+              className="flex min-h-11 items-center justify-center text-[15px] font-bold lg:text-sm"
+            >
+              Call {CONTACT.phone}
+            </a>
           </div>
         </div>
-        <TextLink href={ROUTES.contact} className="self-start">
-          View Full Service Area
-        </TextLink>
-      </div>
 
-      <div id="book" className={cn(CARD, "flex scroll-mt-28 flex-col gap-3.5 lg:justify-between lg:gap-4")}>
-        <div className="flex flex-col gap-3.5 lg:gap-4">
-          <span className="flex size-11 items-center justify-center rounded-item bg-brand-50 text-brand lg:text-brand-hover">
-            <MapPinIcon className="size-5" />
-          </span>
-          <h3 className="text-xl leading-6.5 font-extrabold tracking-[-0.4px] text-ink">
-            Not sure if we service your area?
-          </h3>
-          <p className="text-sm leading-4.75 text-ink-500 lg:text-[13px] lg:leading-4.5">
-            Enter your Maryland 5-digit ZIP code and we will confirm whether we serve your area.
-          </p>
+        <div className="relative h-60 bg-brand-50 max-lg:order-first sm:h-80 lg:h-auto lg:min-h-115">
+          {MAPS_API_KEY && MAPS_MAP_ID ? (
+            <ServiceAreaMap apiKey={MAPS_API_KEY} mapId={MAPS_MAP_ID} />
+          ) : (
+            // Keyless embed: the chip sits top-right from `sm`; on phones it moves under the map (block below).
+            <>
+              <MapChip placement="embed" />
+              <AreaEmbed />
+            </>
+          )}
         </div>
-        <ZipCheck />
+        {!(MAPS_API_KEY && MAPS_MAP_ID) && (
+          <div className="flex px-5 pt-5 max-lg:order-first sm:hidden">
+            <MapChip placement="below" />
+          </div>
+        )}
       </div>
     </Section>
   );

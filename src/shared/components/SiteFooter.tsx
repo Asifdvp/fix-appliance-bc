@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONTACT, HOURS, ROUTES, SITE_NAME, WARRANTY, WORDMARK } from "@/constants";
 import { SERVICES } from "@/content/services";
+import { SmartLink } from "@/shared/ui";
 
 // Design: Home — desktop (updated), 2026-11-05 — no social row, all nine services, plain call button.
 const QUICK_LINKS = [
@@ -10,7 +11,7 @@ const QUICK_LINKS = [
   { label: "Brands", href: ROUTES.brands },
   { label: "About Us", href: ROUTES.about },
   { label: "Recent Jobs", href: ROUTES.jobs },
-  { label: "Service Area", href: `${ROUTES.home}#area` },
+  { label: "Service Area", href: ROUTES.area },
 ];
 
 const LINK = "text-[13px] text-ink-400 hover:text-brand";
@@ -51,9 +52,9 @@ export function SiteFooter() {
             <ul className={LIST}>
               {QUICK_LINKS.map(({ label, href }) => (
                 <li key={label}>
-                  <Link href={href} className={LINK}>
+                  <SmartLink href={href} className={LINK}>
                     {label}
-                  </Link>
+                  </SmartLink>
                 </li>
               ))}
             </ul>

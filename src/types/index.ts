@@ -1,4 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
+import type { SERVICE_COUNTIES } from "@/constants";
 
 export type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -149,10 +150,18 @@ export type FaqItem = {
   answer: string;
 };
 
-export type MapPin = {
-  town: string;
-  /** Tailwind position classes inside the map panel */
-  position: string;
+export type LatLng = { lat: number; lng: number };
+
+export type County = (typeof SERVICE_COUNTIES)[number];
+
+/** A community we serve: county and USPS ZIP codes for the Service Area page, town-centre coordinates for the map. */
+export type ServiceTown = {
+  name: string;
+  county: County;
+  zips: string[];
+  position: LatLng;
+  /** The town we are based in (larger map pin, "Our home base"). */
+  home?: true;
 };
 
 export type ServiceProblem = { title: string; description: string };

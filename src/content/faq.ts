@@ -79,6 +79,29 @@ export const JOB_FAQS: FaqItem[] = [
   { question: "Which areas do you serve?", answer: AREA_ANSWER },
 ];
 
+/** Service Area page (design questions; client facts). */
+export const SERVICE_AREA_FAQS: FaqItem[] = [
+  { question: "Which areas do you serve?", answer: AREA_ANSWER },
+  {
+    question: "My town is not on the list. Can you still come out?",
+    answer:
+      "Often, yes. Call us or submit a request with your address and we will tell you honestly whether we can schedule a visit.",
+  },
+  {
+    question: "Do you offer same-day appointments?",
+    answer:
+      "Same-day appointments are available when our schedule allows. Otherwise we book the next available appointment, 7 days a week, 8:00 AM – 8:00 PM.",
+  },
+  {
+    question: "What does a service visit cost?",
+    answer: `${FEE_ANSWER} You receive a clear quote before any work begins.`,
+  },
+  {
+    question: "When can I request an appointment?",
+    answer: "Online requests are accepted 24/7. We confirm every request during business hours.",
+  },
+];
+
 export const CONTACT_FAQS: FaqItem[] = [
   {
     question: "When are you open?",

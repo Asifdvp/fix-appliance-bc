@@ -279,7 +279,6 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
                       title="5-digit ZIP code"
                       maxLength={5}
                       placeholder="21136"
-                      defaultValue={prefill.zip}
                       required
                       className={FIELD}
                     />

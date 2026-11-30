@@ -1,29 +1,16 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { BookingDialog } from "./BookingDialog";
 
 export type BookingPrefill = {
-  zip?: string;
   appliance?: string;
 };
-
-type BookingContextValue = {
-  openBooking: (prefill?: BookingPrefill) => void;
-};
-
-const BookingContext = createContext<BookingContextValue | null>(null);
-
-export function useBooking() {
-  const ctx = useContext(BookingContext);
-  if (!ctx) throw new Error("useBooking must be used inside <BookingProvider>");
-  return ctx;
-}
 
 /**
  * Owns the single booking dialog. Any `a[href="#book"]` or `[data-book]` element on the page opens it,
  * so server components can keep using plain links (progressive enhancement: without JS the link jumps
- * to the ZIP / booking card).
+ * to the service-area card, which carries the phone number).
  */
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -49,12 +36,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("click", onClick, true);
   }, [openBooking]);
 
-  const value = useMemo(() => ({ openBooking }), [openBooking]);
-
   return (
-    <BookingContext.Provider value={value}>
+    <>
       {children}
       <BookingDialog key={session} open={open} prefill={prefill} onClose={() => setOpen(false)} />
-    </BookingContext.Provider>
+    </>
   );
 }

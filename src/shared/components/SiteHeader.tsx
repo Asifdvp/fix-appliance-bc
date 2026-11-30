@@ -11,6 +11,7 @@ import { TopBar } from "./TopBar";
 /**
  * Top bar + sticky header. Below `lg` only the header sticks (the wrapper is `display: contents`);
  * from `lg` up the top bar and header stick together, as in the desktop design.
+ * The phone pill steps aside from `lg` to `xl` so the seven nav links fit; the top bar still shows the number there.
  */
 export function SiteHeader() {
   return (
@@ -42,7 +43,7 @@ export function SiteHeader() {
             <a
               href={CONTACT.phoneHref}
               aria-label={`Call ${CONTACT.phone}`}
-              className="hidden min-h-11 items-center gap-2 rounded-full bg-surface-muted px-4 text-sm font-bold text-ink-800 hover:bg-line hover:text-ink-800 sm:flex"
+              className="hidden min-h-11 items-center gap-2 rounded-full bg-surface-muted px-4 text-sm font-bold text-ink-800 hover:bg-line hover:text-ink-800 sm:flex lg:hidden xl:flex"
             >
               {CONTACT.phone}
               <PhoneIcon className="size-3.75" />

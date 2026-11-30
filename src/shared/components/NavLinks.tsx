@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/constants";
 import { cn } from "@/shared/lib/utils";
+import { SmartLink } from "@/shared/ui";
 
 /** Desktop header links; the current section gets `aria-current` and the brand underline. */
 export function NavLinks() {
@@ -11,7 +11,7 @@ export function NavLinks() {
   return NAV_LINKS.map(({ label, href }) => {
     const current = pathname === href || pathname.startsWith(`${href}/`);
     return (
-      <Link
+      <SmartLink
         key={href}
         href={href}
         aria-current={current ? "page" : undefined}
@@ -21,7 +21,7 @@ export function NavLinks() {
         )}
       >
         {label}
-      </Link>
+      </SmartLink>
     );
   });
 }
