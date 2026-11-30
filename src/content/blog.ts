@@ -1,11 +1,8 @@
 import type { BlogPost, BlogSection } from "@/types";
-import { TECHNICIANS } from "./team";
+import { BYLINE } from "./team";
 
 // Content from the Blog design export (14 posts). Only "fridge-running-constantly" has a full custom article in the
 // design; the others use the design's generic three-part template until real articles are written (BACKLOG).
-
-/** Blog bylines credit the company team (no individual staff profiles). */
-export const BLOG_AUTHORS = TECHNICIANS;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -18,8 +15,8 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "Mar 04, 2026",
     readTime: "4 min read",
     cover: "/images/blog/fridge-running-constantly.jpg",
-    coverAlt: "Technician testing refrigerator condenser coils",
-    author: BLOG_AUTHORS.team,
+    coverAlt: "Testing refrigerator condenser coils",
+    author: BYLINE,
   },
   {
     slug: "seasonal-maintenance-checklist",
@@ -31,8 +28,8 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "Feb 18, 2026",
     readTime: "5 min read",
     cover: "/images/blog/seasonal-maintenance-checklist.jpg",
-    coverAlt: "Technician working through an appliance maintenance checklist",
-    author: BLOG_AUTHORS.team,
+    coverAlt: "Working through an appliance maintenance checklist",
+    author: BYLINE,
   },
   {
     slug: "extend-appliance-lifespan",
@@ -45,7 +42,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     cover: "/images/blog/extend-appliance-lifespan.jpg",
     coverAlt: "Dishwasher loaded with clean dishes",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "washer-wont-spin",
@@ -58,7 +55,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/washer-wont-spin.jpg",
     coverAlt: "Homeowner loading a front-load washing machine",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "dryer-vent-cleaning",
@@ -71,7 +68,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "3 min read",
     cover: "/images/blog/dryer-vent-cleaning.jpg",
     coverAlt: "Washer and dryer pair in a laundry room",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "oven-uneven-heat",
@@ -84,7 +81,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     cover: "/images/blog/oven-uneven-heat.jpg",
     coverAlt: "Modern kitchen with a built-in wall oven",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "lower-fridge-energy-bill",
@@ -97,20 +94,20 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/lower-fridge-energy-bill.jpg",
     coverAlt: "Well-organized refrigerator cooling properly",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "dishwasher-not-draining",
     title: "Dishwasher Not Draining: A Step-by-Step Guide",
     excerpt:
-      "Standing water after a cycle is often a clogged filter or drain hose. Start with these safe checks before calling a technician.",
+      "Standing water after a cycle is often a clogged filter or drain hose. Start with these safe checks before booking a repair.",
     category: "Troubleshooting",
     appliance: { slug: "dishwasher", name: "Dishwasher" },
     date: "Nov 20, 2025",
     readTime: "5 min read",
     cover: "/images/blog/dishwasher-not-draining.jpg",
     coverAlt: "Dishwasher pulled out of the cabinet for service",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "repair-or-replace",
@@ -122,7 +119,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     cover: "/images/blog/repair-or-replace.jpg",
     coverAlt: "Vintage kitchen with an old-fashioned icebox",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "disposal-humming",
@@ -134,8 +131,8 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "Oct 22, 2025",
     readTime: "3 min read",
     cover: "/images/blog/disposal-humming.jpg",
-    coverAlt: "Technician repairing a front-load washer",
-    author: BLOG_AUTHORS.team,
+    coverAlt: "Repairing a front-load washer",
+    author: BYLINE,
   },
   {
     slug: "cooktop-glass-care",
@@ -147,7 +144,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/cooktop-glass-care.jpg",
     coverAlt: "Bright kitchen with a glass cooktop and stainless appliances",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "ice-maker-not-making-ice",
@@ -160,7 +157,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     cover: "/images/blog/ice-maker-not-making-ice.jpg",
     coverAlt: "Refrigerator interior after an ice maker repair",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
   {
     slug: "efficient-laundry-habits",
@@ -173,7 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     cover: "/images/blog/efficient-laundry-habits.jpg",
     coverAlt: "Front-load washer with a pile of laundry",
-    author: BLOG_AUTHORS.team,
+    author: BYLINE,
   },
 ];
 
@@ -232,7 +229,7 @@ function genericBody(post: BlogPost): BlogSection[] {
     {
       heading: "What causes this problem",
       paragraphs: [
-        `Most ${appliance} issues we see in Baltimore County homes come down to a small number of worn or dirty components. Knowing which ones to check first saves time and helps you describe the symptoms clearly if you need a technician.`,
+        `Most ${appliance} issues we see in Baltimore County homes come down to a small number of worn or dirty components. Knowing which ones to check first saves time and helps you describe the symptoms clearly if you book a repair.`,
       ],
       list: [
         "Worn seals, belts or gaskets after years of daily use",
@@ -246,12 +243,12 @@ function genericBody(post: BlogPost): BlogSection[] {
       paragraphs: [
         "Always unplug the appliance or switch off the breaker before inspecting it. Check the power supply, clean any accessible filters, and look for visible damage or blockages. Consult your owner’s manual for model-specific steps.",
       ],
-      tip: "Write down any error codes and the model number from the rating plate. It helps our technician bring the right parts on the first visit.",
+      tip: "Write down any error codes and the model number from the rating plate. It helps us bring the right parts on the first visit.",
     },
     {
       heading: "When to call a professional",
       paragraphs: [
-        "If the problem continues after basic checks, or involves gas lines, refrigerant or internal electrical parts, it is time to call a qualified technician. Attempting these repairs without training can be unsafe and may void your warranty.",
+        "If the problem continues after basic checks, or involves gas lines, refrigerant or internal electrical parts, it is time to call a qualified professional. Attempting these repairs without training can be unsafe and may void your warranty.",
       ],
     },
   ];

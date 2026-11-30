@@ -16,6 +16,7 @@ new visual elements and photo retouching go to the designer.
 | 7 | Ranges and Ovens use different images; Ice Makers show the in-refrigerator assembly | New cut-outs `range.png`, `oven.png`, `ice-maker.png` |
 | — | New photos for refrigerator, washer, dryer, dishwasher, cooktop | Cut out, trimmed, 640px PNG, old files replaced |
 | — | 27 card labels and the refrigerator line "Residential Refrigerator & Freezer Diagnostics and Repair" | `SERVICES[].symptoms`, `SERVICES[0].models` |
+| — | No "Our Technicians", "Our Team" or similar corporate wording anywhere (follow-up, 2026-11-30) | Site-wide copy: "Contact Us", "We Read Every Message", "Real repairs in your community", byline "Your local appliance repair company", "Repaired by", "Repair tip"; image alt texts describe the work; rule added to the design-system voice |
 
 ## Out of Scope
 - Designer: mobile service card image size (#2), online booking discount promo (#6), map section look (#4), Recent Jobs

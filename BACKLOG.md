@@ -30,6 +30,7 @@ Bütün səhifələr hazırdır (`specs/001`–`017`). Aşağıdakılar hələli
 - [x] 27 problem etiketi və soyuducu sətri: "Residential Refrigerator & Freezer Diagnostics and Repair"
 - [x] "$79 Service Call Fee — Fully Credited Toward Your Repair When Approved" (booking pəncərəsi, Home perk, FAQ/Terms/About)
 - [x] Rəylərdə stok avatarlar silindi, yerinə baş hərflər
+- [x] "Our Technicians", "Our Team" və bənzər korporativ ifadələr bütün saytdan çıxarıldı (2026-11-30); qayda dizayn sisteminin Voice bölməsinə yazıldı. Yalnız nümunə rəydə ("The technician was on time") qalır — real Google rəyləri ilə əvəzlənəcək
 - [ ] **Dizayner:** mobil xidmət kartında şəkli böyütmək, boşluğu azaltmaq (#2)
 - [ ] **Dizayner:** "Special Discount Available for Online Bookings — Call Us for Details!" — "Book a Repair" yanında (#6)
 - [x] **Dizayner:** xəritə bölməsinin görünüşü (#4) — gəldi, quruldu (2026-11-30)

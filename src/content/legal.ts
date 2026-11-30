@@ -24,7 +24,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: "How we use your information",
       paragraphs: ["We use your information to:"],
       list: [
-        "confirm appointments, dispatch a technician and prepare the right parts;",
+        "confirm appointments, schedule your visit and prepare the right parts;",
         "give you a written quote, invoice and warranty for the work;",
         "answer questions, handle warranty claims and respond to feedback;",
         "keep our website secure and understand how it is used so we can improve it.",
@@ -101,7 +101,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       heading: "Diagnosis, quotes and payment",
       paragraphs: [
         `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`,
-        "Your technician gives you a written quote before any repair begins, and no work is done without your approval. Payment is due when the work is completed unless agreed otherwise in writing.",
+        "We give you a written quote before any repair begins, and no work is done without your approval. Payment is due when the work is completed unless agreed otherwise in writing.",
       ],
     },
     {

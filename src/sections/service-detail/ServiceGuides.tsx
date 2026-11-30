@@ -10,7 +10,7 @@ export default function ServiceGuides({ detail }: { detail: ServiceDetail }) {
         id="guides-title"
         eyebrow="Expert advice & insights"
         title={`${detail.name} Care & Repair Guides`}
-        description="Helpful maintenance tips, troubleshooting guides, and energy-saving advice from our technicians."
+        description="Helpful maintenance tips, troubleshooting guides and energy-saving advice from real repairs in local homes."
         descriptionClassName="lg:max-w-160"
         action={<TextLink href={ROUTES.blog}>View All Articles</TextLink>}
       />

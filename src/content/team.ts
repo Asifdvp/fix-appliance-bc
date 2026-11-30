@@ -1,9 +1,7 @@
 import type { Technician } from "@/types";
 
 /**
- * Byline for blog posts and job notes. The business is owner-operated, so no individual staff profiles are
- * published (client brief, 2026-10-30). TODO(BACKLOG): owner name once confirmed.
+ * Byline for blog posts and job notes. The business is owner-operated: no staff profiles and no "our team" /
+ * "our technicians" wording (client, 2026-10-30 and 2026-11). TODO(BACKLOG): owner name once confirmed.
  */
-export const TECHNICIANS = {
-  team: { name: "Fix Appliance", role: "Appliance repair team" },
-} as const satisfies Record<string, Technician>;
+export const BYLINE: Technician = { name: "Fix Appliance", role: "Your local appliance repair company" };

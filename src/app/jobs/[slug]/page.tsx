@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: JobPageProps): Promise<Metada
   if (!job) return {};
   return {
     title: headingFor(job.title, job.town),
-    description: `${job.repair} Completed in ${job.town} by our technicians.`,
+    description: `${job.repair} A real repair we completed in ${job.town}.`,
   };
 }
 

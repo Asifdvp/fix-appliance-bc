@@ -27,7 +27,7 @@ export default function ServicesPage() {
         title="Appliance Repair Services in Baltimore County"
         trust={["Same-Day Appointments", "EPA 608 Certified", "Upfront Quotes", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance technician repairing a front-load washer"
+        imageAlt="Front-load washer being repaired in a home"
       />
       <ServiceGrid />
       <BrandStrip />

@@ -12,7 +12,7 @@ export default function Faq({ items, title = "Frequently Asked Questions" }: { i
         <FaqAccordion items={items} />
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-ink-600 lg:font-semibold">
           Still have questions?
-          <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 font-bold">
+          <a href={CONTACT.phoneHref} className="inline-flex min-h-11 items-center gap-1.5 font-bold">
             Call {CONTACT.phone}
             <ArrowRightIcon className="hidden size-3.75 lg:block" />
           </a>

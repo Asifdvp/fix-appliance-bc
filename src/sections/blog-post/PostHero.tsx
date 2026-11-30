@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ROUTES, SITE_NAME } from "@/constants";
+import { ROUTES } from "@/constants";
 import { ChevronRightIcon } from "@/shared/icons";
 import { initials } from "@/shared/lib/utils";
 import { Badge, type BadgeTone } from "@/shared/ui";
@@ -88,9 +88,7 @@ export default function PostHero({ post }: { post: BlogPost }) {
             </span>
             <p className="flex flex-1 flex-col">
               <span className="text-sm font-bold text-white">{post.author.name}</span>
-              <span className="text-xs text-ink-300">
-                {post.author.role}, {SITE_NAME}
-              </span>
+              <span className="text-xs text-ink-300">{post.author.role}</span>
             </p>
             <p className="flex flex-col items-end text-xs text-ink-300">
               <time>{post.date}</time>
@@ -102,9 +100,7 @@ export default function PostHero({ post }: { post: BlogPost }) {
           <div className="hidden flex-wrap items-center gap-x-8 gap-y-3.5 border-t border-white/18 pt-5.5 text-sm font-semibold text-white sm:flex">
             <p className="flex flex-col gap-0.5">
               <span className="font-extrabold">{post.author.name}</span>
-              <span className="text-[13px] font-medium text-white/75">
-                {post.author.role}, {SITE_NAME}
-              </span>
+              <span className="text-[13px] font-medium text-white/75">{post.author.role}</span>
             </p>
             <span aria-hidden="true" className="h-8 w-px bg-white/20" />
             <time>{post.date}</time>

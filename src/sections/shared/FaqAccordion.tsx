@@ -39,7 +39,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   <span
                     className={cn(
                       "w-auto shrink-0 text-sm font-extrabold lg:w-8",
-                      isOpen ? "text-brand" : "text-ink-400",
+                      isOpen ? "text-brand" : "text-ink-500",
                     )}
                     aria-hidden="true"
                   >

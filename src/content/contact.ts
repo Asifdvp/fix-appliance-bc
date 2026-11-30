@@ -1,6 +1,6 @@
 import { CONTACT, HOURS } from "@/constants";
 
-/** "Talk to Our Team" cards. `href` cards are links; the rest are plain facts. */
+/** "Contact Us" cards. `href` cards are links; the rest are plain facts. */
 export const CONTACT_CHANNELS = [
   {
     id: "phone",

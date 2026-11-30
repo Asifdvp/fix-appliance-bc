@@ -2,7 +2,8 @@ Fix Appliance is a locally owned appliance repair company in Baltimore County, M
 
 ## Content fundamentals
 
-- **Voice:** a straight-talking local technician. Short, concrete, confident. "Fast, honest, and affordable appliance repair." "Work starts only with your approval."
+- **Voice:** a straight-talking local business. Short, concrete, confident. "Fast, honest, and affordable appliance repair." "Work starts only with your approval."
+- **Never sound bigger than we are** (client, 2026-11): no "our technicians", "our team", "our experts", "specialists" or staff counts. Say "we" / "us", "your local appliance repair company", "real repairs in your community", "trusted by your neighbors", "Contact Us". Image alt text describes the work ("front-load washer being repaired"), not a staff member.
 - **Person:** "we" for the company, "you/your" for the homeowner. Neighbourly, never corporate ("treating every customer like a neighbor").
 - **Casing:** Title Case for headings, buttons, card titles and chips ("Book Washer Repair", "Not Cooling"). UPPERCASE only through the `eyebrow`, `overline` and `badge` styles. Sentence case for paragraphs.
 - **Proof over adjectives:** name the certification (EPA 608 & 609), the number (115+ Google reviews, 12,400+ repairs, since 2011), the town (Reisterstown, Owings Mills, Pikesville, Towson), the warranty (90-day labor, up to 1-year parts). Never invent figures.
@@ -26,7 +27,7 @@ Fix Appliance is a locally owned appliance repair company in Baltimore County, M
 
 **Borders and shadows.** No CSS borders on cards: a 1px `line` ring drawn as an inset box-shadow plus a very soft navy drop (`shadow-card`). Photo cards drop the ring (`shadow-photo`). On hover every card lifts 3px with `shadow-card-hover`. Primary buttons glow blue (`shadow-cta`). Inputs focus with `shadow-focus`.
 
-**Imagery.** Bright, clean, daylight interiors: white kitchens and laundry rooms, stainless appliances, technicians in blue uniforms at work. The one exception is the About band's warm, dark kitchen (`about-kitchen.jpg`), always under a bottom `night` gradient. Product images are transparent cut-outs (`assets/Appliances/`). On photo heroes the subject sits on the right; a left-to-right `night` gradient keeps the text side dark. Before/after job photos are always shown as a pair.
+**Imagery.** Bright, clean, daylight interiors: white kitchens and laundry rooms, stainless appliances, repairs in progress (a person in a blue uniform at work). The one exception is the About band's warm, dark kitchen (`about-kitchen.jpg`), always under a bottom `night` gradient. Product images are transparent cut-outs (`assets/Appliances/`). On photo heroes the subject sits on the right; a left-to-right `night` gradient keeps the text side dark. Before/after job photos are always shown as a pair.
 
 **Motion.** Quick and quiet: 0.18s ease on hover; card lift 3px; product image zoom 1.2× (0.35s, cubic-bezier(.16,1,.3,1)); sections fade up 24px on first scroll into view (0.6s); brand logos scroll in a 28s marquee; the emergency dot pulses. Respect `prefers-reduced-motion`.
 

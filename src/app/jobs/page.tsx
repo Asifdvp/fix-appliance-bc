@@ -11,7 +11,7 @@ import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 export const metadata: Metadata = {
   title: "Recent Appliance Repair Jobs in Baltimore County",
   description:
-    "Real refrigerator, washer, dryer, dishwasher and oven repairs finished by our technicians in Reisterstown, Owings Mills, Pikesville and across Baltimore County.",
+    "Real refrigerator, washer, dryer, dishwasher and oven repairs we completed for homeowners in Reisterstown, Owings Mills, Pikesville and across Baltimore County.",
 };
 
 export default function JobsPage() {
@@ -19,12 +19,12 @@ export default function JobsPage() {
     <>
       <PageHero
         crumbs={[{ label: "Home", href: ROUTES.home }, { label: "Recent Jobs" }]}
-        eyebrow="Proof of work"
+        eyebrow="Real repairs in your community"
         title="Recent Appliance Repair Jobs in Baltimore County"
-        lead="Real jobs completed by our technicians across Reisterstown, Owings Mills, Pikesville and nearby communities."
+        lead="Appliance repairs we completed for your neighbors in Reisterstown, Owings Mills, Pikesville and nearby communities."
         trust={["EPA 608 Certified", "Upfront Quotes", "Locally Owned", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance technician at work"
+        imageAlt="Appliance repair in progress on a front-load washer"
       />
       <JobGrid />
       <Reviews />

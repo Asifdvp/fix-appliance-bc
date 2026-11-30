@@ -23,9 +23,9 @@ export default function ContactPage() {
         size="base"
         title="We’re Here to Listen"
         lead="Questions, feedback or a concern about a past repair? Reach us by phone or WhatsApp, or send us a message with the form below."
-        trust={["Every Message Read by Our Team", "Locally Owned & Operated", HOURS.short, WARRANTY.title]}
+        trust={["We Read Every Message", "Locally Owned & Operated", HOURS.short, WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance technician at work"
+        imageAlt="Appliance repair in progress on a front-load washer"
       />
       <section aria-labelledby="contact-title" className="bg-surface px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-4 lg:pb-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">

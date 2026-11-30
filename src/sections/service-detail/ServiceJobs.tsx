@@ -17,7 +17,7 @@ export default function ServiceJobs({ detail }: { detail: ServiceDetail }) {
     >
       <SectionHeader
         id="jobs-title"
-        eyebrow="Proof of work"
+        eyebrow="Real repairs in your community"
         title={`Recent ${detail.name} Repair Jobs`}
         description="Real jobs. Real results. Real customers."
         action={<TextLink href={ROUTES.jobs}>View More Projects</TextLink>}

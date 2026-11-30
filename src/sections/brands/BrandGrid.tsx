@@ -49,7 +49,7 @@ export default function BrandGrid() {
         id="brands-title"
         eyebrow="Pick your brand"
         title="Find Repairs for Your Appliance Brand"
-        description="Open a brand to see the appliances we fix, the problems we see most, and recent jobs our technicians finished."
+        description="Open a brand to see the appliances we fix, the problems we see most, and recent jobs we finished."
         className="lg:max-w-160"
       />
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">

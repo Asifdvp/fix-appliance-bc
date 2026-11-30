@@ -6,7 +6,7 @@ import type { BrandProfile, JobLogEntry } from "@/types";
 
 type BrandJobsProps = { brand: BrandProfile; jobs: JobLogEntry[] };
 
-/** "Proof of work": the brand's finished jobs, or an empty state that still offers booking. */
+/** "Real repairs in your community": the brand's finished jobs, or an empty state that still offers booking. */
 export default function BrandJobs({ brand, jobs }: BrandJobsProps) {
   return (
     <Section
@@ -18,9 +18,9 @@ export default function BrandJobs({ brand, jobs }: BrandJobsProps) {
     >
       <SectionHeader
         id="jobs-title"
-        eyebrow="Proof of work"
+        eyebrow="Real repairs in your community"
         title={`Recent ${brand.name} Repair Jobs`}
-        description="Real repairs our technicians finished in local homes."
+        description="Real repairs we finished in local homes."
         action={<TextLink href={ROUTES.jobs}>View All Recent Jobs</TextLink>}
         className="[&_h2]:text-pretty"
       />

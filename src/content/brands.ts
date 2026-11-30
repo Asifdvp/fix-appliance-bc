@@ -86,7 +86,7 @@ const PROFILES: ProfileInput[] = [
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Dishwashers",
     appliances: ["refrigerator", "washer", "dryer", "dishwasher"],
-    lead: "LG refrigerators, washers and dryers repaired by technicians who work on them every week.",
+    lead: "LG refrigerators, washers and dryers repaired in your home, with a clear quote before any work begins.",
   },
   {
     slug: "ge",

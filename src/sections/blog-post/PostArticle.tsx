@@ -1,11 +1,10 @@
-import { SITE_NAME } from "@/constants";
 import { CheckDisc } from "@/shared/ui";
 import type { BlogPost, BlogSection } from "@/types";
 import { initials } from "@/shared/lib/utils";
 
 export const sectionId = (index: number) => `sec-${index + 1}`;
 
-/** Article body: one block per section (h2, paragraphs, checked list, technician tip) and the author card. */
+/** Article body: one block per section (h2, paragraphs, checked list, repair tip) and the author card. */
 export default function PostArticle({ post, sections }: { post: BlogPost; sections: BlogSection[] }) {
   return (
     <article aria-labelledby="post-title" className="flex max-w-190 flex-col gap-4.5 lg:gap-10">
@@ -45,10 +44,10 @@ export default function PostArticle({ post, sections }: { post: BlogPost; sectio
           )}
           {section.tip && (
             <aside
-              aria-label="Technician tip"
+              aria-label="Repair tip"
               className="flex flex-col gap-1.5 rounded-callout bg-brand-50 px-5 py-4.5 lg:rounded-panel lg:px-6 lg:py-5"
             >
-              <p className="text-[13px] font-bold tracking-[0.6px] text-brand-ink uppercase">Technician tip</p>
+              <p className="text-[13px] font-bold tracking-[0.6px] text-brand-ink uppercase">Repair tip</p>
               <p className="text-[15px] leading-6 text-pretty text-ink-800 lg:text-base lg:leading-6.5 lg:text-ink">
                 {section.tip}
               </p>
@@ -67,7 +66,7 @@ export default function PostArticle({ post, sections }: { post: BlogPost; sectio
         <p className="flex flex-col gap-0.5">
           <span className="text-[15px] font-extrabold text-ink lg:text-base">Written by {post.author.name}</span>
           <span className="text-[13px] leading-4.5 text-ink-500 lg:text-sm lg:leading-5">
-            {post.author.role} at {SITE_NAME}, EPA 608 certified
+            {post.author.role} · EPA 608 certified
           </span>
         </p>
       </footer>

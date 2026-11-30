@@ -59,7 +59,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         title={`${detail.name} Repair in Baltimore County`}
         trust={TRUST}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance technician at work"
+        imageAlt="Appliance repair in progress on a front-load washer"
       />
       <ServiceOverview service={service} detail={detail} />
       <ServiceProblems service={service} detail={detail} />

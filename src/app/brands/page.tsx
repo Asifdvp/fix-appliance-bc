@@ -25,7 +25,7 @@ export default function BrandsPage() {
         lead="From built-in Sub-Zero and Thermador to everyday Whirlpool and Samsung, we have the experience and know-how for the brands in your kitchen and laundry room."
         trust={["Experienced With Major Brands", "Upfront Repair Quotes", "EPA 608 Certified", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Fix Appliance technician repairing a washer"
+        imageAlt="Front-load washer being repaired in a home"
       />
       <BrandGrid />
       <CtaBanner

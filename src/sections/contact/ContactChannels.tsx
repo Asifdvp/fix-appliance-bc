@@ -24,7 +24,7 @@ export default function ContactChannels() {
           id="contact-title"
           className="text-[28px] leading-8.25 font-extrabold tracking-[-0.7px] text-pretty text-ink lg:text-4xl lg:leading-10 lg:tracking-[-0.9px]"
         >
-          Talk to Our Team
+          Contact Us
         </h2>
         <p className="max-w-115 text-[15px] leading-5.5 text-ink-600 lg:text-sm lg:leading-5.5">
           Need a repair? Call us or use Book a Repair above. Already worked with us? Tell us how it went with the form.

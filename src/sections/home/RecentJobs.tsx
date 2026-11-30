@@ -14,7 +14,7 @@ export default function RecentJobs() {
     >
       <SectionHeader
         id="jobs-title"
-        eyebrow="Proof of work"
+        eyebrow="Real repairs in your community"
         title="Recent Completed Appliance Repair Jobs"
         description="Real jobs. Real results. Real customers."
         descriptionClassName="lg:text-ink-600"

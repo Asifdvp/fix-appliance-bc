@@ -62,7 +62,7 @@ export default function Hero() {
         <figure className="group relative h-65 overflow-hidden rounded-mobile-card shadow-[0px_20px_30px_-10px_rgba(15,23,42,0.25)] sm:h-110 sm:rounded-card sm:shadow-photo lg:h-auto lg:min-h-124.5 lg:self-stretch lg:rounded-card lg:shadow-photo lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover">
           <Image
             src="/images/photos/hero-technician-washer.jpg"
-            alt="Appliance technician repairing a front-load washing machine"
+            alt="Front-load washing machine being repaired in a home"
             fill
             priority
             sizes="(min-width: 1280px) 616px, (min-width: 1024px) 48vw, 100vw"

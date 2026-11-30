@@ -73,7 +73,11 @@ export function PageHero({
                 <li key={label} className="flex items-center gap-2">
                   {i > 0 && <ChevronRightIcon className="size-3 text-white/60" />}
                   {href ? (
-                    <Link href={href} className="text-ink-300 hover:text-white sm:text-white/75">
+                    <Link
+                      href={href}
+                      // Hit area enlarged to 44px tall without moving the row.
+                      className="relative text-ink-300 before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] hover:text-white sm:text-white/75"
+                    >
                       {label}
                     </Link>
                   ) : (

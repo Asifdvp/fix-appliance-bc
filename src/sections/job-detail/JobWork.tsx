@@ -16,7 +16,7 @@ const SOFT_CARD = "rounded-callout bg-surface-subtle shadow-ring lg:rounded-pane
 type JobWorkProps = { job: JobLogEntry; bookingLabel?: string };
 
 /**
- * Photos, the technician's three-step notes, parts and technician; the job summary + brand card sit in a side
+ * Photos, our three-step notes, parts and the "Repaired by" card; the job summary + brand card sit in a side
  * column on desktop and follow the notes on phones.
  */
 export default function JobWork({ job, bookingLabel }: JobWorkProps) {
@@ -73,7 +73,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
                 <p className="flex flex-col gap-1.5">
                   <span className="text-lg font-extrabold text-ink">Photos from this job are on the way</span>
                   <span className="text-sm leading-5.25 text-ink-600">
-                    Our technician’s notes below describe exactly what was found and fixed.
+                    Our notes below describe exactly what we found and fixed.
                   </span>
                 </p>
               </div>
@@ -136,7 +136,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
                 </span>
                 <p className="flex flex-col gap-px lg:gap-0.5">
                   <span className="text-[11px] font-extrabold tracking-[0.8px] text-ink-500 uppercase lg:text-xs lg:text-ink-600">
-                    Technician
+                    Repaired by
                   </span>
                   <span className="text-base font-extrabold text-ink">{job.technician.name}</span>
                   <span className="text-xs text-ink-500 lg:text-[13px]">{job.technician.role} · EPA 608 certified</span>

@@ -4,7 +4,11 @@ import { cn } from "@/shared/lib/utils";
 
 type CtaBannerProps = { id: string; title: string; description: string; className?: string };
 
-/** Closing blue banner (Book + Call): stacked card on phones, one row with the full phone number on desktop. */
+/**
+ * Closing blue banner (Book + Call): stacked card on phones, one row with the full phone number on desktop.
+ * Focus rings are white (a brand ring would vanish on the brand ground); the phone Call button sits on `brand-hover`,
+ * not translucent white, to keep its text at 4.5:1 (WCAG 2.4.7, 1.4.3).
+ */
 export function CtaBanner({ id, title, description, className }: CtaBannerProps) {
   return (
     <section
@@ -25,14 +29,14 @@ export function CtaBanner({ id, title, description, className }: CtaBannerProps)
         <div className="flex gap-2.5 pt-1 sm:max-w-120 lg:max-w-none lg:gap-3 lg:pt-0">
           <a
             href={BOOK_HREF}
-            className="flex h-12 flex-1 items-center justify-center rounded-full bg-white px-3 text-[15px] font-bold whitespace-nowrap text-brand-hover hover:text-brand lg:flex-none lg:px-6.5"
+            className="flex h-12 flex-1 items-center justify-center rounded-full bg-white px-3 text-[15px] font-bold whitespace-nowrap text-brand-hover hover:text-brand focus-visible:outline-white lg:flex-none lg:px-6.5"
           >
             Book a Repair
           </a>
           <a
             href={CONTACT.phoneHref}
             aria-label={`Call ${CONTACT.phone}`}
-            className="flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-white/16 px-3 text-[15px] font-bold whitespace-nowrap text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] hover:bg-white/24 hover:text-white lg:flex-none lg:gap-2 lg:bg-ink lg:px-6 lg:shadow-none lg:hover:bg-ink-800"
+            className="flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-brand-hover px-3 text-[15px] font-bold whitespace-nowrap text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)] hover:bg-brand-ink hover:text-white focus-visible:outline-white lg:flex-none lg:gap-2 lg:bg-ink lg:px-6 lg:shadow-none lg:hover:bg-ink-800"
           >
             <PhoneIcon className="size-4.5 lg:hidden" />
             <span className="lg:hidden">Call</span>

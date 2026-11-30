@@ -19,7 +19,7 @@ export const ABOUT_HERO = {
     WARRANTY.title,
   ],
   image: "/images/photos/hero-technician-washer.jpg",
-  imageAlt: "Appliance technician repairing a front-load washer",
+  imageAlt: "Front-load washer being repaired in a home",
 };
 
 export type Stat = { value: string; label: string; note: string };

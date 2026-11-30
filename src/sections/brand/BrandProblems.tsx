@@ -44,7 +44,7 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
         className="flex flex-col gap-4 rounded-card bg-ink px-5 py-6 text-white lg:gap-4.5 lg:p-7"
       >
         <p className="text-[13px] font-bold tracking-[0.6px] text-brand-300 uppercase">
-          {brand.tier === "built-in" ? "Built-in specialists" : "Fast local service"}
+          {brand.tier === "built-in" ? "Built-in appliance repair" : "Fast local service"}
         </p>
         <h3 id="problems-aside-title" className="text-[22px] leading-7 font-extrabold lg:tracking-[-0.4px]">
           Same-day visits across Baltimore County

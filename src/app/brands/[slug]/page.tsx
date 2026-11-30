@@ -47,7 +47,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
           WARRANTY.title,
         ]}
         image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Fix Appliance technician at work"
+        imageAlt="Appliance repair in progress on a front-load washer"
         actions={
           <div className="flex gap-2.5 sm:hidden">
             <a
