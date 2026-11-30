@@ -39,7 +39,7 @@ Line icons on a 24px grid, round caps and joins, 1.8–2.6 stroke, drawn in the 
 ## Images for new pages
 
 - Inner page hero: one wide photo per page (the current designs reuse `hero-technician-washer.jpg` everywhere; replace per page when new photos arrive).
-- Service cards and service-detail pages: `assets/Appliances/<appliance>.png`.
+- Service cards and service-detail pages: `public/images/appliances/<appliance>.png` (see `assets/Appliances/README.md`).
 - Home "About Fix Appliance" band (AboutSplit): `assets/Photography/about-kitchen.jpg`.
 - Recent jobs: `assets/Photography/job-*.jpg` as the "before" half of a before/after pair (pairs listed in JobCard).
 - Blog: `assets/Photography/blog-*.jpg`, plus `kitchen-stainless-suite.jpg` and `laundry-washer-dryer.jpg` as general covers.
