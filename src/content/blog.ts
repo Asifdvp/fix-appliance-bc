@@ -6,6 +6,21 @@ import { BYLINE } from "./team";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    // Written 2026-12-13 (SEO plan, stage 5, guide 3): "refrigerator/fridge not cooling" ≈ 60/mo in Baltimore County.
+    slug: "refrigerator-not-cooling",
+    seoTitle: "Refrigerator Not Cooling? Causes and Fixes",
+    title: "Refrigerator Not Cooling? What It Means and What to Check",
+    excerpt:
+      "Freezer cold but fridge warm, or both warm? What each pattern usually means, the checks you can do first, and what we found on seven real repairs.",
+    category: "Troubleshooting",
+    appliance: { slug: "refrigerator", name: "Refrigerator" },
+    date: "Dec 13, 2026",
+    readTime: "7 min read",
+    cover: "/images/jobs/samsung-refrigerator-evaporator-ice/1.webp",
+    coverAlt: "Ice built up on a refrigerator evaporator coil in Westminster",
+    author: BYLINE,
+  },
+  {
     slug: "fridge-running-constantly",
     seoTitle: "Refrigerator Running Constantly? 5 Common Causes",
     title: "Why Is My Refrigerator Running Constantly? 5 Common Causes & Solutions",
@@ -180,6 +195,65 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "refrigerator-not-cooling": [
+    {
+      heading: "Check these first",
+      paragraphs: ["Some cooling problems are not repairs at all. Before anything else, go through this list:"],
+      list: [
+        "Settings: 37°F for the fridge and 0°F for the freezer; a bumped dial is common",
+        "The door closes on its own and the gasket seals all the way around",
+        "Food is not pushed against the vents at the back or between the sections",
+        "The light comes on and you can hear the refrigerator run",
+        "If it was just moved or plugged in, give it 24 hours to get down to temperature",
+      ],
+      tip: "Keep a cheap fridge thermometer on a middle shelf. It tells you the real temperature, which the dial does not.",
+    },
+    {
+      heading: "Freezer cold, fridge warm: an airflow problem",
+      paragraphs: [
+        "In most refrigerators the cold is made in the freezer, and a fan pushes it into the fresh food side. When the freezer is still cold but the fridge warms up, that air is not getting through.",
+        "The two usual causes are a failed evaporator fan and a defrost problem that lets ice build up on the evaporator coil until it blocks the fan. We see both often. On an LG side-by-side in Owings Mills, the evaporator fan motor had failed. On a Samsung French-door in Westminster, ice had blocked the fan; a full defrost restored the airflow. A GE top-freezer, also in Westminster, needed both a defrost repair and a new fan motor.",
+      ],
+      list: [
+        "Frost or ice on the back panel inside the freezer",
+        "No fan sound when you open the freezer door and press the light switch",
+        "Water dripping under the crisper drawers",
+      ],
+    },
+    {
+      heading: "Both sections warm, but it is running",
+      paragraphs: [
+        "If the refrigerator runs but neither side gets cold, look at the condenser. It gets rid of the heat taken out of the cabinet, and it needs a fan and clean coils to do that. On a GE refrigerator in Westminster, the condenser fan motor had failed, so we replaced it and cleaned the coil.",
+        "On many models the coils and fan are behind the kick plate at the bottom or on the back. If the coils are thick with dust or pet hair, cleaning them is the first step. If the fan near the compressor is not spinning while the refrigerator runs, it has likely failed.",
+      ],
+      tip: "Unplug the refrigerator before cleaning the coils or touching the fan. Use a coil brush and a vacuum, and clean them every 6 to 12 months.",
+    },
+    {
+      heading: "Both warm, and it clicks but does not run",
+      paragraphs: [
+        "A click every few minutes with the compressor staying silent usually points to the start relay, the compressor itself or the control board. This one needs testing with a meter, so it is time to call.",
+      ],
+    },
+    {
+      heading: "Low refrigerant: a sealed-system problem",
+      paragraphs: [
+        "If the fans run, the coils are clean and it still struggles to stay cold, the sealed system may have lost refrigerant through a leak. This work requires EPA 608 certification.",
+        "Three of our recent jobs were exactly this. A GE Monogram built-in in Towson and a Viking French-door in Severna Park were low on refrigerant; we restored the charge and added a certified leak sealant. On a Sub-Zero in Towson, corrosion had caused a leak in the evaporator, so we replaced it with a genuine Sub-Zero coil.",
+      ],
+    },
+    {
+      heading: "Keep your food safe while you wait",
+      paragraphs: [
+        "Keep the doors closed as much as you can. Food is safe at 40°F or below. According to USDA guidance, perishable foods such as meat, milk and leftovers that have been above 40°F for more than 2 hours should be thrown out.",
+      ],
+    },
+    {
+      heading: "Repair or replace?",
+      paragraphs: [
+        "Fans, defrost parts and relays are usually worth repairing. Sealed-system work costs more, and on an older refrigerator it can be closer to the price of a new one. We tell you what we find and give you a clear quote before any work, so you can decide. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
   "dishwasher-not-draining": [
     {
       heading: "First: power off and get the water out",
