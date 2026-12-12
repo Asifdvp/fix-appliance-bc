@@ -4,6 +4,7 @@ import { PARTS, ROUTES, WARRANTY } from "@/constants";
 import { getServiceTown, getTownJobs, getTownPage, TOWN_PAGES, townFaqs } from "@/content/town-pages";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
+import { GuideSections } from "@/sections/shared/GuideSections";
 import { ServiceLinks } from "@/sections/shared/ServiceLinks";
 import TownJobs from "@/sections/town/TownJobs";
 import TownLinks from "@/sections/town/TownLinks";
@@ -67,6 +68,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         imageAlt={cover ? `${cover.title} in ${page.town}` : "Appliance repair in progress"}
       />
       <TownJobs town={page.town} jobs={jobs} />
+      <GuideSections sections={page.sections} label={`Appliance repair in ${page.town}`} />
       <ServiceLinks
         id="town-services-title"
         eyebrow={`Services in ${page.town}`}

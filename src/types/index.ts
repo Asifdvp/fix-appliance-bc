@@ -190,6 +190,8 @@ export type TownPage = {
   lead: string;
   /** Meta description, 110–158 characters. */
   description: string;
+  /** Long-form copy from the real jobs in this town (spec 020, expanded 2026-12-13). */
+  sections: ServiceGuideSection[];
 };
 
 export type ServiceProblem = { title: string; description: string };

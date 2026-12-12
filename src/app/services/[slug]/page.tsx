@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROUTES, WARRANTY } from "@/constants";
 import { SERVICE_DETAILS, SERVICE_SEO } from "@/content/service-details";
-import { SERVICE_FAQS } from "@/content/service-guides";
+import { SERVICE_FAQS, SERVICE_GUIDES } from "@/content/service-guides";
 import { SERVICES } from "@/content/services";
-import ServiceGuide from "@/sections/service-detail/ServiceGuide";
 import ServiceGuides from "@/sections/service-detail/ServiceGuides";
 import ServiceJobs from "@/sections/service-detail/ServiceJobs";
 import ServiceOverview from "@/sections/service-detail/ServiceOverview";
 import ServiceProblems from "@/sections/service-detail/ServiceProblems";
 import Faq from "@/sections/shared/Faq";
+import { GuideSections } from "@/sections/shared/GuideSections";
 import { PageHero } from "@/shared/components/PageHero";
 import { JsonLd } from "@/shared/components/JsonLd";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
@@ -72,7 +72,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       />
       <ServiceOverview service={service} detail={detail} />
       <ServiceProblems service={service} detail={detail} />
-      <ServiceGuide slug={service.slug} />
+      <GuideSections sections={SERVICE_GUIDES[service.slug]} label={`${detail.name} repair details`} />
       <ServiceJobs slug={service.slug} name={detail.name} />
       <ServiceGuides slug={service.slug} name={detail.name} />
       <Faq items={[...detail.faqs, ...(SERVICE_FAQS[service.slug] ?? [])]} title={`${detail.name} Repair FAQ`} />

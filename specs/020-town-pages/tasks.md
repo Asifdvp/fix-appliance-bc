@@ -7,3 +7,5 @@
 - [x] T005 TownGrid cards and job Location link to town pages
 - [x] T006 Sitemap includes town pages
 - [x] T007 Verification: tsc, lint, build, crawl (titles, descriptions, canonical, links), Rich Results Test
+- [x] T008 (2026-12-13) Town pages expanded to ~690-750 words: what we fixed (from the job records), the town's main repair
+      types, booking details; keyword coverage checked with `keyword-map.csv`

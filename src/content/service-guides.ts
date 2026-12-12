@@ -56,7 +56,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Front Load Washer Repair",
       paragraphs: [
-        "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most of our front-load calls involve one of them. On an LG in Cockeysville and a Samsung FlexWash in Parkville, socks and small items had packed the drain filter. On a GE in Owings Mills, water leaked from a worn door boot seal, which we replaced.",
+        "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most of our front-load calls involve one of them. On an LG in Cockeysville and a Samsung FlexWash in Parkville, socks and small items had packed the drain filter. On a GE in Owings Mills, water leaked from the door boot seal, which we replaced with a genuine GE part.",
       ],
     },
     {

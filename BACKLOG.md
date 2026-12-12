@@ -11,6 +11,7 @@
 - [x] Dizaynın nümunə rəyləri silindi (real deyildi); rəylər bölməsi Google reytinqi + profil linki göstərir. Reytinq sayı 186 (2026-12-13)
 - [ ] Sahibdən: saytda sitat gətirmək üçün 3–6 real Google rəyi (orijinal mətn, Google-dakı ad)
 - [x] 5 şablon bloq yazısı silindi (redirect /blog); ana səhifə bələdçiləri real yazılardan
+- [x] Xidmət səhifələri ~830–1050 sözə, şəhər səhifələri ~690–750 sözə çatdırıldı; hər səhifənin açar söz xəritəsi (Baltimore County) əhatə olunub (spec 022)
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı

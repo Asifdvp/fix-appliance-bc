@@ -1,13 +1,12 @@
-import { SERVICE_GUIDES } from "@/content/service-guides";
 import { CheckDisc, Section } from "@/shared/ui";
+import type { ServiceGuideSection } from "@/types";
 
-/** Long-form copy under the problem list: where we work, brand notes, type-specific repairs, repair or replace. */
-export default function ServiceGuide({ slug }: { slug: string }) {
-  const sections = SERVICE_GUIDES[slug];
+/** Long-form copy blocks (service pages, town pages): an h2 each, paragraphs and an optional checked list. */
+export function GuideSections({ sections, label }: { sections?: ServiceGuideSection[]; label: string }) {
   if (!sections?.length) return null;
   return (
     <Section
-      aria-label="Repair details"
+      aria-label={label}
       padding="py-12 lg:py-16"
       containerClassName="grid gap-10 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-12"
     >
