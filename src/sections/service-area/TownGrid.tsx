@@ -1,5 +1,5 @@
 import { BOOK_HREF } from "@/constants";
-import { SERVICE_AREA_PAGE, SERVICE_TOWNS, townNote } from "@/content/service-area";
+import { SERVICE_AREA_PAGE, SERVICE_TOWNS, townAnchor, townNote } from "@/content/service-area";
 import { ArrowRightIcon, MapPinIcon } from "@/shared/icons";
 import { Section, SectionHeader } from "@/shared/ui";
 
@@ -27,9 +27,9 @@ export default function TownGrid() {
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] md:gap-6">
         {SERVICE_TOWNS.map((town) => {
           const zips = `ZIP ${town.zips.join(" · ")}`;
-          const id = `town-${town.name.toLowerCase().replace(/\s+/g, "-")}`;
+          const id = townAnchor(town.name);
           return (
-            <li key={town.name}>
+            <li key={town.name} id={id} className="scroll-mt-24">
               <a
                 href={BOOK_HREF}
                 aria-label={`Book a repair in ${town.name}`}

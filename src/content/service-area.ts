@@ -90,3 +90,6 @@ export const townNote = ({ name, home }: ServiceTown) =>
   home
     ? `Our home base. Appliance repair for homes in ${name}.`
     : `Appliance repair for homes in ${name} and the surrounding neighborhoods.`;
+
+/** In-page anchor of a town card on the Service Area page (job pages link to it). */
+export const townAnchor = (name: string) => `town-${name.toLowerCase().replace(/\s+/g, "-")}`;

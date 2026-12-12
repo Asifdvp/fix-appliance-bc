@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BOOK_HREF, CONTACT, ROUTES } from "@/constants";
 import { getBrand } from "@/content/brands";
+import { SERVICE_TOWNS, townAnchor } from "@/content/service-area";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon, CheckIcon, PhoneIcon } from "@/shared/icons";
 import { initials } from "@/shared/lib/utils";
@@ -39,6 +40,10 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
     ["Warranty", job.warranty ? `${job.warranty} warranty` : "See your invoice"],
   ];
   const facts = rows.filter((row): row is [string, string] => !!row[1]);
+  const townName = job.town.replace(", MD", "");
+  const townHref = SERVICE_TOWNS.some((t) => t.name === townName)
+    ? `${ROUTES.area}#${townAnchor(townName)}`
+    : undefined;
 
   return (
     <section aria-label="Job details" className="bg-surface px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-4 lg:pb-14">
@@ -176,7 +181,18 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
                   className="flex justify-between gap-3 border-t border-surface-muted py-2.75 text-sm leading-5 lg:gap-4"
                 >
                   <dt className="font-medium text-ink-500">{term}</dt>
-                  <dd className="text-right font-bold text-ink">{value}</dd>
+                  <dd className="text-right font-bold text-ink">
+                    {term === "Location" && townHref ? (
+                      <Link
+                        href={townHref}
+                        className="underline decoration-1 underline-offset-2 hover:text-brand-hover"
+                      >
+                        {value}
+                      </Link>
+                    ) : (
+                      value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

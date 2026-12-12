@@ -24,9 +24,12 @@ const headingFor = (title: string, town: string) => `${title} in ${town.replace(
 export async function generateMetadata({ params }: JobPageProps): Promise<Metadata> {
   const job = getJob((await params).slug);
   if (!job) return {};
-  // Brand + appliance + problem leads the title; the region is in the summary and the page heading.
+  // Brand + appliance + problem leads the title; the town is added ("in Towson, MD", else "in Towson") when it fits 60.
+  const title = [`${job.title} in ${job.town}`, `${job.title} in ${job.town.replace(", MD", "")}`, job.title].find(
+    (t) => t.length <= 60,
+  );
   return pageMetadata({
-    title: job.title,
+    title: title ?? job.title,
     description: job.summary,
     path: ROUTES.job(job.slug),
     type: "article",
