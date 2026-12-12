@@ -127,32 +127,6 @@ const PROFILES: ProfileInput[] = [
       "Viking repair in Baltimore County: ranges that will not light, ovens that will not heat, refrigerators that stop cooling. Real local jobs, clear quote first.",
   },
   {
-    slug: "miele",
-    name: "Miele",
-    tier: "built-in",
-    products: "Dishwashers · Washers · Dryers · Ovens",
-    appliances: ["dishwasher", "washer", "dryer", "oven"],
-    lead: "European-built Miele dishwashers and laundry need precise diagnosis. We confirm parts before we start the repair.",
-    about:
-      "Miele is a family-owned German company, and its parts are specific to each model. We read the model number and fault code first, then confirm the exact part, so you are not paying for guesses.",
-    issues: [
-      {
-        title: "Dishwasher not draining",
-        text: "Usually a clogged filter or debris in the drain pump. The display often shows a drain fault code that points us there.",
-      },
-      {
-        title: "Water shut off by the leak protection",
-        text: "Miele dishwashers can stop the water supply when they sense a leak or water in the base. We find the source before resetting it.",
-      },
-      {
-        title: "Washer not draining or spinning",
-        text: "A blocked drain filter or pump is the first thing we check, then the motor and controls.",
-      },
-    ],
-    description:
-      "Miele repair in Baltimore County: dishwashers, washers, dryers and ovens. We read the fault code, confirm the exact part for your model and quote it first.",
-  },
-  {
     slug: "whirlpool",
     name: "Whirlpool",
     tier: "everyday",
@@ -389,13 +363,40 @@ const PROFILES: ProfileInput[] = [
       "Amana repair in Baltimore County: refrigerators that will not cool, top-load washers that will not spin, dryers with no heat. Whirlpool-family OEM parts.",
   },
   {
+    slug: "kenmore",
+    // Added 2026-12-13: the owner repairs Kenmore; US demand e.g. "kenmore washer repair" 14.8K/mo (SearchAtlas).
+    name: "Kenmore",
+    tier: "everyday",
+    products: "Washers · Dryers · Refrigerators · Dishwashers · Ranges",
+    appliances: ["washer", "dryer", "refrigerator", "dishwasher", "range", "oven"],
+    lead: "Kenmore washers, dryers, refrigerators, dishwashers and ranges repaired in your home, with a clear quote before any work begins.",
+    about:
+      "Kenmore was the Sears house brand, and other manufacturers built its appliances, including Whirlpool, LG and Frigidaire. The first digits of the model number show who made yours, so we can match it to the right genuine part.",
+    issues: [
+      {
+        title: "Washer not draining or spinning",
+        text: "A clogged pump or filter, a lid switch or lid lock, or a worn drive part, depending on who built the machine.",
+      },
+      {
+        title: "Dryer runs but will not heat",
+        text: "A heating element, thermal fuse or igniter on gas models. Lint build-up inside the cabinet is often what made it fail.",
+      },
+      {
+        title: "Refrigerator warm or ice maker not working",
+        text: "Condenser fan, defrost system, evaporator fan, a water inlet valve or the ice maker itself. We test before replacing parts.",
+      },
+    ],
+    description:
+      "Kenmore repair in Baltimore County: washers, dryers, refrigerators, dishwashers and ranges. We match your model to the right genuine part and quote it first.",
+  },
+  {
     slug: "insinkerator",
     name: "InSinkErator",
     tier: "everyday",
     products: "Garbage disposals",
     appliances: ["disposal"],
     seoTitle: "InSinkErator Disposal Repair in Baltimore County",
-    lead: "Jammed, humming or leaking InSinkErator disposals cleared, repaired or replaced, with a clear quote first.",
+    lead: "Jammed, humming or leaking InSinkErator disposals cleared, repaired or replaced, with a clear quote first. We work on every other disposal brand too.",
     about:
       "InSinkErator invented the garbage disposal and has been part of Whirlpool since 2022. Some problems clear on the spot; a disposal that leaks from its own body usually needs replacing, and we tell you that honestly instead of patching it.",
     issues: [

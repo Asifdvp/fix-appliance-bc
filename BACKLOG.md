@@ -5,6 +5,8 @@
 - [x] Sahib (2026-12-13): 27 işin şəhərləri invoyslardan verildi — `jobs.ts` `town`, iş səhifəsində Location → Service Area kartına link, title-da şəhər (60 simvola sığanda)
 - [x] Sahib (2026-12-13): xidmət zonası yalnız saytdakı şəhərlərdir — yeni şəhər əlavə olunmur
 - [x] Şəhər səhifələri (spec 020): Towson, Westminster, Owings Mills, Parkville, Severna Park (≥3 real iş + ≥50 axtarış/ay)
+- [x] Sahib (2026-12-13): bütün brendlər + Kenmore təmir olunur, Miele yox; disposal hər brend. Miele silindi (redirect), Kenmore səhifəsi açıldı
+- [ ] Sahibdən: Samsung, LG, Maytag və s. üçün loqo faylları (indi yalnız 6 loqo var)
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı

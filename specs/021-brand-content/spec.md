@@ -11,6 +11,8 @@ Sub-Zero (same company, searched together).
 - Lead claims we cannot support were rewritten ("brand we see most", "carry the parts", "under an hour").
 - `/brands/sub-zero` becomes "Sub-Zero & Wolf"; `/brands/wolf` → 308 to it. Appliance cards and job labels name the
   right brand per appliance (`applianceBrand`, `brandLabel`).
+- Owner (2026-12-13): repairs every listed brand plus Kenmore, not Miele; disposals of any brand. Miele page
+  removed (`/brands/miele` → 308 `/brands`); Kenmore page added (US: "kenmore washer repair" 14.8K/mo).
 - Maytag gains oven, refrigerator and ice maker lines (real jobs in Pikesville and Westminster).
 - Brand facts used: Wolf/Sub-Zero same family company; Thermador and Bosch both BSH; Maytag, KitchenAid, Amana and
   InSinkErator (since 2022) are Whirlpool brands; Frigidaire belongs to Electrolux; GE Appliances makes Profile,
