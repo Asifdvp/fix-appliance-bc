@@ -7,7 +7,7 @@
 - [x] Şəhər səhifələri (spec 020): Towson, Westminster, Owings Mills, Parkville, Severna Park (≥3 real iş + ≥50 axtarış/ay)
 - [x] Sahib (2026-12-13): bütün brendlər + Kenmore təmir olunur, Miele yox; disposal hər brend. Miele silindi (redirect), Kenmore səhifəsi açıldı
 - [ ] Sahibdən: Samsung, LG, Maytag və s. üçün loqo faylları (indi yalnız 6 loqo var)
-- [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. bələdçi 4: washer-not-draining; bələdçi 5: dryer-not-heating. bələdçi 6: washer-not-spinning; bələdçi 7: ice-maker-not-working (köhnə şablon URL-lər redirect). Qalan şablon postlar noindex-dir
+- [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. bələdçi 4: washer-not-draining; bələdçi 5: dryer-not-heating. bələdçi 6: washer-not-spinning; bələdçi 7: ice-maker-not-working; sonra oven-not-heating, dryer-vent-cleaning, repair-or-replace (köhnə şablon URL-lər redirect). Bloqda 11 yazılmış məqalə var, şablon qalmayıb
 - [x] Dizaynın nümunə rəyləri silindi (real deyildi); rəylər bölməsi Google reytinqi + profil linki göstərir. Reytinq sayı 186 (2026-12-13)
 - [ ] Sahibdən: saytda sitat gətirmək üçün 3–6 real Google rəyi (orijinal mətn, Google-dakı ad)
 - [x] 5 şablon bloq yazısı silindi (redirect /blog); ana səhifə bələdçiləri real yazılardan
@@ -15,13 +15,15 @@
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı
-- [x] 12 şablon bloq `noindex` və sitemap-dən kənar; xidmət səhifələrindəki 27 ölü bələdçi linki silindi
+- [x] Şablon bloqlar əvvəl `noindex` idi, sonra yenidən yazıldı və ya silindi (2026-12-13); xidmət səhifələrindəki 27 ölü bələdçi linki silindi
 - [x] Next.js 16.4.6, `npm audit` 0
 - [x] Sahib (2026-12-12): zəmanət 180 gün standart, seçilmiş təmirlərdə 1 il (90 gün yalnız istehsalçı məhdudiyyətində, əvvəlcədən danışılır); yalnız original OEM hissələr — saytda tətbiq edildi (`WARRANTY`, `PARTS`). GBP-ni sahib özü yeniləyir
 - [x] Sahib (2026-12-12): iş saatları B.e.–Şənbə 7:00–21:00, Bazar 8:00–20:00 (GBP ilə eyni) — `HOURS` və JSON-LD yeniləndi
-- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin)
-- [ ] Sahibdən: 27 işin şəhəri və tarixi (şəhər səhifələri və Article/`datePublished` üçün)
-- [ ] Brend səhifələri: Wolf → Sub-Zero & Wolf, Amana/InSinkErator qərarı (Electrolux-da real iş var, saxlanılır)
+- [x] Küçə ünvanı: GBP-yə toxunmuruq (2026-12-13); saytda yalnız şəhər/ZIP
+- [ ] Ana səhifə: eyni açar söz yoxlaması (appliance repair baltimore county / near me, hər biri 320/ay)
+- [x] 27 işin şəhərləri sahibdən gəldi (2026-12-13)
+- [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
+- [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
 
 Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
@@ -30,7 +32,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] 27 real iş: müştəri qeydləri + foto (WebP, `public/images/jobs/<slug>/`); SEO mətnləri `seo-content-writer` agentləri ilə yazıldı, qeydlərlə fakt-fakt yoxlandı
 - [x] Hər iş: h1, title, 135–160 simvolluq description, OpenGraph, qalereya (mərhələ teqi + alt mətn), problem → diaqnoz → təmir, hissələr, ev sahibinə məsləhət
 - [x] `/jobs`-da cihaz filtri; Home, servis və brend səhifələri real işləri göstərir; dizayn nümunə işləri, `RECENT_JOBS` və istifadəsiz fotolar silindi
-- [ ] **Müştəri:** hər işin şəhəri və tarixi — indi hamısında "Baltimore County, MD" görünür, tarix/vaxt gizlədilib (`town`, `date` sahələri hazırdır)
+- [x] Hər işin şəhəri sahibdən gəldi (2026-12-13); tarixlər hələ gizlidir (`date` sahəsi hazırdır)
 - [ ] **Müştəri:** gözləyən 7 iş — job-05, job-23 (qeyd yoxdur); job-12 (Maytag quruducu, lint + yanmış naqil), job-21 (KitchenAid F1E0/F2E1), job-24 (Frigidaire panel), job-31 (Samsung soba), job-32 (LG Er FF) — nə təmir olunub? Fotolar `public/images/jobs/job-XX/`-dadır
 - [ ] **Təsdiq:** job-34 (Samsung FlexWash) öz qeydi yoxdur — mətn job-29-un "drain filter blockages" qeydinə və fotolara əsaslanır; job-15, job-22 təmiri fotodan götürülüb (buz təmizləndi; yeni klapan qutuda)
 - [ ] Domen gələndə: iş səhifələrinə canonical, OG şəkil (cover), BreadcrumbList JSON-LD
