@@ -45,13 +45,12 @@ export const SERVICE_COUNTIES = [
 
 /**
  * One warranty statement for the whole site (owner, 2026-12-12): 180 days standard, 1 year on selected repairs.
- * The 90-day exception (manufacturer limits) is mentioned in the terms only, as the owner asked.
  */
 export const WARRANTY = {
   title: "180-Day & 1-Year Warranty",
   short: "180 days standard, 1 year on selected repairs",
   terms:
-    "Our standard warranty is 180 days, and selected repairs come with a 1-year warranty. In some cases a manufacturer’s limitations restrict coverage to 90 days; we always discuss this with you before you approve the repair. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+    "Our standard warranty is 180 days, and selected repairs come with a 1-year warranty. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
 } as const;
 
 /** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket. */

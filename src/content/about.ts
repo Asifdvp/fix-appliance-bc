@@ -102,8 +102,7 @@ export const WARRANTY_TERMS: Value[] = [
   },
   {
     title: "Extended coverage",
-    description:
-      "1 year on selected repairs. If a manufacturer’s limits restrict coverage to 90 days, we tell you before you approve the repair. Your exact coverage is listed on your invoice.",
+    description: "1 year on selected repairs. Your exact coverage is listed on your invoice.",
   },
   {
     title: "Free warranty repairs",
