@@ -91,16 +91,18 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    slug: "washer-wont-spin",
-    title: "Washer Won’t Spin? Check These 4 Things Before You Call",
+    // Written 2026-12-13 (guide 6): "washer/washing machine not spinning" ≈ 40/mo, Baltimore County. Was washer-wont-spin.
+    slug: "washer-not-spinning",
+    seoTitle: "Washer Not Spinning? Causes and Fixes",
+    title: "Washer Not Spinning? What to Check and the Usual Causes",
     excerpt:
-      "An unbalanced load, a clogged drain pump or a worn lid switch can stop the spin cycle. Here is how to narrow it down.",
+      "Clothes soaking wet at the end of the cycle? Rule out the load and the drain first, then the door lock, the belt and the motor. Here is the order we use.",
     category: "Troubleshooting",
     appliance: { slug: "washer", name: "Washer" },
-    date: "Jan 21, 2026",
-    readTime: "4 min read",
-    cover: "/images/blog/washer-wont-spin.jpg",
-    coverAlt: "Homeowner loading a front-load washing machine",
+    date: "Dec 13, 2026",
+    readTime: "5 min read",
+    cover: "/images/jobs/electrolux-washer-not-spinning/1.webp",
+    coverAlt: "Washer drum pulley exposed for a new drive belt in Pikesville",
     author: BYLINE,
   },
   {
@@ -197,16 +199,18 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    slug: "ice-maker-not-making-ice",
-    title: "Ice Maker Not Making Ice? 6 Likely Causes",
+    // Written 2026-12-13 (guide 7): "ice maker not working" + Samsung ≈ 30/mo, Baltimore County. Was ice-maker-not-making-ice.
+    slug: "ice-maker-not-working",
+    seoTitle: "Ice Maker Not Working? Causes and Fixes",
+    title: "Ice Maker Not Working? From Simple Checks to Frozen Lines",
     excerpt:
-      "From a frozen fill tube to a clogged water filter, these are the issues we see most often in Baltimore County homes.",
+      "No ice, slow ice or an ice maker frozen solid? The quick checks to do first, why Samsung door ice makers ice up, and when the water valve is to blame.",
     category: "Troubleshooting",
     appliance: { slug: "icemaker", name: "Ice Maker" },
-    date: "Sep 24, 2025",
-    readTime: "4 min read",
-    cover: "/images/blog/ice-maker-not-making-ice.jpg",
-    coverAlt: "Refrigerator interior after an ice maker repair",
+    date: "Dec 13, 2026",
+    readTime: "5 min read",
+    cover: "/images/jobs/samsung-ice-maker-not-working/cover.webp",
+    coverAlt: "Ice built up in a Samsung refrigerator door ice compartment in Reisterstown",
     author: BYLINE,
   },
   {
@@ -225,6 +229,102 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "washer-not-spinning": [
+    {
+      heading: "Before you start",
+      paragraphs: [
+        "Unplug the washer before you open or move it. If there is water in the drum, the washer may also have a drain problem, and draining it comes first.",
+      ],
+    },
+    {
+      heading: "1. An unbalanced load",
+      paragraphs: [
+        "Most washers slow down or stop spinning when the load is lopsided, to protect themselves. A single heavy item, a comforter or a few towels bunched on one side are the usual culprits. Spread the load out, add a couple of similar items if it is one heavy piece, and run a spin cycle.",
+      ],
+    },
+    {
+      heading: "2. The settings",
+      paragraphs: [
+        "Check that the cycle is not set to no spin or a low spin speed. Delicate and hand-wash cycles spin slowly on purpose.",
+      ],
+    },
+    {
+      heading: "3. It is not draining",
+      paragraphs: [
+        "A washer will not start the final spin until the water is out. If water is left in the drum, the problem is the drain, not the spin: a clogged drain filter, a kinked hose or a weak pump. On a Samsung in Parkville, a weak pump drained so slowly that the washer never reached its final spin and finally showed a 5E error.",
+      ],
+    },
+    {
+      heading: "4. The door lock or lid switch",
+      paragraphs: [
+        "A washer will not spin unless it senses that the door or lid is closed and locked. If the lock light blinks, the washer clicks but does not start the spin, or it shows a door error, the lock or lid switch may have failed. Make sure nothing is caught in the door first.",
+      ],
+    },
+    {
+      heading: "5. A worn or broken drive belt",
+      paragraphs: [
+        "On belt-driven washers, a belt links the motor to the drum. When it slips or breaks, the motor can run while the drum stays still, and the washer still fills and drains. On an Electrolux front-load in Pikesville, that was the whole problem: we exposed the drum pulley, fitted a new belt and the drum spun again.",
+      ],
+    },
+    {
+      heading: "6. Motor coupling, motor or control",
+      paragraphs: [
+        "On some older direct-drive top-loaders, a plastic coupling between the motor and the transmission wears out and the drum stops turning. On other washers, the motor or the control board that drives it can fail. These need testing with a meter, so this is the point to call.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If the load is balanced, the washer drains and the door locks, but the drum still does not spin, we find the cause and give you a clear quote before any work, with genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
+  "ice-maker-not-working": [
+    {
+      heading: "Quick checks first",
+      paragraphs: ["Before you look for a broken part, go through these:"],
+      list: [
+        "The ice maker is switched on; on many models a wire arm in the raised position means off",
+        "The freezer is at about 0°F; a warm freezer makes ice slowly or not at all",
+        "A new refrigerator or a new ice maker can take a day to make its first batch",
+        "The water supply valve behind the refrigerator is fully open",
+        "The water filter is not overdue; an old filter slows the water to a trickle",
+        "Ice is not clumped or stuck in the bin, blocking the ice maker",
+      ],
+    },
+    {
+      heading: "A frozen fill tube",
+      paragraphs: [
+        "If the ice maker runs its cycle but no water comes in, the small tube that feeds it may be frozen. This often happens when the freezer is set very cold or water drips slowly into the tube. Unplug the refrigerator and let the tube thaw, or hold a warm, damp towel on it. Never chip at ice near the ice maker with a knife or screwdriver.",
+      ],
+    },
+    {
+      heading: "A worn water inlet valve",
+      paragraphs: [
+        "The water inlet valve behind the refrigerator opens to fill the ice maker. A worn valve can drip or let in the wrong amount of water, and that extra water freezes in the fill tube or around the ice maker until it locks up. On a Maytag in Westminster, the ice maker kept freezing up. We took it out to inspect it, and the fix was a new water inlet valve behind the rear panel.",
+      ],
+    },
+    {
+      heading: "Samsung door ice makers icing up",
+      paragraphs: [
+        "On many Samsung French-door refrigerators, the ice maker sits in the fresh food door, and frost and ice can build up in its compartment until it stops working. On a recent job in Reisterstown, that was the whole problem: we cleared the buildup from the compartment, and no parts were needed.",
+        "If it keeps coming back, have the compartment and its seals checked, because the buildup has a cause.",
+      ],
+      tip: "If your Samsung ice maker stops, look at the bottom of the ice compartment in the door. A layer of ice there is a strong clue.",
+    },
+    {
+      heading: "A failed ice maker",
+      paragraphs: [
+        "If water reaches the ice maker, the freezer is cold and it still does not cycle, the ice maker itself or its control may have failed. Ice makers are usually replaced as a complete assembly.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If the quick checks do not bring the ice back, we find whether it is the water supply, the valve, ice buildup or the ice maker, and give you a clear quote before any work, with genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
   "dryer-not-heating": [
     {
       heading: "Safety first",
