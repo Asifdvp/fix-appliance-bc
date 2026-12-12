@@ -7,7 +7,7 @@
 - [x] Şəhər səhifələri (spec 020): Towson, Westminster, Owings Mills, Parkville, Severna Park (≥3 real iş + ≥50 axtarış/ay)
 - [x] Sahib (2026-12-13): bütün brendlər + Kenmore təmir olunur, Miele yox; disposal hər brend. Miele silindi (redirect), Kenmore səhifəsi açıldı
 - [ ] Sahibdən: Samsung, LG, Maytag və s. üçün loqo faylları (indi yalnız 6 loqo var)
-- [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. Növbəti (Baltimore County tələbatı ilə): washer not draining → dryer not heating → washer not spinning
+- [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. bələdçi 4: washer-not-draining; bələdçi 5: dryer-not-heating. Növbəti (Baltimore County tələbatı ilə): washer not spinning → ice maker not working
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı

@@ -6,6 +6,21 @@ import { BYLINE } from "./team";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    // Written 2026-12-13 (SEO plan, stage 5, guide 5): "dryer not heating" ≈ 30/mo + Samsung ≈ 20/mo, Baltimore County.
+    slug: "dryer-not-heating",
+    seoTitle: "Dryer Not Heating? Causes and Fixes",
+    title: "Dryer Not Heating? Safe Checks First, Then the Usual Culprits",
+    excerpt:
+      "Drum turns but the clothes stay damp? Check the breaker and the vent first. Then what fails in electric and gas dryers, from five real repairs nearby.",
+    category: "Troubleshooting",
+    appliance: { slug: "dryer", name: "Dryer" },
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    cover: "/images/jobs/whirlpool-dryer-heating-element/2.webp",
+    coverAlt: "Old dryer heating element next to the new one, from a repair in Towson",
+    author: BYLINE,
+  },
+  {
     // Written 2026-12-13 (SEO plan, stage 5, guide 4): "washer/washing machine not draining" ≈ 60/mo in Baltimore County.
     slug: "washer-not-draining",
     seoTitle: "Washer Not Draining? Causes and Fixes",
@@ -210,6 +225,65 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "dryer-not-heating": [
+    {
+      heading: "Safety first",
+      paragraphs: [
+        "Unplug the dryer before you open or touch anything inside. Electric dryers run on 240 volts. On a gas dryer, also close the gas valve behind it before moving it.",
+        "If you smell gas, do not touch any switches or the dryer. Leave the house and call your gas utility or 911 from outside.",
+      ],
+    },
+    {
+      heading: "Quick checks before anything else",
+      list: [
+        "The breaker: an electric dryer uses a double breaker, and if one half trips, the drum can still turn with no heat",
+        "The setting: air fluff or no-heat cycles turn without heating",
+        "The lint screen: clean it and look for a film from dryer sheets",
+        "The vent: with the dryer running, you should feel strong warm air at the outside vent hood",
+      ],
+      paragraphs: ["Many no-heat calls start with one of these:"],
+    },
+    {
+      heading: "A blocked vent or lint inside the cabinet",
+      paragraphs: [
+        "When air cannot move, the dryer overheats, a safety fuse blows and the heat stops. Lint that gets past the screen also builds up inside the cabinet, around the blower and under the drum. On two dryers in Severna Park, one of them an LG gas model, we vacuumed heavy lint out of the cabinet; on the gas dryer it had collected around the burner.",
+        "Lint near a heater or burner is a fire risk, not just a drying problem. If drying times have been creeping up, have the inside of the dryer cleaned before something fails.",
+      ],
+      tip: "Clean the lint screen after every load and have the vent duct cleaned at least once a year.",
+    },
+    {
+      heading: "Electric dryers: a burned-out heating element",
+      paragraphs: [
+        "The element is a coil of wire that glows hot while air flows past it. When it breaks, the drum keeps turning, but no heat is made. We test the heating circuit with a meter to confirm it before replacing anything.",
+        "Two recent Whirlpool jobs in Towson came down to the element. On one, packed lint had choked the airflow until a spot on the coil burned through, so we replaced the element and cleaned out the cabinet.",
+      ],
+    },
+    {
+      heading: "Thermal fuses and safety cutoffs",
+      paragraphs: [
+        "These parts cut the power to the heater when it gets too hot. A blown fuse usually means something else, often a blocked vent, made the dryer overheat. Replacing the fuse without fixing the cause means it will blow again.",
+        "Never bypass one. On a Whirlpool in Reisterstown, someone had wired around the thermal cutoff in an earlier repair. When the thermostat later failed, nothing stopped the heater, and the element overheated until it burned out. We replaced the bad parts and restored the cutoff.",
+      ],
+    },
+    {
+      heading: "Gas dryers: igniter, flame sensor or gas valve",
+      paragraphs: [
+        "In a gas dryer, an igniter glows to light the burner, a flame sensor watches for the flame and coils on the gas valve open it. If the igniter does not glow, or glows and the burner never lights, one of these parts has usually failed. Gas work is a job for a trained technician.",
+      ],
+    },
+    {
+      heading: "Samsung dryers",
+      paragraphs: [
+        "Samsung electric dryers that stop heating usually have the same causes as other brands: a blown thermal fuse, a failed heating element or a restricted vent. We check airflow first, because a vent problem will make the new part fail too.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If the breaker is fine, the vent blows strong air and it still will not heat, the heater circuit or gas system needs testing. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
   "washer-not-draining": [
     {
       heading: "Before you start",
