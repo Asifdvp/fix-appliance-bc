@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BOOK_HREF, CONTACT, ROUTES } from "@/constants";
-import { getBrand } from "@/content/brands";
+import { brandLabel, getBrand } from "@/content/brands";
 import { SERVICE_TOWNS, townAnchor } from "@/content/service-area";
 import { townPageFor } from "@/content/town-pages";
 import { SERVICES } from "@/content/services";
@@ -33,7 +33,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
   // Only the facts the client supplied; the rest of the rows are left out.
   const rows: [term: string, value: string | undefined][] = [
     ["Appliance", job.model],
-    ["Brand", brand?.name],
+    ["Brand", brand && brandLabel(brand, job.appliance)],
     ["Location", job.town],
     ["Completed", job.date],
     ["Time on site", job.timeOnSite],

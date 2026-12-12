@@ -47,6 +47,16 @@ export type BrandProfile = {
   /** Service slugs this brand page links to, in display order */
   appliances: string[];
   lead: string;
+  /** Unique copy for the brand page (spec 021): what the brand is and what we have seen on real jobs. */
+  about: string;
+  /** Problems typical of this brand, in our words. */
+  issues: { title: string; text: string }[];
+  /** Meta description, 110–158 characters. */
+  description: string;
+  /** Title when the default "{name} Appliance Repair in Baltimore County" does not fit the brand. */
+  seoTitle?: string;
+  /** Per-appliance brand name on a combined page, e.g. Wolf for ranges on "Sub-Zero & Wolf". */
+  applianceBrand?: Partial<Record<string, string>>;
   logo?: Brand;
 };
 

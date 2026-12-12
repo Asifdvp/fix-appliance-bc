@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { getBrand } from "@/content/brands";
+import { brandLabel, getBrand } from "@/content/brands";
 import { CalendarIcon, ChevronRightIcon, ClockIcon, MapPinIcon, ShieldCheckIcon } from "@/shared/icons";
 import { Badge } from "@/shared/ui";
 import type { JobLogEntry } from "@/types";
@@ -103,7 +103,7 @@ export default function JobHero({ job, heading, appliance }: JobHeroProps) {
                   href={ROUTES.brand(brand.slug)}
                   className="text-white underline underline-offset-3 hover:text-brand-200"
                 >
-                  {brand.name} repair
+                  {brandLabel(brand, job.appliance)} repair
                 </Link>
               </li>
             )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BOOK_HREF, CONTACT, PARTS, ROUTES, WARRANTY } from "@/constants";
 import { BRAND_PROFILES, getBrand, getBrandJobs } from "@/content/brands";
+import BrandAbout from "@/sections/brand/BrandAbout";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
 import BrandProblems from "@/sections/brand/BrandProblems";
@@ -19,13 +20,12 @@ export function generateStaticParams() {
   return BRAND_PROFILES.map(({ slug }) => ({ slug }));
 }
 
-// TODO(BACKLOG): canonical URL, OpenGraph and JSON-LD once the domain is known.
 export async function generateMetadata({ params }: BrandPageProps): Promise<Metadata> {
   const brand = getBrand((await params).slug);
   if (!brand) return {};
   return pageMetadata({
-    title: `${brand.name} Appliance Repair in Baltimore County`,
-    description: `${brand.name} appliance repair across Baltimore County, from Reisterstown to Towson. Same-day appointments when available and a clear quote first.`,
+    title: brand.seoTitle ?? `${brand.name} Appliance Repair in Baltimore County`,
+    description: brand.description,
     path: ROUTES.brand(brand.slug),
   });
 }
@@ -33,6 +33,9 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
 export default async function BrandPage({ params }: BrandPageProps) {
   const brand = getBrand((await params).slug);
   if (!brand) notFound();
+  const jobs = getBrandJobs(brand.slug);
+  // A real job photo of this brand when there is one; the stock hero otherwise.
+  const cover = jobs[0];
 
   return (
     <>
@@ -43,8 +46,8 @@ export default async function BrandPage({ params }: BrandPageProps) {
         title={`${brand.name} Repair in Baltimore County`}
         lead={brand.lead}
         trust={[`Experienced With ${brand.name}`, PARTS.title, "Upfront Written Quote", WARRANTY.title]}
-        image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance repair in progress on a front-load washer"
+        image={cover?.cover ?? "/images/photos/hero-technician-washer.jpg"}
+        imageAlt={cover ? `${cover.title} in ${cover.town}` : "Appliance repair in progress on a front-load washer"}
         actions={
           <div className="flex gap-2.5 sm:hidden">
             <a
@@ -65,8 +68,9 @@ export default async function BrandPage({ params }: BrandPageProps) {
         }
       />
       <BrandAppliances brand={brand} />
+      <BrandAbout brand={brand} />
       <BrandProblems brand={brand} />
-      <BrandJobs brand={brand} jobs={getBrandJobs(brand.slug)} />
+      <BrandJobs brand={brand} jobs={jobs} />
       <OtherBrands current={brand.slug} />
       <RevealOnScroll />
     </>
