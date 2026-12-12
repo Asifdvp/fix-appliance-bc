@@ -1,4 +1,4 @@
-import { BOOK_HREF, CONTACT } from "@/constants";
+import { BOOK_HREF, CONTACT, WARRANTY } from "@/constants";
 import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
 import { SERVICES } from "@/content/services";
 import { CheckDisc, Eyebrow, Section } from "@/shared/ui";
@@ -16,7 +16,7 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
     "Careful diagnosis and clear findings",
     `Experience with ${brand.name} appliances`,
     "Clear quote before any work begins",
-    "90-day to 1-year warranty",
+    WARRANTY.title,
   ];
 
   return (

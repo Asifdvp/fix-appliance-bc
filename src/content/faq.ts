@@ -46,7 +46,7 @@ export const BRAND_FAQS: FaqItem[] = [
   {
     question: "What replacement parts do you use?",
     answer:
-      "We use suitable replacement parts for your model and explain the options, including manufacturer parts when they are available, before any work begins.",
+      "We use only genuine OEM parts from your appliance’s manufacturer, never aftermarket parts. We confirm the right part for your model before any work begins.",
   },
   {
     question: "My appliance is still under the manufacturer’s warranty. Can you fix it?",

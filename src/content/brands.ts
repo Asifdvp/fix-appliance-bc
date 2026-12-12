@@ -103,7 +103,7 @@ const PROFILES: ProfileInput[] = [
     tier: "everyday",
     products: "Dryers · Washers · Refrigerators · Ranges",
     appliances: ["dryer", "washer", "refrigerator", "range"],
-    lead: "Electrolux laundry and kitchen appliances diagnosed carefully and repaired with suitable parts.",
+    lead: "Electrolux laundry and kitchen appliances diagnosed carefully and repaired with genuine OEM parts.",
   },
   {
     slug: "kitchenaid",

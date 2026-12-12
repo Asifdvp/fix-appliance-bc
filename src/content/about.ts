@@ -3,7 +3,8 @@ import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
-// differ: EPA 608 certified, warranty 90 days to 1 year, $79 fully credited to an approved repair.
+// differ: EPA 608 certified, $79 fully credited to an approved repair. Warranty (180 days / 1 year) and genuine OEM
+// parts confirmed by the owner (2026-12-12).
 // "Licensed & Insured" was restored at the client's request (2026-11-08).
 // TODO(BACKLOG): owner name, photo and bio; service vehicle and tools photos; real company photos.
 
@@ -27,7 +28,7 @@ export type Stat = { value: string; label: string; note: string };
 export const ABOUT_STATS: Stat[] = [
   { value: RATING.value, label: "Google rating", note: `From ${RATING.count} Google reviews` },
   { value: "7 days", label: "Open every day", note: HOURS.long.replace("Mon – Sun: ", "") },
-  { value: "Up to 1 yr", label: "Warranty", note: "90 days to 1 year, by repair and brand" },
+  { value: "180 days", label: "Warranty", note: "1 year on selected repairs" },
   { value: "24/7", label: "Online requests", note: "Book anytime, we confirm in business hours" },
 ];
 
@@ -74,11 +75,12 @@ export const VALUES: Value[] = [
   },
   {
     title: "Quality workmanship",
-    description: "Careful diagnosis, suitable parts and work done properly.",
+    description: "Careful diagnosis, genuine OEM parts and work done properly.",
   },
   {
     title: "Standing behind our repairs",
-    description: "Our warranty runs 90 days to 1 year, and covered repairs are done at no additional charge.",
+    description:
+      "Our standard warranty is 180 days, with 1 year on selected repairs, and covered repairs cost nothing extra.",
   },
 ];
 
@@ -96,12 +98,12 @@ export const CREDENTIALS: Credential[] = [
 export const WARRANTY_TERMS: Value[] = [
   {
     title: "Standard coverage",
-    description: "90 days on installed parts and labor.",
+    description: "180 days on installed parts and labor.",
   },
   {
     title: "Extended coverage",
     description:
-      "Up to 1 year, depending on the type of repair and the appliance brand. Your exact coverage is listed on your invoice.",
+      "1 year on selected repairs. If a manufacturer’s limits restrict coverage to 90 days, we tell you before you approve the repair. Your exact coverage is listed on your invoice.",
   },
   {
     title: "Free warranty repairs",
@@ -114,7 +116,7 @@ export const COMMITMENTS = [
   "You receive a clear repair quote before any work begins. You decide whether to proceed.",
   `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total cost.`,
   "If replacing makes more financial sense than repairing, we will tell you.",
-  "We complete the approved repair using suitable replacement parts.",
+  "We complete the approved repair with genuine OEM parts.",
   `Open ${HOURS.long.replace("Mon – Sun: ", "")}, seven days a week. Online requests accepted 24/7.`,
 ];
 

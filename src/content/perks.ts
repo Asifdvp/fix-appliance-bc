@@ -20,6 +20,6 @@ export const PERKS: Perk[] = [
   { title: "Same-Day Appointments", description: "Available when our schedule allows", icon: StopwatchIcon },
   { title: "EPA 608 Certified", description: "Type I & Type II", icon: AwardIcon },
   { title: "Upfront Pricing", description: `${DIAGNOSTIC_FEE} call fee credited when you approve`, icon: DollarIcon },
-  { title: WARRANTY.title, description: "Depending on repair and brand", icon: CircleCheckIcon },
+  { title: WARRANTY.title, description: WARRANTY.short, icon: CircleCheckIcon },
   { title: "Locally Owned", description: "Serving Maryland neighbors", icon: HomeIcon },
 ];

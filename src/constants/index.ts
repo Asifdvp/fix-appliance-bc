@@ -43,11 +43,21 @@ export const SERVICE_COUNTIES = [
   "Anne Arundel County",
 ] as const;
 
-/** One warranty statement for the whole site (client email, 2026-10-30). */
+/**
+ * One warranty statement for the whole site (owner, 2026-12-12): 180 days standard, 1 year on selected repairs.
+ * The 90-day exception (manufacturer limits) is mentioned in the terms only, as the owner asked.
+ */
 export const WARRANTY = {
-  title: "90-Day to 1-Year Warranty",
+  title: "180-Day & 1-Year Warranty",
+  short: "180 days standard, 1 year on selected repairs",
   terms:
-    "Our warranty ranges from 90 days to 1 year, depending on the type of repair and the appliance brand. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+    "Our standard warranty is 180 days, and selected repairs come with a 1-year warranty. In some cases a manufacturer’s limitations restrict coverage to 90 days; we always discuss this with you before you approve the repair. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+} as const;
+
+/** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket. */
+export const PARTS = {
+  title: "Genuine OEM Parts",
+  terms: "We use only genuine OEM parts from the appliance manufacturer. We never use aftermarket parts.",
 } as const;
 
 /** Service call / diagnostic fee — fully applied toward the repair when the customer approves it. */

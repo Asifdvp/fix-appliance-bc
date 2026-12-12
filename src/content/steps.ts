@@ -1,7 +1,8 @@
 import type { Step } from "@/types";
 import { CalendarLinesIcon, ClipboardCheckIcon, MapPinIcon, ShieldCheckIcon } from "@/shared/icons";
+import { WARRANTY } from "@/constants";
 
-// Client wording (2026-10-30). Icons and layout stay; no promises we cannot support (ETA, first-visit fix, 1-year).
+// Client wording (2026-10-30); warranty and OEM parts updated by the owner (2026-12-12). No ETA or first-visit promises.
 export const STEPS: Step[] = [
   {
     label: "Step one",
@@ -30,9 +31,8 @@ export const STEPS: Step[] = [
   {
     label: "Step four",
     title: "Quality Repair & Warranty",
-    description:
-      "We complete the approved repair using suitable replacement parts and provide applicable warranty coverage.",
-    tag: "90-Day to 1-Year Warranty",
+    description: `We complete the approved repair with genuine OEM parts and back it with our warranty: ${WARRANTY.short}.`,
+    tag: WARRANTY.title,
     tone: "green",
     icon: ShieldCheckIcon,
   },

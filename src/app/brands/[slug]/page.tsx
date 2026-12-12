@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BOOK_HREF, CONTACT, ROUTES, WARRANTY } from "@/constants";
+import { BOOK_HREF, CONTACT, PARTS, ROUTES, WARRANTY } from "@/constants";
 import { BRAND_PROFILES, getBrand, getBrandJobs } from "@/content/brands";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
@@ -42,12 +42,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
         size="base"
         title={`${brand.name} Repair in Baltimore County`}
         lead={brand.lead}
-        trust={[
-          `Experienced With ${brand.name}`,
-          "Suitable Replacement Parts",
-          "Upfront Written Quote",
-          WARRANTY.title,
-        ]}
+        trust={[`Experienced With ${brand.name}`, PARTS.title, "Upfront Written Quote", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Appliance repair in progress on a front-load washer"
         actions={

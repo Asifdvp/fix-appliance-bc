@@ -10,7 +10,7 @@ export default function Services() {
       <SectionHeader
         eyebrow="Comprehensive home appliance repair"
         title="Select Your Appliance to Book a Repair"
-        description="Professional diagnosis, a clear quote and suitable replacement parts for residential kitchen and laundry appliances."
+        description="Professional diagnosis, a clear quote and genuine OEM parts for residential kitchen and laundry appliances."
         action={
           <span className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1.5 text-sm leading-4.5 font-semibold text-success-ink shadow-[inset_0_0_0_1px_var(--color-success-ring)] lg:gap-1.5 lg:text-[13px] lg:text-success">
             <CheckIcon className="size-3.25" strokeWidth={2.4} />

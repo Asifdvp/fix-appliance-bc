@@ -5,7 +5,8 @@
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı
 - [x] 12 şablon bloq `noindex` və sitemap-dən kənar; xidmət səhifələrindəki 27 ölü bələdçi linki silindi
 - [x] Next.js 16.4.6, `npm audit` 0
-- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin), iş saatları (GBP 7–21 vs sayt 8–20), zəmanət və OEM ifadəsi
+- [x] Sahib (2026-12-12): zəmanət 180 gün standart, seçilmiş təmirlərdə 1 il (90 gün yalnız istehsalçı məhdudiyyətində, əvvəlcədən danışılır); yalnız original OEM hissələr — saytda tətbiq edildi (`WARRANTY`, `PARTS`). GBP-ni sahib özü yeniləyir
+- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin), iş saatları (GBP 7–21 vs sayt 8–20)
 - [ ] Sahibdən: 27 işin şəhəri və tarixi (şəhər səhifələri və Article/`datePublished` üçün)
 - [ ] Brend səhifələri: Wolf → Sub-Zero & Wolf, Amana/InSinkErator qərarı (Electrolux-da real iş var, saxlanılır)
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
