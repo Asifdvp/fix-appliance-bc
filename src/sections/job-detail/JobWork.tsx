@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BOOK_HREF, CONTACT, ROUTES } from "@/constants";
 import { getBrand } from "@/content/brands";
 import { SERVICE_TOWNS, townAnchor } from "@/content/service-area";
+import { townPageFor } from "@/content/town-pages";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon, CheckIcon, PhoneIcon } from "@/shared/icons";
 import { initials } from "@/shared/lib/utils";
@@ -41,9 +42,12 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
   ];
   const facts = rows.filter((row): row is [string, string] => !!row[1]);
   const townName = job.town.replace(", MD", "");
-  const townHref = SERVICE_TOWNS.some((t) => t.name === townName)
-    ? `${ROUTES.area}#${townAnchor(townName)}`
-    : undefined;
+  const townPage = townPageFor(townName);
+  const townHref = townPage
+    ? ROUTES.town(townPage.slug)
+    : SERVICE_TOWNS.some((t) => t.name === townName)
+      ? `${ROUTES.area}#${townAnchor(townName)}`
+      : undefined;
 
   return (
     <section aria-label="Job details" className="bg-surface px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-4 lg:pb-14">

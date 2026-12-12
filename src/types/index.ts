@@ -171,6 +171,17 @@ export type ServiceTown = {
   home?: true;
 };
 
+/** A town with its own page under /service-area (spec 020). */
+export type TownPage = {
+  slug: string;
+  /** Matches `ServiceTown.name`. */
+  town: string;
+  /** Hero lead: names the real jobs done in this town. */
+  lead: string;
+  /** Meta description, 110–158 characters. */
+  description: string;
+};
+
 export type ServiceProblem = { title: string; description: string };
 
 export type ServiceDetail = {

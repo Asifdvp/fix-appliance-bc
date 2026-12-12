@@ -4,6 +4,7 @@ import { BLOG_POSTS, isWrittenPost } from "@/content/blog";
 import { BRAND_PROFILES } from "@/content/brands";
 import { JOB_LOG } from "@/content/jobs";
 import { SERVICES } from "@/content/services";
+import { TOWN_PAGES } from "@/content/town-pages";
 
 /**
  * Every indexable URL. Template blog posts are `noindex` and stay out until they are written.
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ROUTES.brands,
     ...BRAND_PROFILES.map(({ slug }) => ROUTES.brand(slug)),
     ROUTES.area,
+    ...TOWN_PAGES.map(({ slug }) => ROUTES.town(slug)),
     ROUTES.jobs,
     ...JOB_LOG.map(({ slug }) => ROUTES.job(slug)),
     ROUTES.blog,

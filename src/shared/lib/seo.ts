@@ -84,11 +84,14 @@ export function serviceJsonLd({
   serviceType,
   description,
   path,
+  areaServed,
 }: {
   name: string;
   serviceType: string;
   description: string;
   path: string;
+  /** A single town (town pages); the default is every county we serve. */
+  areaServed?: string;
 }): JsonLdNode {
   return {
     "@context": "https://schema.org",
@@ -98,7 +101,9 @@ export function serviceJsonLd({
     description,
     url: absoluteUrl(path),
     provider: { "@id": BUSINESS_ID },
-    areaServed: SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+    areaServed: areaServed
+      ? { "@type": "City", name: `${areaServed}, MD` }
+      : SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
   };
 }
 

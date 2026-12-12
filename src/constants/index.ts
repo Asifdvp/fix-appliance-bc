@@ -93,6 +93,7 @@ export const ROUTES = {
   privacy: "/privacy-policy",
   terms: "/terms-of-service",
   area: "/service-area",
+  town: (slug: string) => `/service-area/${slug}`,
 } as const;
 
 export const BOOK_HREF = "#book";
