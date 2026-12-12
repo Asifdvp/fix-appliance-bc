@@ -1,8 +1,9 @@
 import { ROUTES } from "@/constants";
-import { RECENT_JOBS } from "@/content/jobs";
+import { JOB_LOG } from "@/content/jobs";
 import { JobPhotoCard } from "@/sections/shared/JobPhotoCard";
 import { Section, SectionHeader, TextLink } from "@/shared/ui";
 
+/** The first three jobs of the curated job log. */
 export default function RecentJobs() {
   return (
     <Section
@@ -21,18 +22,15 @@ export default function RecentJobs() {
         action={<TextLink href={ROUTES.jobs}>View More Projects</TextLink>}
       />
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {RECENT_JOBS.map((job) => (
+        {JOB_LOG.slice(0, 3).map((job) => (
           <JobPhotoCard
             key={job.slug}
             slug={job.slug}
             title={job.title}
             town={job.town}
             symptom={job.symptom}
+            photos={job.photos}
             desktopCta={false}
-            photos={[
-              { src: job.before, tag: "Before" },
-              { src: job.after, tag: "After" },
-            ]}
           />
         ))}
       </ul>

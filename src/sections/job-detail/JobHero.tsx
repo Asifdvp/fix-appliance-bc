@@ -2,20 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
 import { getBrand } from "@/content/brands";
-import { CalendarIcon, ChevronRightIcon, ClockIcon, MapPinIcon } from "@/shared/icons";
+import { CalendarIcon, ChevronRightIcon, ClockIcon, MapPinIcon, ShieldCheckIcon } from "@/shared/icons";
 import { Badge } from "@/shared/ui";
 import type { JobLogEntry } from "@/types";
 
-type JobHeroProps = { job: JobLogEntry; heading: string; cover: string; appliance: string };
+type JobHeroProps = { job: JobLogEntry; heading: string; appliance: string };
 
-/** Job opener: latest job photo behind breadcrumb, status badges, the `h1`, repair summary and a facts row. */
-export default function JobHero({ job, heading, cover, appliance }: JobHeroProps) {
+/** Job opener: cover photo behind breadcrumb, status badges, the `h1`, summary and a row of the known facts. */
+export default function JobHero({ job, heading, appliance }: JobHeroProps) {
   const brand = getBrand(job.brand);
   const meta = [
     { icon: MapPinIcon, text: job.town },
-    { icon: CalendarIcon, text: job.date },
-    { icon: ClockIcon, text: `${job.timeOnSite} on site` },
-  ];
+    job.date && { icon: CalendarIcon, text: job.date },
+    job.timeOnSite && { icon: ClockIcon, text: `${job.timeOnSite} on site` },
+    job.warranty && { icon: ShieldCheckIcon, text: `${job.warranty} warranty` },
+  ].filter((item) => !!item);
   return (
     <section
       aria-labelledby="page-title"
@@ -23,7 +24,7 @@ export default function JobHero({ job, heading, cover, appliance }: JobHeroProps
     >
       <div className="relative mx-auto flex max-w-7xl overflow-hidden rounded-card bg-ink sm:min-h-95 lg:rounded-hero">
         <Image
-          src={cover}
+          src={job.cover}
           alt=""
           fill
           priority
@@ -76,7 +77,7 @@ export default function JobHero({ job, heading, cover, appliance }: JobHeroProps
               {heading}
             </h1>
             <p className="text-[15px] leading-5.75 text-pretty text-line sm:text-[17px] sm:leading-6.75 sm:text-white/85">
-              {job.repair}
+              {job.summary}
             </p>
           </div>
 

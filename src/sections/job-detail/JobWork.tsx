@@ -16,8 +16,8 @@ const SOFT_CARD = "rounded-callout bg-surface-subtle shadow-ring lg:rounded-pane
 type JobWorkProps = { job: JobLogEntry; bookingLabel?: string };
 
 /**
- * Photos, our three-step notes, parts and the "Repaired by" card; the job summary + brand card sit in a side
- * column on desktop and follow the notes on phones.
+ * Photos, our three-step notes, an optional homeowner tip, parts and the "Repaired by" card; the job summary + brand
+ * card sit in a side column on desktop and follow the notes on phones.
  */
 export default function JobWork({ job, bookingLabel }: JobWorkProps) {
   const brand = getBrand(job.brand);
@@ -28,15 +28,17 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
     { title: "Diagnosis", text: job.diagnosis },
     { title: "Repair", text: job.repair },
   ];
-  const facts = [
+  // Only the facts the client supplied; the rest of the rows are left out.
+  const rows: [term: string, value: string | undefined][] = [
     ["Appliance", job.model],
-    ["Brand", brand?.name ?? job.brand],
+    ["Brand", brand?.name],
     ["Location", job.town],
     ["Completed", job.date],
     ["Time on site", job.timeOnSite],
     ["Visit", job.visit],
-    ["Warranty", "See your invoice"],
+    ["Warranty", job.warranty ? `${job.warranty} warranty` : "See your invoice"],
   ];
+  const facts = rows.filter((row): row is [string, string] => !!row[1]);
 
   return (
     <section aria-label="Job details" className="bg-surface px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-4 lg:pb-14">
@@ -110,22 +112,39 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
               ))}
             </ol>
 
+            {job.tip && (
+              <div
+                role="note"
+                aria-label="Homeowner tip"
+                className="flex flex-col gap-1.5 rounded-callout bg-brand-50 px-5 py-4.5 lg:rounded-panel lg:px-6 lg:py-5"
+              >
+                <p className="text-[13px] font-bold tracking-[0.6px] text-brand-ink uppercase">Homeowner tip</p>
+                <p className="text-[15px] leading-6 text-pretty text-ink-800 lg:text-base lg:leading-6.5 lg:text-ink">
+                  {job.tip}
+                </p>
+              </div>
+            )}
+
             <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
               <div className={`${SOFT_CARD} flex flex-col gap-2.5 px-5 py-4.5 lg:gap-3 lg:px-6 lg:py-5.5`}>
                 <h3 className="text-xs font-extrabold tracking-[0.8px] text-ink-500 uppercase lg:text-ink-600">
                   Parts replaced
                 </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {job.parts.map((part) => (
-                    <li
-                      key={part}
-                      className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[13px] font-bold text-ink-800 shadow-ring lg:gap-1.5"
-                    >
-                      <CheckIcon className="size-3.5 text-brand" />
-                      {part}
-                    </li>
-                  ))}
-                </ul>
+                {job.parts.length ? (
+                  <ul className="flex flex-wrap gap-2">
+                    {job.parts.map((part) => (
+                      <li
+                        key={part}
+                        className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1.5 text-[13px] font-bold text-ink-800 shadow-ring lg:gap-1.5"
+                      >
+                        <CheckIcon className="size-3.5 text-brand" />
+                        {part}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm leading-5.25 text-ink-700">No parts were needed for this repair.</p>
+                )}
               </div>
               <div className={`${SOFT_CARD} flex items-center gap-3.5 px-4.5 py-4 lg:px-6 lg:py-5.5`}>
                 <span
@@ -146,7 +165,8 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
           </div>
         </div>
 
-        <aside aria-label="Job summary" className="flex flex-col gap-4 lg:sticky lg:top-42.5">
+        {/* A div, not <aside>: a complementary landmark must not sit inside the section. */}
+        <div className="flex flex-col gap-4 lg:sticky lg:top-42.5">
           <div className="flex flex-col gap-4.5 rounded-mobile-card bg-surface p-5 shadow-card lg:rounded-card lg:p-6.5">
             <h2 className="text-xl leading-6.5 font-extrabold tracking-[-0.4px] text-ink">Job Summary</h2>
             <dl className="-mt-2">
@@ -202,7 +222,7 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
               <ArrowRightIcon className="size-4 shrink-0 text-brand-hover transition-transform duration-180 group-hover:translate-x-0.5" />
             </Link>
           )}
-        </aside>
+        </div>
       </div>
     </section>
   );

@@ -63,7 +63,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       />
       <ServiceOverview service={service} detail={detail} />
       <ServiceProblems service={service} detail={detail} />
-      <ServiceJobs detail={detail} />
+      <ServiceJobs slug={service.slug} name={detail.name} />
       <ServiceGuides detail={detail} />
       <Faq items={detail.faqs} title={`${detail.name} Repair FAQ`} />
       <RevealOnScroll />

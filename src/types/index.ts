@@ -75,38 +75,45 @@ export type JobPhoto = { src: string; tag: JobPhotoTag; caption?: string };
 /** Technician / author (About team, blog bylines, job pages). */
 export type Technician = { name: string; role: string };
 
-/** A finished job: card fields plus the technician notes shown on its detail page. */
+/**
+ * A finished job: card fields plus the notes shown on its detail page. Optional facts (brand, date, time on site,
+ * visit, warranty) are hidden wherever the client has not supplied them.
+ */
 export type JobLogEntry = {
   slug: string;
+  /** Card title and `h1` base (the page appends the town) */
   title: string;
   /** Service slug */
   appliance: string;
   /** Brand slug */
-  brand: string;
+  brand?: string;
   town: string;
-  date: string;
+  date?: string;
+  /** One-line card teaser */
   symptom: string;
+  /** Hero lead and meta description (≤ 160 characters) */
+  summary: string;
   /** Appliance type, e.g. "French-door refrigerator" */
   model: string;
-  timeOnSite: string;
-  visit: "Same-day" | "Next-day";
+  timeOnSite?: string;
+  visit?: "Same-day" | "Next-day";
+  /** e.g. "180-day" or "1-year" */
+  warranty?: string;
   technician: Technician;
   problem: string;
   diagnosis: string;
   repair: string;
   parts: string[];
-  /** Any number of tagged photos, in shooting order */
+  /** Homeowner advice shown under the repair steps */
+  tip?: string;
+  /** Wide photo for cards and the hero */
+  cover: string;
+  /** Every photo, cover included, in story order */
   photos: JobPhoto[];
 };
 
-export type Job = {
-  slug: string;
-  town: string;
-  title: string;
-  symptom: string;
-  before: string;
-  after: string;
-};
+/** Appliance chip on the Recent Jobs page; groups service slugs. */
+export type JobFilter = { id: string; label: string; appliances: string[] };
 
 export type Review = {
   quote: string;
@@ -166,15 +173,6 @@ export type ServiceTown = {
 
 export type ServiceProblem = { title: string; description: string };
 
-export type ServiceJob = {
-  title: string;
-  description: string;
-  town: string;
-  brand: string;
-  before: string;
-  after: string;
-};
-
 export type ServiceDetail = {
   /** Display name used in headings, e.g. "Oven & Range" */
   name: string;
@@ -182,7 +180,6 @@ export type ServiceDetail = {
   intro: [string, string];
   types: string[];
   problems: ServiceProblem[];
-  jobs: ServiceJob[];
   guides: Post[];
   faqs: FaqItem[];
 };

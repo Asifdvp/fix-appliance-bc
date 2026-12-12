@@ -65,14 +65,24 @@ export function JobGallery({ title, photos }: { title: string; photos: JobPhoto[
         </div>
       )}
 
-      <figure className="relative h-85 overflow-hidden rounded-mobile-card bg-surface-muted shadow-photo lg:h-110 lg:rounded-card">
+      <figure className="relative h-85 overflow-hidden rounded-mobile-card bg-ink shadow-photo lg:h-110 lg:rounded-card">
+        {/* Job photos are mostly portrait phone shots: show the whole photo over a blurred copy of itself
+            (same src and sizes, so the browser loads it once). */}
+        <Image
+          key={`backdrop-${main.src}`}
+          src={main.src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 860px, 100vw"
+          className="scale-110 object-cover opacity-50 blur-2xl"
+        />
         <Image
           key={main.src + index}
           src={main.src}
           alt={photoAlt(title, main)}
           fill
           sizes="(min-width: 1024px) 860px, 100vw"
-          className="object-cover"
+          className="object-contain"
         />
         <figcaption
           aria-live="polite"

@@ -1,6 +1,15 @@
 ﻿# Fix Appliance — Backlog / Xatırlatmalar
 
-Bütün səhifələr hazırdır (`specs/001`–`017`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
+
+## Real Recent Jobs (2026-12-12, `specs/018-real-recent-jobs`)
+- [x] 27 real iş: müştəri qeydləri + foto (WebP, `public/images/jobs/<slug>/`); SEO mətnləri `seo-content-writer` agentləri ilə yazıldı, qeydlərlə fakt-fakt yoxlandı
+- [x] Hər iş: h1, title, 135–160 simvolluq description, OpenGraph, qalereya (mərhələ teqi + alt mətn), problem → diaqnoz → təmir, hissələr, ev sahibinə məsləhət
+- [x] `/jobs`-da cihaz filtri; Home, servis və brend səhifələri real işləri göstərir; dizayn nümunə işləri, `RECENT_JOBS` və istifadəsiz fotolar silindi
+- [ ] **Müştəri:** hər işin şəhəri və tarixi — indi hamısında "Baltimore County, MD" görünür, tarix/vaxt gizlədilib (`town`, `date` sahələri hazırdır)
+- [ ] **Müştəri:** gözləyən 7 iş — job-05, job-23 (qeyd yoxdur); job-12 (Maytag quruducu, lint + yanmış naqil), job-21 (KitchenAid F1E0/F2E1), job-24 (Frigidaire panel), job-31 (Samsung soba), job-32 (LG Er FF) — nə təmir olunub? Fotolar `public/images/jobs/job-XX/`-dadır
+- [ ] **Təsdiq:** job-34 (Samsung FlexWash) öz qeydi yoxdur — mətn job-29-un "drain filter blockages" qeydinə və fotolara əsaslanır; job-15, job-22 təmiri fotodan götürülüb (buz təmizləndi; yeni klapan qutuda)
+- [ ] Domen gələndə: iş səhifələrinə canonical, OG şəkil (cover), BreadcrumbList JSON-LD
 
 ## Service Area səhifəsi (2026-11-30, `specs/017-service-area-page`)
 - [x] `/service-area`: hero, şəhər kartları (ZIP, county, kart booking-i açır), 9 xidmət linki, "Don’t See Your Town?", FAQ
@@ -135,7 +144,7 @@ Bütün səhifələr hazırdır (`specs/001`–`017`). Aşağıdakılar hələli
 
 ## Service Detail — məzmun (`src/content/service-details.ts`)
 - [ ] İş və bələdçi fotoları dizaynda bütün xidmətlər üçün eyni 8 placeholder-dir (məs. soyuducu işində qabyuyan foto) — hər cihaz üçün real before/after foto lazımdır
-- [ ] İş nümunələri (brend, şəhər, təsvir) real işlərlə əvəz olunmalıdır
+- [x] İş nümunələri real işlərlə əvəz olundu (`getServiceJobs`, 2026-12-12); Cooktop-un öz işi yoxdur — "Related Repair Jobs" (range) göstərir
 
 ## Blog — məzmun (`src/content/blog.ts`)
 - [ ] 14 yazıdan yalnız `fridge-running-constantly` dizaynda tam məqalədir; qalan 13-ü ümumi 3 bölməli şablondur — real mətnlər yazılmalıdır
@@ -146,12 +155,12 @@ Bütün səhifələr hazırdır (`specs/001`–`017`). Aşağıdakılar hələli
 ## Brands — məzmun (`src/content/brands.ts`, `brand-problems.ts`, `jobs.ts`)
 - [ ] Loqo yalnız 6 brend üçün var (GE, Bosch, Electrolux, Amana, Whirlpool, Sub-Zero); Thermador, Wolf, Viking, Miele, Samsung, LG, KitchenAid, Maytag, Frigidaire, InSinkErator yazı (wordmark) kimi görünür — rəsmi loqolar (icazə ilə) lazımdır
 - [ ] "Factory-trained", "Genuine OEM Parts", hər brend üçün mətnlər və problem/“Same day” siyahısı sahibkar tərəfindən təsdiqlənməlidir
-- [ ] Brend səhifələrindəki 12 iş (`JOB_LOG`) dizayndan götürülüb, foto-lar ümumi placeholder-dir; Wolf, Viking, Miele, LG, KitchenAid, Frigidaire üçün iş yoxdur (boş vəziyyət göstərilir)
+- [x] Brend səhifələri real işləri göstərir (2026-12-12); Thermador, Bosch, Wolf, Miele, KitchenAid, Frigidaire, Amana, InSinkErator üçün hələ dərc olunmuş iş yoxdur (boş vəziyyət)
 
 ## Recent Jobs / Job Detail — məzmun (`src/content/jobs.ts`)
-- [ ] 12 işin hamısı dizayn nümunəsidir (tarix, şəhər, texnik, hissələr) — real işlərlə əvəz olunmalıdır
-- [ ] Foto-lar ümumi placeholder-dir (bir neçə iş eyni şəkli paylaşır, 440×240 — hero-da bulanıq); Microwave və Disposal işlərinin fotosu yoxdur
-- [ ] Home "Recent Jobs" kartları öz before/after şəkillərini saxlayır (`RECENT_JOBS`), detal səhifəsindəki qalereya isə `JOB_LOG` foto-larını göstərir — real foto-lar gələndə birləşdiriləcək
+- [x] Dizayn nümunə işləri real işlərlə əvəz olundu (`specs/018`)
+- [x] Real iş fotoları (tam ölçü WebP)
+- [x] Home kartları `JOB_LOG`-un ilk 3 işini göstərir (`RECENT_JOBS` silindi)
 
 ## Contact / Legal
 - [ ] Privacy Policy və Terms of Service mətnləri **qaralamadır** (`src/content/legal.ts`) — sahibkar və ya hüquqşünas yoxlamalıdır (diagnostika haqqı, zəmanət şərtləri, ləğv qaydası)

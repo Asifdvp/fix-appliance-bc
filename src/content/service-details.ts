@@ -28,32 +28,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Sealed-system problems", description: "Refrigerant leaks, a failed compressor or a blocked system." },
       { title: "Constantly running", description: "Dirty coils, failing thermostat or door seal gaps." },
     ],
-    jobs: [
-      {
-        title: "Refrigerator Not Cooling",
-        description: "Replaced failed start relay and cleaned condenser coils. Back to 37°F in two hours.",
-        town: "Reisterstown, MD",
-        brand: "Whirlpool",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Freezer Frosted Over",
-        description: "Replaced defrost heater and thermostat on a French-door model.",
-        town: "Owings Mills, MD",
-        brand: "Samsung",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-      {
-        title: "Water Pooling Under Fridge",
-        description: "Cleared a frozen drain line and replaced the inlet valve.",
-        town: "Pikesville, MD",
-        brand: "Sub-Zero",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "why-is-my-refrigerator-not-cooling-7-common-causes",
@@ -120,32 +94,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Shaking or loud noise", description: "Worn bearings, shocks or suspension springs." },
       { title: "Door won't unlock", description: "Faulty door lock assembly or control signal." },
     ],
-    jobs: [
-      {
-        title: "Front-Load Washer Won't Drain",
-        description: "Removed debris from the drain pump and replaced the filter housing.",
-        town: "Owings Mills, MD",
-        brand: "LG",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-      {
-        title: "Washer Leaking From Door",
-        description: "Replaced torn door boot gasket and cleaned the drain system.",
-        town: "Reisterstown, MD",
-        brand: "Bosch",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-      {
-        title: "Top-Load Not Spinning",
-        description: "Installed a new lid switch and drive belt.",
-        town: "Pikesville, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "what-your-washer-error-code-means",
@@ -211,32 +159,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Shuts off early", description: "Overheating from blocked vents or bad sensors." },
       { title: "Burning smell", description: "Lint build-up near the heater. Stop using and call." },
     ],
-    jobs: [
-      {
-        title: "Gas Dryer Not Heating",
-        description: "Replaced igniter and flame sensor. Full heat restored.",
-        town: "Pikesville, MD",
-        brand: "Whirlpool",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-      {
-        title: "Loud Squeaking Drum",
-        description: "Installed new drum rollers and idler pulley.",
-        town: "Reisterstown, MD",
-        brand: "Electrolux",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-      {
-        title: "Long Drying Cycles",
-        description: "Cleared a clogged vent line and replaced the thermal fuse.",
-        town: "Owings Mills, MD",
-        brand: "Amana",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "why-your-dryer-runs-but-wont-heat",
@@ -300,32 +222,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Burner won’t light", description: "Clogged burner ports or a worn igniter." },
       { title: "Surface element not heating", description: "Failed element, switch or wiring." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
-    ],
-    jobs: [
-      {
-        title: "Gas Oven Not Heating",
-        description: "Replaced a weak bake igniter. Oven reaches temperature in 12 minutes.",
-        town: "Owings Mills, MD",
-        brand: "Thermador",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-      {
-        title: "Oven Door Stuck Locked",
-        description: "Replaced the door lock motor after a self-clean cycle.",
-        town: "Pikesville, MD",
-        brand: "Bosch",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Burner Clicking Nonstop",
-        description: "Dried and replaced a shorted spark switch.",
-        town: "Reisterstown, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
     ],
     guides: [
       {
@@ -392,32 +288,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Temperature is off", description: "Sensor drift or calibration issues." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
     ],
-    jobs: [
-      {
-        title: "Gas Oven Not Heating",
-        description: "Replaced a weak bake igniter. Oven reaches temperature in 12 minutes.",
-        town: "Owings Mills, MD",
-        brand: "Thermador",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-      {
-        title: "Oven Door Stuck Locked",
-        description: "Replaced the door lock motor after a self-clean cycle.",
-        town: "Pikesville, MD",
-        brand: "Bosch",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Burner Clicking Nonstop",
-        description: "Dried and replaced a shorted spark switch.",
-        town: "Reisterstown, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "why-is-my-oven-heating-unevenly",
@@ -483,32 +353,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Not filling with water", description: "Faulty inlet valve or float switch." },
       { title: "Not drying", description: "Failed heating element or vent fan." },
     ],
-    jobs: [
-      {
-        title: "Dishwasher Not Draining",
-        description: "Cleared the drain pump and replaced a cracked filter.",
-        town: "Reisterstown, MD",
-        brand: "Bosch",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Leak Under Cabinet",
-        description: "Replaced door gasket and tightened the inlet connection.",
-        town: "Owings Mills, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-      {
-        title: "Poor Wash Results",
-        description: "Replaced circulation pump and cleaned spray arms.",
-        town: "Pikesville, MD",
-        brand: "Thermador",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "why-your-dishwasher-wont-drain",
@@ -572,32 +416,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Slow draining", description: "Clogged drain line or worn grinding parts." },
       { title: "Loud grinding noise", description: "Loose parts or damaged impellers." },
       { title: "Bad odors", description: "Food build-up in the grinding chamber." },
-    ],
-    jobs: [
-      {
-        title: "Jammed Disposal",
-        description: "Freed the flywheel and cleared a lodged utensil.",
-        town: "Owings Mills, MD",
-        brand: "InSinkErator",
-        before: `${W}/dishwasher-removed.jpg`,
-        after: `${W}/dishwasher-loaded.jpg`,
-      },
-      {
-        title: "Leaking Disposal",
-        description: "Replaced the mounting flange seal.",
-        town: "Reisterstown, MD",
-        brand: "Waste King",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-      {
-        title: "Disposal Replacement",
-        description: "Installed a new 3/4 HP unit with a fresh drain connection.",
-        town: "Pikesville, MD",
-        brand: "InSinkErator",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
     ],
     guides: [
       {
@@ -663,32 +481,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Element stays on high", description: "Stuck infinite switch or relay." },
       { title: "Pan not detected", description: "Induction sensor or cookware issue." },
     ],
-    jobs: [
-      {
-        title: "Induction Zone Not Heating",
-        description: "Replaced the power board on a 36-inch cooktop.",
-        town: "Pikesville, MD",
-        brand: "Thermador",
-        before: `${W}/washer-dryer-pair.jpg`,
-        after: `${W}/loading-washer.jpg`,
-      },
-      {
-        title: "Gas Burner Clicking",
-        description: "Replaced a shorted spark switch.",
-        town: "Owings Mills, MD",
-        brand: "Bosch",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
-      {
-        title: "Glass Top Element Out",
-        description: "Installed a new radiant element and switch.",
-        town: "Reisterstown, MD",
-        brand: "Whirlpool",
-        before: `${W}/washer-laundry.jpg`,
-        after: `${W}/tech-washer-checklist.jpg`,
-      },
-    ],
     guides: [
       {
         slug: "why-your-gas-burner-wont-stop-clicking",
@@ -752,16 +544,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Small or hollow cubes", description: "Low water flow or a clogged filter." },
       { title: "Ice tastes bad", description: "Old filter or scale build-up." },
       { title: "Fill tube freezes", description: "Low water pressure or a failing inlet valve." },
-    ],
-    jobs: [
-      {
-        title: "Ice Maker Not Producing",
-        description: "Replaced the water inlet valve and reset controls.",
-        town: "Reisterstown, MD",
-        brand: "Sub-Zero",
-        before: `${W}/tech-fridge-coils.jpg`,
-        after: `${W}/fridge-organized.jpg`,
-      },
     ],
     guides: [
       {

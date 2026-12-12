@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_NAME } from "@/constants";
 import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
-import { getJob, getRelatedJobs, JOB_LOG, jobCover } from "@/content/jobs";
+import { getJob, getRelatedJobs, JOB_LOG } from "@/content/jobs";
 import { SERVICES } from "@/content/services";
 import JobHero from "@/sections/job-detail/JobHero";
 import JobWork from "@/sections/job-detail/JobWork";
@@ -19,13 +20,21 @@ export function generateStaticParams() {
 
 const headingFor = (title: string, town: string) => `${title} in ${town.replace(", MD", "")}`;
 
-// TODO(BACKLOG): canonical URL, OpenGraph and JSON-LD once the domain is known.
+// TODO(BACKLOG): canonical URL, OpenGraph URL/image and JSON-LD once the domain is known.
 export async function generateMetadata({ params }: JobPageProps): Promise<Metadata> {
   const job = getJob((await params).slug);
   if (!job) return {};
   return {
-    title: headingFor(job.title, job.town),
-    description: `${job.repair} A real repair we completed in ${job.town}.`,
+    // The title template appends the business name, which already carries the region.
+    title: job.title,
+    description: job.summary,
+    openGraph: {
+      title: headingFor(job.title, job.town),
+      description: job.summary,
+      type: "article",
+      siteName: SITE_NAME,
+      locale: "en_US",
+    },
   };
 }
 
@@ -38,12 +47,7 @@ export default async function JobPage({ params }: JobPageProps) {
 
   return (
     <>
-      <JobHero
-        job={job}
-        heading={headingFor(job.title, job.town)}
-        cover={jobCover(job) ?? "/images/photos/hero-technician-washer.jpg"}
-        appliance={appliance}
-      />
+      <JobHero job={job} heading={headingFor(job.title, job.town)} appliance={appliance} />
       <JobWork job={job} bookingLabel={service?.bookingLabel} />
       <RelatedJobs jobs={getRelatedJobs(job)} />
       <CtaBanner

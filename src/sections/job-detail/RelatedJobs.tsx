@@ -1,4 +1,5 @@
 import { ROUTES } from "@/constants";
+import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
 import { getBrand } from "@/content/brands";
 import { JobCoverCard } from "@/sections/shared/JobCoverCard";
 import { Section, SectionHeader, TextLink } from "@/shared/ui";
@@ -17,7 +18,10 @@ export default function RelatedJobs({ jobs }: { jobs: JobLogEntry[] }) {
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {jobs.map((job) => (
           <li key={job.slug} className="sm:last:odd:col-span-2 lg:last:odd:col-span-1">
-            <JobCoverCard job={job} label={getBrand(job.brand)?.name ?? job.brand} />
+            <JobCoverCard
+              job={job}
+              label={getBrand(job.brand)?.name ?? APPLIANCE_PROBLEMS[job.appliance]?.singular ?? job.appliance}
+            />
           </li>
         ))}
       </ul>

@@ -149,6 +149,6 @@ const PROFILES: ProfileInput[] = [
 /** Every brand with a page, in design order (built-in first). */
 export const BRAND_PROFILES: BrandProfile[] = PROFILES.map((p) => ({ ...p, logo: logo(p.name) }));
 
-export const getBrand = (slug: string) => BRAND_PROFILES.find((b) => b.slug === slug);
+export const getBrand = (slug?: string) => (slug ? BRAND_PROFILES.find((b) => b.slug === slug) : undefined);
 
 export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand === slug);
