@@ -13,7 +13,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     name: "Refrigerator & Freezer",
     aboutTitle: "Reliable Refrigerator & Freezer Repair",
     intro: [
-      "A warm refrigerator puts your food at risk within hours. We diagnose cooling, ice and water problems, explain what we find and give you a clear quote before any work begins. We carry common parts, so many repairs can be finished on the first visit; others need a part to be ordered.",
+      "A warm refrigerator puts your food at risk within hours. We diagnose cooling, ice and water problems, explain what we find and give you a clear quote before any work begins. Some repairs are finished on the first visit; others need a part to be ordered, and we schedule a return visit to complete them.",
       "We also perform refrigerator sealed-system repairs — refrigerant leaks, compressors, evaporators and condensers. We are EPA Section 608 certified, which is required for this work. We service freezers and built-in models too.",
     ],
     types: ["French-door", "Side-by-side", "Top & bottom freezer", "Built-in", "Counter-depth", "Wine & beverage"],
@@ -29,7 +29,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       {
         question: "How quickly can you repair my refrigerator?",
         answer:
-          "Same-day appointments are available when our schedule allows. Many repairs are completed on the first visit; if a part has to be ordered, we schedule a return visit to finish the job.",
+          "Same-day appointments are available when our schedule allows. Some repairs are completed on the first visit; if a part has to be ordered, we schedule a return visit to finish the job.",
       },
       {
         question: "Do you repair built-in and high-end refrigerators?",
@@ -48,7 +48,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Washer Repair Done Right",
     intro: [
       "When your washer stops mid-cycle, laundry piles up fast. We repair top-load and front-load machines, from drain and spin problems to control board faults and error codes.",
-      "We carry common parts such as pumps, belts, lid switches and door locks, and order model-specific parts when needed.",
+      "Common repairs include pumps, belts, lid switches, door locks and door seals; model-specific parts are ordered when needed.",
     ],
     types: ["Top-load", "Front-load", "High-efficiency", "Stackable", "Washer-dryer combo"],
     problems: [
@@ -211,7 +211,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Garbage Disposal Repair & Replacement",
     intro: [
       "We repair jammed, leaking and humming garbage disposals and install new units when a repair no longer makes sense.",
-      "Many disposal problems can be fixed in a single visit.",
+      "Jams and tripped resets are often fixed on the spot; a seized or leaking disposal is replaced.",
     ],
     types: ["Continuous feed", "Batch feed", "Under-sink"],
     problems: [
@@ -312,7 +312,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
  */
 export const SERVICE_SEO: Record<string, { title: string; description: string; serviceType: string }> = {
   refrigerator: {
-    title: "Refrigerator & Freezer Repair in Baltimore County",
+    title: "Refrigerator Repair in Baltimore County, MD",
     description: `Fridge not cooling, leaking or icing up? Refrigerator and freezer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Refrigerator repair",
   },

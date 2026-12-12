@@ -204,6 +204,9 @@ export type ServiceDetail = {
   faqs: FaqItem[];
 };
 
+/** One block of long-form copy on a service page (`src/content/service-guides.ts`). */
+export type ServiceGuideSection = { heading: string; paragraphs: string[]; list?: string[] };
+
 export type BlogAuthor = Technician;
 
 /** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
