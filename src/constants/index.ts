@@ -25,9 +25,10 @@ export const CONTACT = {
   townLong: "Reisterstown, Maryland",
 } as const;
 
+/** Business hours, confirmed by the owner (2026-12-12) and matching the Google Business Profile. */
 export const HOURS = {
-  short: "Mon – Sun: 8AM – 8PM",
-  long: "Mon – Sun: 8:00 AM – 8:00 PM",
+  short: "Mon–Sat 7AM–9PM · Sun 8AM–8PM",
+  long: "Mon – Sat: 7:00 AM – 9:00 PM, Sun: 8:00 AM – 8:00 PM",
 } as const;
 
 /** Top bar (short) and service-area heading (full county list). */

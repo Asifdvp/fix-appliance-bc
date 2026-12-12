@@ -89,8 +89,7 @@ export const SERVICE_AREA_FAQS: FaqItem[] = [
   },
   {
     question: "Do you offer same-day appointments?",
-    answer:
-      "Same-day appointments are available when our schedule allows. Otherwise we book the next available appointment, 7 days a week, 8:00 AM – 8:00 PM.",
+    answer: `Same-day appointments are available when our schedule allows. Otherwise we book the next available appointment, 7 days a week (${HOURS.long}).`,
   },
   {
     question: "What does a service visit cost?",

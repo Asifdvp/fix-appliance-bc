@@ -60,8 +60,8 @@ export const SERVICE_AREA_PAGE = {
   hero: {
     eyebrow: "Service area",
     title: "Appliance Repair Across Baltimore County",
-    lead: "Based in Reisterstown, we repair home appliances in communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties. Request an appointment online any time, or call us 8 AM – 8 PM, seven days a week.",
-    trust: ["Locally Owned & Operated", "Open 7 Days, 8 AM – 8 PM", "Upfront Repair Quotes", WARRANTY.title],
+    lead: "Based in Reisterstown, we repair home appliances in communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties. Request an appointment online any time, or call us 7 AM – 9 PM Monday to Saturday and 8 AM – 8 PM on Sunday.",
+    trust: ["Locally Owned & Operated", "Open 7 Days a Week", "Upfront Repair Quotes", WARRANTY.title],
     imageAlt: "Front-load washer being repaired in a customer’s home",
   },
   towns: {
@@ -70,7 +70,7 @@ export const SERVICE_AREA_PAGE = {
     description:
       "The towns below are our regular service area. If yours is not listed, give us a call. We often cover nearby communities too.",
     /** Same hours as `HOURS`, in the card's wording. */
-    hours: "Open 7 days · 8 AM – 8 PM",
+    hours: "Open 7 days · Mon–Sat 7AM–9PM · Sun 8AM–8PM",
   },
   services: {
     eyebrow: "Available in every town",

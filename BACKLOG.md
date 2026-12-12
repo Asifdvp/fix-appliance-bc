@@ -6,7 +6,8 @@
 - [x] 12 şablon bloq `noindex` və sitemap-dən kənar; xidmət səhifələrindəki 27 ölü bələdçi linki silindi
 - [x] Next.js 16.4.6, `npm audit` 0
 - [x] Sahib (2026-12-12): zəmanət 180 gün standart, seçilmiş təmirlərdə 1 il (90 gün yalnız istehsalçı məhdudiyyətində, əvvəlcədən danışılır); yalnız original OEM hissələr — saytda tətbiq edildi (`WARRANTY`, `PARTS`). GBP-ni sahib özü yeniləyir
-- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin), iş saatları (GBP 7–21 vs sayt 8–20)
+- [x] Sahib (2026-12-12): iş saatları B.e.–Şənbə 7:00–21:00, Bazar 8:00–20:00 (GBP ilə eyni) — `HOURS` və JSON-LD yeniləndi
+- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin)
 - [ ] Sahibdən: 27 işin şəhəri və tarixi (şəhər səhifələri və Article/`datePublished` üçün)
 - [ ] Brend səhifələri: Wolf → Sub-Zero & Wolf, Amana/InSinkErator qərarı (Electrolux-da real iş var, saxlanılır)
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)

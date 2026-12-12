@@ -27,7 +27,7 @@ export type Stat = { value: string; label: string; note: string };
 
 export const ABOUT_STATS: Stat[] = [
   { value: RATING.value, label: "Google rating", note: `From ${RATING.count} Google reviews` },
-  { value: "7 days", label: "Open every day", note: HOURS.long.replace("Mon – Sun: ", "") },
+  { value: "7 days", label: "Open every day", note: HOURS.short },
   { value: "180 days", label: "Warranty", note: "1 year on selected repairs" },
   { value: "24/7", label: "Online requests", note: "Book anytime, we confirm in business hours" },
 ];
@@ -116,7 +116,7 @@ export const COMMITMENTS = [
   `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total cost.`,
   "If replacing makes more financial sense than repairing, we will tell you.",
   "We complete the approved repair with genuine OEM parts.",
-  `Open ${HOURS.long.replace("Mon – Sun: ", "")}, seven days a week. Online requests accepted 24/7.`,
+  `Open seven days a week: ${HOURS.long}. Online requests accepted 24/7.`,
 ];
 
 export const VETERANS_PROGRAM = {
@@ -165,7 +165,8 @@ export const ABOUT_FAQS: FaqItem[] = [
   },
   {
     question: "What are your hours?",
-    answer: `We work ${HOURS.long.replace("Mon – Sun: ", "").replace(" – ", " to ")}, seven days a week. You can submit an appointment request online at any time.`,
+    answer:
+      "We work seven days a week: 7:00 AM to 9:00 PM Monday through Saturday, and 8:00 AM to 8:00 PM on Sunday. You can submit an appointment request online at any time.",
   },
   {
     question: "Which areas do you serve?",

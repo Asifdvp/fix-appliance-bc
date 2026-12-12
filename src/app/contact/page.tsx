@@ -12,7 +12,7 @@ import { pageMetadata } from "@/shared/lib/seo";
 // TODO(BACKLOG): canonical URL, OpenGraph and LocalBusiness JSON-LD once the domain is known.
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us — Appliance Repair in Baltimore County",
-  description: `Call ${CONTACT.phone} or message us on WhatsApp. Open ${HOURS.long}. Questions, feedback or a concern about a past repair? We read every message.`,
+  description: `Call ${CONTACT.phone} or message us on WhatsApp, 7 days a week. Questions, feedback or a concern about a past repair? We read every message.`,
   path: ROUTES.contact,
 });
 
