@@ -123,16 +123,18 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    slug: "disposal-humming",
-    title: "Garbage Disposal Humming but Not Grinding?",
+    // Written 2026-12-13 (SEO plan, stage 5, guide 1). Was the "disposal-humming" template; that URL redirects here.
+    slug: "garbage-disposal-not-working",
+    seoTitle: "Garbage Disposal Not Working? Causes and Fixes",
+    title: "Garbage Disposal Not Working? What to Check and When to Call",
     excerpt:
-      "A humming disposal is usually jammed. Learn how to reset it safely and which foods to keep out of the drain.",
+      "Humming, dead, leaking or draining slowly: what each disposal problem usually means, what you can safely check yourself and when a disposal needs replacing.",
     category: "Troubleshooting",
     appliance: { slug: "disposal", name: "Garbage Disposal" },
-    date: "Oct 22, 2025",
-    readTime: "3 min read",
-    cover: "/images/blog/disposal-humming.jpg",
-    coverAlt: "Repairing a front-load washer",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    cover: "/images/jobs/garbage-disposal-not-spinning/cover.webp",
+    coverAlt: "New garbage disposal installed under a kitchen sink in Cockeysville",
     author: BYLINE,
   },
   {
@@ -176,6 +178,91 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "garbage-disposal-not-working": [
+    {
+      heading: "Before you touch anything: safety first",
+      paragraphs: [
+        "Turn the disposal off at the wall switch. If it plugs into an outlet under the sink, unplug it; if it is hard-wired, switch off its breaker. A disposal can start the moment a jam clears, so treat it as live until the power is off.",
+        "Never put your hand into the disposal, even with the power off. Use a flashlight to look inside and kitchen tongs or pliers to pull things out.",
+      ],
+      list: [
+        "Power off at the switch, then unplugged or the breaker off",
+        "Flashlight to look down the drain opening",
+        "Tongs or pliers, never fingers",
+        "A 1/4-inch hex key (Allen wrench) for jams; many disposals come with one",
+      ],
+    },
+    {
+      heading: "Humming but not grinding: it is jammed",
+      paragraphs: [
+        "A hum with no grinding means the motor is getting power but the grinding plate cannot turn. Something is wedged in it: a fruit pit, a bone, a bottle cap or a piece of glass.",
+        "With the power off, look under the sink at the bottom center of the disposal. Most have a hex socket there. Put the hex key in and work it back and forth until it turns a full circle freely. Pull out whatever was jamming it with tongs, press the reset button, restore power and run cold water before you switch it on.",
+        "If the plate will not turn at all, corrosion may have seized it. That is what we found on a recent job in Cockeysville: the disposal made noise but no longer ground anything, rust inside had locked the grinding plate, and the fix was a new unit.",
+      ],
+      tip: "Do not keep switching a jammed disposal on and off. The motor heats up while it hums and can burn out.",
+    },
+    {
+      heading: "No sound at all",
+      paragraphs: [
+        "When nothing happens at the switch, the disposal is not getting power or its overload protection has tripped. Check these in order:",
+      ],
+      list: [
+        "The red reset button on the bottom of the disposal: press it firmly",
+        "The outlet under the sink: if it is a GFCI outlet, reset it",
+        "The breaker in your electrical panel",
+        "The wall switch itself, which can wear out",
+      ],
+    },
+    {
+      heading: "It keeps tripping the reset button",
+      paragraphs: [
+        "If the disposal runs for a moment and then shuts off again, the motor is overheating. A partial jam is the usual cause, so check the plate with the hex key first. If it turns freely and the disposal still keeps tripping, the motor is failing, and at that point replacing the unit is usually the better value.",
+      ],
+    },
+    {
+      heading: "Leaking under the sink",
+      paragraphs: [
+        "Where the water comes from tells you whether it can be fixed. Dry everything with a towel, run some water and watch.",
+      ],
+      list: [
+        "Top, where it meets the sink: the sink flange seal; usually repairable",
+        "Side, at the dishwasher hose or drain pipe: a loose clamp or worn gasket; usually repairable",
+        "Bottom or the body of the disposal: a failed internal seal; the disposal needs replacing",
+      ],
+      tip: "Rust marks or damp spots on the disposal body are an early warning. Catching them early gives you time to plan a replacement instead of dealing with a leak.",
+    },
+    {
+      heading: "Water drains slowly or backs up",
+      paragraphs: [
+        "A disposal that runs but drains slowly usually has a clog in the trap or drain line below it, often from grease, rice, pasta or coffee grounds. Run the disposal with plenty of cold water and give it time to clear.",
+        "Avoid chemical drain cleaners. They can damage the disposal and are dangerous if they splash back while someone works on the drain.",
+      ],
+    },
+    {
+      heading: "Loud grinding or rattling",
+      paragraphs: [
+        "A metal-on-metal sound usually means something hard is inside: a spoon, a coin or a screw. Turn the power off and remove it with tongs. If the noise continues with nothing inside, the disposal may be loose on its mount or have broken internal parts.",
+      ],
+    },
+    {
+      heading: "Repair or replace?",
+      paragraphs: [
+        "Jams, tripped resets and leaks at the connections are usually quick fixes. A seized grinding plate, a motor that keeps overheating or a leak from the disposal body usually means a new unit. We tell you which one it is before any work, and we work on every disposal brand.",
+        "Our service call and diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+    {
+      heading: "What to keep out of the disposal",
+      paragraphs: ["Most disposal calls start with one of these going down the drain:"],
+      list: [
+        "Grease, oil and fat, which harden in the pipes",
+        "Fibrous scraps like celery, corn husks and onion skins",
+        "Potato peels, rice and pasta, which turn into paste",
+        "Coffee grounds and eggshells, which build up in the trap",
+        "Bones, fruit pits and anything that is not food",
+      ],
+    },
+  ],
   "fridge-running-constantly": [
     {
       heading: "1. Dirty condenser coils",
