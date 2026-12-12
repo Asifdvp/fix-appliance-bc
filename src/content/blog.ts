@@ -6,6 +6,21 @@ import { BYLINE } from "./team";
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    // Written 2026-12-13 (SEO plan, stage 5, guide 4): "washer/washing machine not draining" ≈ 60/mo in Baltimore County.
+    slug: "washer-not-draining",
+    seoTitle: "Washer Not Draining? Causes and Fixes",
+    title: "Washer Not Draining? What to Check and What We Usually Find",
+    excerpt:
+      "Water left in the drum or a drain error code? Start with the drain filter and hose. Four real repairs show what a clog and a failing pump look like.",
+    category: "Troubleshooting",
+    appliance: { slug: "washer", name: "Washer" },
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+    cover: "/images/jobs/samsung-flexwash-drain-filter-clog/2.webp",
+    coverAlt: "Socks and clothing tags pulled from a washer drain filter in Parkville",
+    author: BYLINE,
+  },
+  {
     // Written 2026-12-13 (SEO plan, stage 5, guide 3): "refrigerator/fridge not cooling" ≈ 60/mo in Baltimore County.
     slug: "refrigerator-not-cooling",
     seoTitle: "Refrigerator Not Cooling? Causes and Fixes",
@@ -195,6 +210,66 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "washer-not-draining": [
+    {
+      heading: "Before you start",
+      paragraphs: [
+        "Unplug the washer. If the last cycle was hot, let the water cool before you open anything. Have towels and a shallow pan or baking dish ready, because whatever water is in the drum will come out through the filter.",
+      ],
+    },
+    {
+      heading: "1. A clogged drain filter (front-load washers)",
+      paragraphs: [
+        "This is the most common cause we see. Most front-load washers have a drain filter behind a small door at the bottom front. Socks, coins, hair ties and clothing tags slip past the door seal and collect there until water cannot get through.",
+        "If there is a small drain tube next to the filter, empty the water through it first. Then unscrew the filter slowly, let the water run into the pan and pull out whatever is caught in it. On a Samsung FlexWash in Parkville, the filter was packed with a sock, lint and a handful of clothing tags. Cleaning it was the whole repair.",
+        "Some filters cannot be reached from the front. On an LG washer on a pedestal in Cockeysville, we had to take off the front panel and pull the pump and filter housing out to clear the blockage.",
+      ],
+      tip: "Check the drain filter every few months, and wash socks and small items in a mesh bag.",
+    },
+    {
+      heading: "2. A drain error code",
+      paragraphs: [
+        "Many washers stop and show a code when water does not drain in time: 5E or 5C on Samsung, OE on LG. The code tells you the washer saw the problem; it does not say whether the cause is a clog, the hose or the pump. Check the filter and hose first.",
+      ],
+    },
+    {
+      heading: "3. A kinked or clogged drain hose",
+      paragraphs: [
+        "Pull the washer out carefully and look at the hose behind it. A kink from pushing the washer back against the wall is common. If the hose looks fine, take it off the standpipe and check it for a clog.",
+        "If water backs up out of the standpipe while the washer drains, the clog is in the house drain, not the washer.",
+      ],
+    },
+    {
+      heading: "4. A weak drain pump",
+      paragraphs: [
+        "A pump can still run and make its usual sound while moving too little water. That is easy to miss. On a Samsung front-load in Parkville, the washer drained slowly for a while and then showed a 5E error. The pump was running, but it could not keep up with a full tub, so we replaced it.",
+      ],
+    },
+    {
+      heading: "5. A failed drain pump",
+      paragraphs: [
+        "If the filter and hose are clear and you hear nothing when the washer should drain, or only a hum, the pump has likely failed. On an LG front-load in Owings Mills, we opened the cabinet, reached the pump at the base and replaced it.",
+      ],
+    },
+    {
+      heading: "6. Top-load washers: lid switch or lock",
+      paragraphs: [
+        "Many top-load washers will not drain or spin unless they sense the lid is closed and locked. If the lid lock light blinks or the washer stops with water in it, the lid switch or lock may be the problem. Most top-loaders do not have a filter you can clean yourself.",
+      ],
+    },
+    {
+      heading: "7. Too much detergent",
+      paragraphs: [
+        "Too much soap, or regular detergent in a high-efficiency washer, makes suds that slow draining and can trigger an error. Use HE detergent in the amount on the label, and run a rinse cycle to clear the suds.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If the filter and hose are clear and the washer still will not drain, or the filter cannot be reached from the front, the pump or its control needs testing. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
   "refrigerator-not-cooling": [
     {
       heading: "Check these first",
