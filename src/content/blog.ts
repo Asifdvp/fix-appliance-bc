@@ -98,14 +98,16 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
+    // Written 2026-12-13 (SEO plan, stage 5, guide 2): "dishwasher not draining" ≈ 70/mo in Baltimore County.
     slug: "dishwasher-not-draining",
-    title: "Dishwasher Not Draining: A Step-by-Step Guide",
+    seoTitle: "Dishwasher Not Draining? 6 Causes and Fixes",
+    title: "Dishwasher Not Draining? 6 Causes and How to Fix Them",
     excerpt:
-      "Standing water after a cycle is often a clogged filter or drain hose. Start with these safe checks before booking a repair.",
+      "Water left in the bottom after a cycle? Start with the filter, the disposal and the drain hose. Here is what to check, in order, and when it is the pump.",
     category: "Troubleshooting",
     appliance: { slug: "dishwasher", name: "Dishwasher" },
-    date: "Nov 20, 2025",
-    readTime: "5 min read",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
     cover: "/images/blog/dishwasher-not-draining.jpg",
     coverAlt: "Dishwasher pulled out of the cabinet for service",
     author: BYLINE,
@@ -178,6 +180,79 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "dishwasher-not-draining": [
+    {
+      heading: "First: power off and get the water out",
+      paragraphs: [
+        "Switch the dishwasher off at the breaker or unplug it before you reach inside. Standing water in the bottom is normal after a failed drain, and it is usually dirty. Bail it out with a cup and soak up the rest with towels. Watch for broken glass in the bottom of the tub.",
+        "A small puddle around the filter right after a cycle can be normal on some models. If water covers the bottom of the tub, it did not drain.",
+      ],
+    },
+    {
+      heading: "1. A clogged filter",
+      paragraphs: [
+        "This is the first thing to check and the most common cause. Most newer dishwashers have a filter you clean by hand, at the bottom of the tub under the lower spray arm. It usually twists out.",
+        "Rinse it under warm water and scrub it with a soft brush. Food, labels and small bits of glass collect here and slow the drain until it stops.",
+      ],
+      tip: "Clean the filter once a month, or more often if you rinse dishes lightly before loading.",
+    },
+    {
+      heading: "2. The garbage disposal",
+      paragraphs: [
+        "Most dishwashers drain into the garbage disposal. If the disposal is full or clogged, the dishwasher has nowhere to send the water. Run the disposal with cold water, then try a drain cycle.",
+        "If the disposal was just installed, check that the knockout plug was removed. New disposals come with a plug inside the dishwasher inlet, and if it is left in, the dishwasher cannot drain at all.",
+      ],
+    },
+    {
+      heading: "3. A kinked or clogged drain hose",
+      paragraphs: [
+        "The drain hose runs from the dishwasher to the disposal or sink drain. Look under the sink for a kink or a sharp bend, especially if something stored under the sink was pushed against it, or if the dishwasher was recently moved.",
+        "If your sink has an air gap (a small chrome cap next to the faucet), pull the cover off and clean out any debris. A clogged air gap sends water back into the dishwasher or out onto the counter.",
+      ],
+    },
+    {
+      heading: "4. Something stuck in the drain pump",
+      paragraphs: [
+        "If the filter, disposal and hose are clear, the drain pump is next. A piece of glass, a fruit pit or a bone can block the pump so it hums but does not move water. Many dishwashers show a drain error code when this happens, for example E24 or E25 on Bosch.",
+        "On some models the pump can be reached under the filter; on others the dishwasher has to come out. If you are not comfortable taking it apart, this is a good point to call.",
+      ],
+    },
+    {
+      heading: "5. A failed drain pump",
+      paragraphs: [
+        "When the pump is clear but stays silent at the end of the cycle, or hums without draining, the pump motor may have failed. We test it before replacing it, because a control problem can look the same.",
+      ],
+    },
+    {
+      heading: "6. The wrong soap",
+      paragraphs: [
+        "Regular dish soap makes so many suds that the dishwasher cannot drain properly, and it can leak foam out of the door. If someone used it by mistake, scoop out the suds, run a rinse cycle with a little vinegar or plain water, and repeat until the foam is gone.",
+      ],
+    },
+    {
+      heading: "What not to do",
+      paragraphs: [
+        "Do not pour chemical drain cleaner into the dishwasher or the disposal. It can damage seals and the pump, and it is dangerous for anyone who works on the drain afterward.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If the filter is clean, the disposal runs, the hose is clear and the dishwasher still leaves water in the bottom, the problem is most likely the pump or its control. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+    {
+      heading: "How to keep it draining",
+      paragraphs: ["A few habits prevent most drain problems:"],
+      list: [
+        "Scrape food into the trash before loading",
+        "Clean the filter once a month",
+        "Run the garbage disposal before you start the dishwasher",
+        "Use only dishwasher detergent, never dish soap",
+        "Keep things under the sink away from the drain hose",
+      ],
+    },
+  ],
   "garbage-disposal-not-working": [
     {
       heading: "Before you touch anything: safety first",
