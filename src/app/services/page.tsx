@@ -9,13 +9,14 @@ import Faq from "@/sections/shared/Faq";
 import Reviews from "@/sections/shared/Reviews";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Service JSON-LD once the domain is known.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Appliance Repair Services in Baltimore County",
-  description:
-    "Refrigerator and freezer, washer, dryer, dishwasher, range, oven, cooktop, garbage disposal and built-in ice maker repair across central Maryland. Upfront quotes and a 90-day to 1-year warranty.",
-};
+  description: `Refrigerator, washer, dryer, dishwasher, range, oven, cooktop, disposal and ice maker repair across Baltimore County. ${WARRANTY.title}.`,
+  path: ROUTES.services,
+});
 
 export default function ServicesPage() {
   return (

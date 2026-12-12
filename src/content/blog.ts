@@ -7,6 +7,7 @@ import { BYLINE } from "./team";
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "fridge-running-constantly",
+    seoTitle: "Refrigerator Running Constantly? 5 Common Causes",
     title: "Why Is My Refrigerator Running Constantly? 5 Common Causes & Solutions",
     excerpt:
       "Learn how dirty condenser coils, worn door gaskets, and faulty thermostats affect cooling efficiency and what you can safely check yourself.",
@@ -257,6 +258,16 @@ function genericBody(post: BlogPost): BlogSection[] {
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
+
+/**
+ * True when the post has a written article. The rest still use the design template: they stay visible but are
+ * `noindex` and left out of the sitemap until they are rewritten (SEO plan, 2026-12-12).
+ */
+export const isWrittenPost = (slug: string) => slug in CUSTOM_BODIES;
+
+/** Written posts about one appliance (service-page guide cards). */
+export const getWrittenPosts = (applianceSlug: string) =>
+  BLOG_POSTS.filter((post) => post.appliance.slug === applianceSlug && isWrittenPost(post.slug));
 
 export function getPostBody(post: BlogPost): BlogSection[] {
   return CUSTOM_BODIES[post.slug] ?? genericBody(post);

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { RATING } from "@/constants";
 import { CheckIcon, ChevronRightIcon } from "@/shared/icons";
 import { cn } from "@/shared/lib/utils";
+import { JsonLd } from "@/shared/components/JsonLd";
+import { breadcrumbJsonLd } from "@/shared/lib/seo";
 import { Stars } from "@/shared/ui";
 
 export type Crumb = { label: string; href?: string };
@@ -67,6 +69,7 @@ export function PageHero({
           className="absolute inset-0 bg-linear-to-b from-night/72 to-night/88 sm:bg-linear-to-r sm:from-night/92 sm:via-night/78 sm:via-42% sm:to-night/15"
         />
         <div className="relative flex flex-1 flex-col gap-4 px-5 py-6 sm:justify-between sm:gap-10 sm:px-8 sm:py-7 lg:px-12 lg:pt-9 lg:pb-8">
+          <JsonLd data={breadcrumbJsonLd(crumbs)} />
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-[13px] text-ink-300 sm:text-sm sm:font-semibold sm:text-white/75">
               {crumbs.map(({ label, href }, i) => (

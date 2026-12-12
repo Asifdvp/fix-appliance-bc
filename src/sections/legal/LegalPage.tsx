@@ -4,6 +4,8 @@ import { TocNav } from "@/shared/components/TocNav";
 import { ChevronRightIcon, PhoneIcon } from "@/shared/icons";
 import { CheckDisc, Eyebrow } from "@/shared/ui";
 import type { LegalDocument } from "@/types";
+import { JsonLd } from "@/shared/components/JsonLd";
+import { breadcrumbJsonLd } from "@/shared/lib/seo";
 
 const sectionId = (index: number) => `section-${index + 1}`;
 
@@ -17,6 +19,7 @@ export default function LegalPage({ doc }: { doc: LegalDocument }) {
     <>
       <section aria-labelledby="page-title" className="bg-surface px-4 pt-4 pb-2 sm:px-6 sm:pt-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 rounded-card bg-brand-50 px-5 py-7 shadow-[inset_0_0_0_1px_var(--color-brand-100)] sm:px-8 sm:py-9 lg:gap-5 lg:rounded-hero lg:px-12 lg:py-12">
+          <JsonLd data={breadcrumbJsonLd([{ label: "Home", href: ROUTES.home }, { label: doc.title }])} />
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-[13px] text-ink-600 sm:text-sm sm:font-semibold">
               <li>

@@ -1,5 +1,15 @@
 ﻿# Fix Appliance — Backlog / Xatırlatmalar
 
+## SEO təməli (2026-12-12, `specs/019-seo-foundation`)
+- [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
+- [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı
+- [x] 12 şablon bloq `noindex` və sitemap-dən kənar; xidmət səhifələrindəki 27 ölü bələdçi linki silindi
+- [x] Next.js 16.4.6, `npm audit` 0
+- [ ] Sahibdən: küçə ünvanı (GBP-də göstərilsin/gizlənsin), iş saatları (GBP 7–21 vs sayt 8–20), zəmanət və OEM ifadəsi
+- [ ] Sahibdən: 27 işin şəhəri və tarixi (şəhər səhifələri və Article/`datePublished` üçün)
+- [ ] Brend səhifələri: Wolf → Sub-Zero & Wolf, Amana/InSinkErator qərarı (Electrolux-da real iş var, saxlanılır)
+- [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
+
 Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
 
 ## Real Recent Jobs (2026-12-12, `specs/018-real-recent-jobs`)
@@ -18,9 +28,9 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Export-dakı nümunə şəhərlər və köhnə faktlar ("90-Day Warranty", "$79 generally") götürülmədi
 - [ ] ZIP-lər USPS-in şəhər ZIP-ləridir; müştəri dəqiq ZIP siyahısı versə yenilənəcək
 - [ ] SEO (agent review): hər şəhər üçün bir real yerli detal (müştəridən) — indi 8 kartda eyni şablon cümlə var
-- [ ] SEO: servis səhifələrinin mətnində `/service-area`-ya bir kontekst linki ("…across our service area")
-- [ ] SEO: Home title-ı template ilə uyğunlaşdırmaq (`src/app/page.tsx`); domen gələndə LocalBusiness JSON-LD-ni layout/Home-a köçürmək, `sameAs` = Google Business Profile
-- [ ] Domen gələndə: canonical, OG URL/şəkil, `sitemap.ts`, `robots.ts`, BreadcrumbList və JSON-LD-də `url` / `@id`
+- [x] SEO: servis səhifələrinin mətnində `/service-area`-ya bir kontekst linki ("…across our service area")
+- [x] SEO: Home title-ı template ilə uyğunlaşdırmaq (`src/app/page.tsx`); domen gələndə LocalBusiness JSON-LD-ni layout/Home-a köçürmək, `sameAs` = Google Business Profile
+- [x] Domen gələndə: canonical, OG URL/şəkil, `sitemap.ts`, `robots.ts`, BreadcrumbList və JSON-LD-də `url` / `@id`
 
 ## Home — Service Area + Google xəritə (2026-11-30, `specs/016-home-service-area-map`)
 - [x] Yeni export-lar köhnələrlə sətir-sətir müqayisə olundu: yalnız Service Area bölməsi, header və footer dəyişib
@@ -109,7 +119,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 
 ## Placeholder kimi qalanlar (`#`) — `src/constants/index.ts`
 - [x] Sosial şəbəkə linkləri — yeni footer dizaynında sosial sıra yoxdur, `SOCIAL_LINKS` silindi (real profillər olsa geri əlavə oluna bilər)
-- [ ] Domen (`fixappliance.com`?) — `SITE_URL` (indi `http://localhost:3000`)
+- [x] Domen: `SITE_URL` = `https://fixappliancebc.com` (2026-12-12)
 - [ ] Google rəylər səhifəsi — `REVIEWS_HREF` ("View All Reviews")
 - [ ] Contact səhifəsindəki rəy (feedback) formu — `src/sections/contact/submitFeedback.ts` stub-dır, heç yerə göndərmir (booking ilə eyni backend-ə qoşulacaq)
 - [ ] Booking formu — `src/shared/components/booking/submitBooking.ts` hələ sorğunu heç yerə göndərmir.
@@ -121,10 +131,10 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [ ] Analytics (GA4 / GTM) — ID lazımdır
 
 ## SEO (bütün səhifələr hazır olandan sonra)
-- [ ] Hər səhifədə self-referential canonical
-- [ ] `sitemap.ts`, `robots.ts`
+- [x] Hər səhifədə self-referential canonical
+- [x] `sitemap.ts`, `robots.ts`
 - [ ] JSON-LD schema: LocalBusiness, AggregateRating, Service
-- [ ] OpenGraph / Twitter metadata, OG şəkilləri
+- [x] OpenGraph / Twitter metadata, OG şəkilləri
 - [ ] Hər səhifədə tək H1, meta description 140–160 simvol, bütün şəkillərdə alt (home-da artıq var)
 - [ ] http/www → https non-www 301 redirect
 
@@ -174,4 +184,4 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] `deploy.yml`: server yolu `/var/www/fix-appliance`, pm2 adı `fix-appliance`
 - [ ] Server və GitHub secrets yeni layihə üçün qurulmalıdır
 - [ ] GitHub secrets: `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` (`deploy.yml` build addımı oxuyur; build zamanı səhifəyə yazılır)
-- [ ] `npm audit`: Next.js 16.2.4 üçün kritik advisory-lər var (DoS, cache poisoning, XSS) — 16.4.5+ versiyasına yeniləmək lazımdır
+- [x] Next.js 16.4.6-ya yeniləndi, `npm audit` 0 (2026-12-12)

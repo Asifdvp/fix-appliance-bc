@@ -5,6 +5,8 @@ import { getBrand } from "@/content/brands";
 import { CalendarIcon, ChevronRightIcon, ClockIcon, MapPinIcon, ShieldCheckIcon } from "@/shared/icons";
 import { Badge } from "@/shared/ui";
 import type { JobLogEntry } from "@/types";
+import { JsonLd } from "@/shared/components/JsonLd";
+import { breadcrumbJsonLd } from "@/shared/lib/seo";
 
 type JobHeroProps = { job: JobLogEntry; heading: string; appliance: string };
 
@@ -36,6 +38,13 @@ export default function JobHero({ job, heading, appliance }: JobHeroProps) {
           className="absolute inset-0 bg-linear-to-b from-night/78 to-night/92 sm:bg-linear-to-r sm:from-night/94 sm:via-night/82 sm:via-45% sm:to-night/30"
         />
         <div className="relative flex flex-1 flex-col gap-4 px-5 py-6 sm:justify-between sm:gap-9 sm:px-8 sm:py-7 lg:px-12 lg:pt-9 lg:pb-8">
+          <JsonLd
+            data={breadcrumbJsonLd([
+              { label: "Home", href: ROUTES.home },
+              { label: "Recent Jobs", href: ROUTES.jobs },
+              { label: job.title },
+            ])}
+          />
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-[13px] text-ink-300 sm:text-sm sm:font-semibold sm:text-white/75">
               <li>

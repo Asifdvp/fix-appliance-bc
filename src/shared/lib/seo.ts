@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import { absoluteUrl, CONTACT, SAME_AS, SERVICE_COUNTIES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants";
+import { SERVICE_TOWNS } from "@/content/service-area";
+import { SERVICES } from "@/content/services";
+
+/** Stable id of the business node, so page-level schema can point at it instead of repeating it. */
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+
+type JsonLdNode = Record<string, unknown>;
+
+const HOME_TOWN = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
+
+/**
+ * The one LocalBusiness node for the whole site (rendered in the root layout).
+ * Town and ZIP only, no street address: the business is listed as a service-area business on the site.
+ * Hours mirror `HOURS` in constants; keep both in step with the Google Business Profile.
+ */
+export function businessJsonLd(): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "@id": BUSINESS_ID,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/images/brand/logo.png"),
+    image: absoluteUrl("/images/photos/hero-technician-washer.jpg"),
+    telephone: CONTACT.phoneHref.replace("tel:", ""),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: HOME_TOWN.name,
+      postalCode: HOME_TOWN.zips[0],
+      addressRegion: "MD",
+      addressCountry: "US",
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "08:00",
+      closes: "20:00",
+    },
+    areaServed: [
+      ...SERVICE_TOWNS.map(({ name, county }) => ({
+        "@type": "City",
+        name: `${name}, MD`,
+        containedInPlace: { "@type": "AdministrativeArea", name: `${county}, MD` },
+      })),
+      ...SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Appliance repair services",
+      itemListElement: SERVICES.map(({ slug, repairLabel }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: repairLabel, url: absoluteUrl(`/services/${slug}`) },
+      })),
+    },
+    sameAs: [...SAME_AS],
+  };
+}
+
+export type BreadcrumbItem = { label: string; href?: string };
+
+/** BreadcrumbList from the visible breadcrumb. Google allows the last item (the current page) without a URL. */
+export function breadcrumbJsonLd(crumbs: BreadcrumbItem[]): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(({ label, href }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: label,
+      ...(href ? { item: absoluteUrl(href) } : {}),
+    })),
+  };
+}
+
+/** A repair service offered by the business (service and brand pages). */
+export function serviceJsonLd({
+  name,
+  serviceType,
+  description,
+  path,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+}): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+  };
+}
+
+/** A written article (blog post). `image` is a site path. */
+export function articleJsonLd({
+  headline,
+  description,
+  path,
+  image,
+  authorName,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  image: string;
+  authorName: string;
+}): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    image: absoluteUrl(image),
+    mainEntityOfPage: absoluteUrl(path),
+    author: { "@type": "Organization", name: authorName, url: absoluteUrl("/") },
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
+
+/** `<script>` payload: `<` is escaped so the JSON can never close the script tag. */
+export const serializeJsonLd = (data: JsonLdNode) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+/** Short brand name appended to page titles, and the visible title length Google shows on desktop. */
+const BRAND_SUFFIX = "Fix Appliance";
+const TITLE_LIMIT = 60;
+
+/** Default Open Graph image (a real job photo, 1200×630). */
+export const OG_IMAGE = {
+  url: "/images/og/default.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Electric range repaired by Fix Appliance",
+} as const;
+
+/**
+ * Page metadata with a self-referencing canonical and a complete Open Graph block.
+ * Next.js replaces (does not merge) a parent's `openGraph`, so every page builds the whole object here.
+ * `title` is the page part only; the root layout template adds the brand. Pass `absoluteTitle` to skip the template.
+ */
+export function pageMetadata({
+  title,
+  absoluteTitle,
+  description,
+  path,
+  type = "website",
+  image,
+  noindex = false,
+}: {
+  title?: string;
+  absoluteTitle?: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  /** Site path of a page-specific image; falls back to the default image. */
+  image?: { url: string; alt: string };
+  noindex?: boolean;
+}): Metadata {
+  // Google shows about 60 characters: when the brand suffix would push past that, the keyword-led title stands alone.
+  const branded = `${title} | ${BRAND_SUFFIX}`;
+  const fullTitle = absoluteTitle ?? (branded.length <= TITLE_LIMIT ? branded : (title ?? ""));
+  return {
+    title: { absolute: fullTitle },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type,
+      url: path,
+      title: fullTitle,
+      description,
+      siteName: SITE_NAME,
+      locale: "en_US",
+      images: [image ?? OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  };
+}

@@ -180,7 +180,6 @@ export type ServiceDetail = {
   intro: [string, string];
   types: string[];
   problems: ServiceProblem[];
-  guides: Post[];
   faqs: FaqItem[];
 };
 
@@ -189,6 +188,8 @@ export type BlogAuthor = Technician;
 /** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
 export type BlogPost = Post & {
   appliance: { slug: string; name: string };
+  /** Shorter search title when the headline runs past ~60 characters. */
+  seoTitle?: string;
   author: BlogAuthor;
 };
 

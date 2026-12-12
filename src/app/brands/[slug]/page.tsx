@@ -9,6 +9,7 @@ import OtherBrands from "@/sections/brand/OtherBrands";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { PhoneIcon } from "@/shared/icons";
+import { pageMetadata } from "@/shared/lib/seo";
 
 type BrandPageProps = { params: Promise<{ slug: string }> };
 
@@ -22,10 +23,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: BrandPageProps): Promise<Metadata> {
   const brand = getBrand((await params).slug);
   if (!brand) return {};
-  return {
+  return pageMetadata({
     title: `${brand.name} Appliance Repair in Baltimore County`,
-    description: `${brand.name} appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Same-day appointments when available and a clear quote before any work begins.`,
-  };
+    description: `${brand.name} appliance repair across Baltimore County, from Reisterstown to Towson. Same-day appointments when available and a clear quote first.`,
+    path: ROUTES.brand(brand.slug),
+  });
 }
 
 export default async function BrandPage({ params }: BrandPageProps) {

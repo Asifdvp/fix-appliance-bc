@@ -7,8 +7,14 @@ export const SITE_REGION = "Baltimore County";
 export const SITE_DESCRIPTION =
   "Locally owned appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Honest diagnosis, upfront quotes and same-day appointments when available.";
 
-/** TODO(BACKLOG): production domain — used later for canonical URLs, sitemap and JSON-LD. */
-export const SITE_URL = "http://localhost:3000";
+/**
+ * Production origin for canonical URLs, the sitemap, Open Graph and JSON-LD (no trailing slash).
+ * `NEXT_PUBLIC_SITE_URL` overrides it for a staging host; it is read at build time.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fixappliancebc.com").replace(/\/+$/, "");
+
+/** Absolute URL for a site path, e.g. `absoluteUrl("/services/washer")`. */
+export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 export const CONTACT = {
   phone: "(443) 707-6173",
@@ -99,8 +105,20 @@ export const MOBILE_NAV_LINKS: NavLink[] = [
 /** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
 export const REVIEWS_HREF = "";
 
-/** TODO(BACKLOG): Google Business Profile link. Until it is set, map links open a Google Maps search for the business. */
-export const GOOGLE_PROFILE_HREF = "";
+/** Google Business Profile on Google Maps (CID from the verified profile, 2026-12-12). */
+export const GOOGLE_PROFILE_HREF = "https://maps.google.com/maps?cid=10201028121961268188";
+
+/**
+ * Official profiles of the business, used as `sameAs` in the LocalBusiness JSON-LD.
+ * Taken from the Google Business Profile links (2026-12-12). Add Yelp / BBB once their exact URLs are confirmed.
+ */
+export const SAME_AS = [
+  GOOGLE_PROFILE_HREF,
+  "https://www.facebook.com/FixApplianceBaltimoreCounty",
+  "https://www.instagram.com/fix_appliance",
+  "https://www.youtube.com/@fixappliancebaltimorecounty",
+  "https://www.tiktok.com/@fixappliancebc",
+] as const;
 export const MAPS_HREF =
   GOOGLE_PROFILE_HREF ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE_NAME}, ${CONTACT.town}`)}`;

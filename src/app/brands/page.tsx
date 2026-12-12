@@ -6,13 +6,15 @@ import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and JSON-LD once the domain is known.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Appliance Brands We Repair in Baltimore County",
   description:
-    "Sub-Zero, Thermador, Bosch, Wolf, Viking, Miele, Whirlpool, Samsung, LG, GE and more. Experienced, EPA 608 certified local repair with upfront quotes across central Maryland.",
-};
+    "Samsung, LG, Whirlpool, GE, Maytag, Bosch, Sub-Zero, Viking and more. EPA 608 certified local repair with upfront quotes across Baltimore County, MD.",
+  path: ROUTES.brands,
+});
 
 export default function BrandsPage() {
   return (

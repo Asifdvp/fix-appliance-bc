@@ -3,13 +3,15 @@ import { ROUTES, WARRANTY } from "@/constants";
 import BlogGrid from "@/sections/blog/BlogGrid";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Blog JSON-LD once the domain is known.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Appliance Care & Repair Guides",
   description:
-    "Maintenance tips, troubleshooting guides and energy-saving advice for refrigerators, washers, dryers, ovens and more from Fix Appliance Baltimore County, a locally owned repair business.",
-};
+    "Maintenance tips and troubleshooting guides for refrigerators, washers, dryers and ovens from a locally owned appliance repair company in Baltimore County.",
+  path: ROUTES.blog,
+});
 
 export default function BlogPage() {
   return (

@@ -1,10 +1,7 @@
-import { WARRANTY } from "@/constants";
+import { DIAGNOSTIC_FEE, WARRANTY } from "@/constants";
 import type { FaqItem, ServiceDetail } from "@/types";
 
-// Content from the Service Detail design export. Job and guide photos are shared placeholders from the design.
-// TODO(BACKLOG): replace with real job photos per appliance; confirm brands and job details with the owner.
-
-const W = "/images/work";
+// Content from the Service Detail design export. Guide cards come from written blog posts (`getWrittenPosts`).
 
 const WARRANTY_FAQ: FaqItem = {
   question: "Is the repair covered by a warranty?",
@@ -27,38 +24,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Ice maker not working", description: "No ice, small cubes or a jammed ejector." },
       { title: "Sealed-system problems", description: "Refrigerant leaks, a failed compressor or a blocked system." },
       { title: "Constantly running", description: "Dirty coils, failing thermostat or door seal gaps." },
-    ],
-    guides: [
-      {
-        slug: "why-is-my-refrigerator-not-cooling-7-common-causes",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "6 min read",
-        date: "Sep 2, 2026",
-        title: "Why Is My Refrigerator Not Cooling? 7 Common Causes",
-        excerpt: "Check these issues before you call, from blocked vents to dirty condenser coils.",
-      },
-      {
-        slug: "how-often-should-you-clean-refrigerator-coils",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "4 min read",
-        date: "Aug 18, 2026",
-        title: "How Often Should You Clean Refrigerator Coils?",
-        excerpt: "A 10-minute task that lowers energy use and extends compressor life.",
-      },
-      {
-        slug: "repair-or-replace-when-a-fridge-is-worth-fixing",
-        category: "Buying guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "5 min read",
-        date: "Jul 29, 2026",
-        title: "Repair or Replace: When a Fridge Is Worth Fixing",
-        excerpt: "How age, repair cost and model type affect the decision.",
-      },
     ],
     faqs: [
       {
@@ -94,38 +59,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Shaking or loud noise", description: "Worn bearings, shocks or suspension springs." },
       { title: "Door won't unlock", description: "Faulty door lock assembly or control signal." },
     ],
-    guides: [
-      {
-        slug: "what-your-washer-error-code-means",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "5 min read",
-        date: "Sep 9, 2026",
-        title: "What Your Washer Error Code Means",
-        excerpt: "A quick guide to the most common codes on major brands.",
-      },
-      {
-        slug: "how-to-stop-front-load-washer-odor",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "4 min read",
-        date: "Aug 21, 2026",
-        title: "How to Stop Front-Load Washer Odor",
-        excerpt: "Simple habits that keep the gasket and drum clean.",
-      },
-      {
-        slug: "signs-your-washer-bearings-are-failing",
-        category: "Repair guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "5 min read",
-        date: "Jul 30, 2026",
-        title: "Signs Your Washer Bearings Are Failing",
-        excerpt: "What the noise means and why waiting makes it worse.",
-      },
-    ],
     faqs: [
       {
         question: "Do you repair both top-load and front-load washers?",
@@ -159,38 +92,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Shuts off early", description: "Overheating from blocked vents or bad sensors." },
       { title: "Burning smell", description: "Lint build-up near the heater. Stop using and call." },
     ],
-    guides: [
-      {
-        slug: "why-your-dryer-runs-but-wont-heat",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "5 min read",
-        date: "Sep 5, 2026",
-        title: "Why Your Dryer Runs but Won’t Heat",
-        excerpt: "The usual suspects for electric and gas models.",
-      },
-      {
-        slug: "how-often-to-clean-your-dryer-vent",
-        category: "Safety",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "4 min read",
-        date: "Aug 12, 2026",
-        title: "How Often to Clean Your Dryer Vent",
-        excerpt: "Vent cleaning prevents fires and shortens drying time.",
-      },
-      {
-        slug: "gas-vs-electric-dryers-repair-differences",
-        category: "Guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "6 min read",
-        date: "Jul 22, 2026",
-        title: "Gas vs. Electric Dryers: Repair Differences",
-        excerpt: "What changes in diagnosis, parts and safety.",
-      },
-    ],
     faqs: [
       {
         question: "Do you repair gas dryers?",
@@ -222,38 +123,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Burner won’t light", description: "Clogged burner ports or a worn igniter." },
       { title: "Surface element not heating", description: "Failed element, switch or wiring." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
-    ],
-    guides: [
-      {
-        slug: "why-is-my-oven-heating-unevenly",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "5 min read",
-        date: "Sep 1, 2026",
-        title: "Why Is My Oven Heating Unevenly?",
-        excerpt: "Common causes and how to test with a simple thermometer.",
-      },
-      {
-        slug: "is-the-self-clean-cycle-safe-for-your-oven",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "4 min read",
-        date: "Aug 15, 2026",
-        title: "Is the Self-Clean Cycle Safe for Your Oven?",
-        excerpt: "What can fail during self-clean and how to avoid it.",
-      },
-      {
-        slug: "gas-range-safety-tips-for-homeowners",
-        category: "Safety",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "4 min read",
-        date: "Jul 25, 2026",
-        title: "Gas Range Safety Tips for Homeowners",
-        excerpt: "What to do if you smell gas or a burner won’t light.",
-      },
     ],
     faqs: [
       {
@@ -288,38 +157,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Temperature is off", description: "Sensor drift or calibration issues." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
     ],
-    guides: [
-      {
-        slug: "why-is-my-oven-heating-unevenly",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "5 min read",
-        date: "Sep 1, 2026",
-        title: "Why Is My Oven Heating Unevenly?",
-        excerpt: "Common causes and how to test with a simple thermometer.",
-      },
-      {
-        slug: "is-the-self-clean-cycle-safe-for-your-oven",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "4 min read",
-        date: "Aug 15, 2026",
-        title: "Is the Self-Clean Cycle Safe for Your Oven?",
-        excerpt: "What can fail during self-clean and how to avoid it.",
-      },
-      {
-        slug: "gas-range-safety-tips-for-homeowners",
-        category: "Safety",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "4 min read",
-        date: "Jul 25, 2026",
-        title: "Gas Range Safety Tips for Homeowners",
-        excerpt: "What to do if you smell gas or a burner won’t light.",
-      },
-    ],
     faqs: [
       {
         question: "Do you repair wall ovens?",
@@ -353,38 +190,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Not filling with water", description: "Faulty inlet valve or float switch." },
       { title: "Not drying", description: "Failed heating element or vent fan." },
     ],
-    guides: [
-      {
-        slug: "why-your-dishwasher-wont-drain",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "5 min read",
-        date: "Sep 7, 2026",
-        title: "Why Your Dishwasher Won’t Drain",
-        excerpt: "Five things to check before you call for service.",
-      },
-      {
-        slug: "how-to-clean-your-dishwasher-filter",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "3 min read",
-        date: "Aug 19, 2026",
-        title: "How to Clean Your Dishwasher Filter",
-        excerpt: "A monthly habit that keeps dishes spotless.",
-      },
-      {
-        slug: "does-your-dishwasher-need-a-water-softener",
-        category: "Guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "4 min read",
-        date: "Jul 27, 2026",
-        title: "Does Your Dishwasher Need a Water Softener?",
-        excerpt: "How hard water affects wash results and parts.",
-      },
-    ],
     faqs: [
       {
         question: "Why is there water in the bottom of my dishwasher?",
@@ -416,38 +221,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Slow draining", description: "Clogged drain line or worn grinding parts." },
       { title: "Loud grinding noise", description: "Loose parts or damaged impellers." },
       { title: "Bad odors", description: "Food build-up in the grinding chamber." },
-    ],
-    guides: [
-      {
-        slug: "what-not-to-put-in-your-garbage-disposal",
-        category: "Maintenance",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "3 min read",
-        date: "Sep 6, 2026",
-        title: "What Not to Put in Your Garbage Disposal",
-        excerpt: "Common foods that cause jams and clogs.",
-      },
-      {
-        slug: "how-to-reset-a-garbage-disposal",
-        category: "Troubleshooting",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "3 min read",
-        date: "Aug 10, 2026",
-        title: "How to Reset a Garbage Disposal",
-        excerpt: "A safe first step before calling for service.",
-      },
-      {
-        slug: "repair-or-replace-your-disposal",
-        category: "Guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "4 min read",
-        date: "Jul 18, 2026",
-        title: "Repair or Replace Your Disposal?",
-        excerpt: "When a new unit is the better investment.",
-      },
     ],
     faqs: [
       {
@@ -481,38 +254,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Element stays on high", description: "Stuck infinite switch or relay." },
       { title: "Pan not detected", description: "Induction sensor or cookware issue." },
     ],
-    guides: [
-      {
-        slug: "why-your-gas-burner-wont-stop-clicking",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "4 min read",
-        date: "Sep 4, 2026",
-        title: "Why Your Gas Burner Won’t Stop Clicking",
-        excerpt: "Moisture, switches and what to check first.",
-      },
-      {
-        slug: "caring-for-a-glass-cooktop",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "3 min read",
-        date: "Aug 16, 2026",
-        title: "Caring for a Glass Cooktop",
-        excerpt: "How to clean without scratches or damage.",
-      },
-      {
-        slug: "induction-cooktop-error-codes-explained",
-        category: "Guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "5 min read",
-        date: "Jul 24, 2026",
-        title: "Induction Cooktop Error Codes Explained",
-        excerpt: "What the most common codes mean.",
-      },
-    ],
     faqs: [
       {
         question: "Do you repair induction cooktops?",
@@ -545,38 +286,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Ice tastes bad", description: "Old filter or scale build-up." },
       { title: "Fill tube freezes", description: "Low water pressure or a failing inlet valve." },
     ],
-    guides: [
-      {
-        slug: "why-your-ice-maker-stopped-making-ice",
-        category: "Troubleshooting",
-        cover: `${W}/tech-fridge-coils.jpg`,
-        coverAlt: "Testing refrigerator condenser coils",
-        readTime: "4 min read",
-        date: "Sep 8, 2026",
-        title: "Why Your Ice Maker Stopped Making Ice",
-        excerpt: "The most common causes and quick checks.",
-      },
-      {
-        slug: "how-to-keep-your-refrigerator-ice-maker-working",
-        category: "Maintenance",
-        cover: `${W}/tech-washer-checklist.jpg`,
-        coverAlt: "Working through a washer repair checklist",
-        readTime: "5 min read",
-        date: "Aug 20, 2026",
-        title: "How to Keep Your Refrigerator Ice Maker Working",
-        excerpt: "Simple habits that prevent frozen fill tubes and slow ice.",
-      },
-      {
-        slug: "when-to-change-your-refrigerator-water-filter",
-        category: "Guide",
-        cover: `${W}/fridge-organized.jpg`,
-        coverAlt: "Refrigerator cooling properly after repair",
-        readTime: "4 min read",
-        date: "Jul 26, 2026",
-        title: "When to Change Your Refrigerator Water Filter",
-        excerpt: "How a clogged filter affects ice and water flow.",
-      },
-    ],
     faqs: [
       {
         question: "Do you repair standalone ice machines?",
@@ -593,5 +302,58 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       },
       WARRANTY_FAQ,
     ],
+  },
+};
+
+/**
+ * Search titles and descriptions per service (SEO plan, 2026-12-12, keyword map section 4).
+ * Titles lead with the main keyword and stay short because the layout template appends " | Fix Appliance".
+ * Descriptions open with the homeowner's problem and name one concrete offer (the service call fee policy).
+ */
+export const SERVICE_SEO: Record<string, { title: string; description: string; serviceType: string }> = {
+  refrigerator: {
+    title: "Refrigerator & Freezer Repair in Baltimore County",
+    description: `Fridge not cooling, leaking or icing up? Refrigerator and freezer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Refrigerator repair",
+  },
+  washer: {
+    title: "Washer & Washing Machine Repair in Baltimore County",
+    description: `Washer won't drain, spin or stop leaking? Front-load and top-load washer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
+    serviceType: "Washing machine repair",
+  },
+  dryer: {
+    title: "Gas & Electric Dryer Repair in Baltimore County",
+    description: `Dryer running but not heating, or clothes still damp? Gas and electric dryer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Dryer repair",
+  },
+  dishwasher: {
+    title: "Dishwasher Repair in Baltimore County, MD",
+    description: `Dishwasher not draining, cleaning or drying? Dishwasher repair for all major brands across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Dishwasher repair",
+  },
+  range: {
+    title: "Stove & Range Repair in Baltimore County",
+    description: `Gas burner won't light or electric element out? Gas and electric stove repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Stove repair",
+  },
+  oven: {
+    title: "Oven Repair in Baltimore County, MD",
+    description: `Oven not heating evenly or showing an error code? Wall oven and range oven repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
+    serviceType: "Oven repair",
+  },
+  cooktop: {
+    title: "Cooktop Repair in Baltimore County, MD",
+    description: `Glass, gas or induction cooktop not heating? Cooktop repair across Baltimore County for all major brands. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Cooktop repair",
+  },
+  disposal: {
+    title: "Garbage Disposal Repair in Baltimore County",
+    description: `Garbage disposal humming, jammed or leaking? Disposal repair and replacement across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Garbage disposal repair",
+  },
+  icemaker: {
+    title: "Ice Maker Repair in Baltimore County, MD",
+    description: `Ice maker not making ice or freezing up? Refrigerator and built-in ice maker repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    serviceType: "Ice maker repair",
   },
 };

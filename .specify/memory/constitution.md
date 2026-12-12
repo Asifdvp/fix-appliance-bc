@@ -1,5 +1,6 @@
 <!--
 Sync Impact Report
+- 1.1.1 (2026-12-12): Technology Constraints — SEO metadata and JSON-LD are no longer deferred (spec 019).
 - 1.1.0 (2026-10-20): Principle VII — added `sections/shared/` for blocks reused across pages.
 - Version change: template → 1.0.0
 - Added principles: I–VII (all new)
@@ -74,8 +75,9 @@ The site sells one thing: a booked repair visit. Every page builds trust and the
 - Next.js 16 (App Router), React 19, TypeScript strict, Tailwind CSS v4 (`@theme` in `globals.css`, no config file).
 - Node 20 runtime, `output: "standalone"` deployment.
 - Quality gates for every change: `npm run lint` and `npm run build` pass with zero errors.
-- SEO metadata, canonical URLs, sitemap and JSON-LD are deferred until all pages exist (see `BACKLOG.md`),
-  but pages must already keep one `h1`, a descriptive `<title>` and image `alt` text.
+- Every page builds its metadata with `pageMetadata()` (`src/shared/lib/seo.ts`): self-referencing canonical, Open
+  Graph and a title of at most 60 characters. Structured data goes through the JSON-LD helpers in the same file, and
+  every page keeps one `h1`, a descriptive `<title>` and image `alt` text.
 
 ## Development Workflow
 
@@ -91,4 +93,4 @@ This constitution supersedes ad-hoc preferences. Amendments require updating thi
 (MAJOR: principle removed/redefined; MINOR: principle or section added; PATCH: wording) and noting the change in
 the Sync Impact Report. Every plan must pass the Constitution Check before implementation.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-10-20
+**Version**: 1.1.1 | **Ratified**: 2026-10-16 | **Last Amended**: 2026-12-12

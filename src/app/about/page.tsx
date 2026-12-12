@@ -11,13 +11,15 @@ import Faq from "@/sections/shared/Faq";
 import Reviews from "@/sections/shared/Reviews";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Organization JSON-LD once the domain is known.
-export const metadata: Metadata = {
-  title: "About Us — A Local Appliance Repair Company Built on Trust",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us — Locally Owned Appliance Repair",
   description:
-    "Fix Appliance Baltimore County is a locally owned appliance repair company built on honesty, respect and personal service. EPA 608 certified, with upfront quotes and honest recommendations.",
-};
+    "A locally owned appliance repair company in Reisterstown, MD, built on honest diagnosis, upfront quotes and personal service. EPA 608 certified.",
+  path: ROUTES.about,
+});
 
 export default function AboutPage() {
   return (

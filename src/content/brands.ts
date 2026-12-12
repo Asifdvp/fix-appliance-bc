@@ -92,9 +92,10 @@ const PROFILES: ProfileInput[] = [
     slug: "ge",
     name: "GE",
     tier: "everyday",
-    products: "Ranges · Cooktops · Refrigerators · Dishwashers",
-    appliances: ["range", "cooktop", "refrigerator", "dishwasher"],
-    lead: "GE ranges, cooktops, refrigerators and dishwashers repaired with upfront pricing.",
+    products: "Refrigerators · Washers · Ranges · Dishwashers",
+    // Washer added 2026-12-12: real GE front-load washer job (ge-washer-leaking-door-seal); "ge washer repair" ≈ 110/mo.
+    appliances: ["refrigerator", "washer", "range", "cooktop", "dishwasher"],
+    lead: "GE refrigerators, washers, ranges, cooktops and dishwashers repaired with upfront pricing.",
   },
   {
     slug: "electrolux",
