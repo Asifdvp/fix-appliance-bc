@@ -29,7 +29,7 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
         id="reviews-title"
         eyebrow="Customer reviews"
         title="Trusted by Your Neighbors"
-        action={REVIEWS_HREF ? <TextLink href={REVIEWS_HREF}>View All Reviews</TextLink> : undefined}
+        action={REVIEWS_HREF && REVIEWS.length ? <TextLink href={REVIEWS_HREF}>View All Reviews</TextLink> : undefined}
       />
       <div
         className={cn(
@@ -60,49 +60,78 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
           </div>
         )}
 
-        <ReviewsCarousel count={REVIEWS.length}>
-          {REVIEWS.map(({ quote, author, town }) => (
-            <li
-              key={author}
-              className={cn(
-                "flex w-75 max-w-[calc(100vw-56px)] shrink-0 sm:w-auto sm:max-w-none snap-start flex-col gap-3.5 rounded-mobile-card bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line),0px_10px_30px_-5px_rgba(15,23,42,0.06)] lg:shadow-card lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover",
-                compact ? "lg:gap-4 lg:p-7" : "lg:rounded-card",
-              )}
-            >
-              <Stars />
-              <blockquote
+        {!REVIEWS.length && (
+          // No quotes until the owner picks real Google reviews: point to the profile instead of inventing any.
+          <div
+            className={cn(
+              "flex flex-col justify-center gap-4 rounded-mobile-card bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line)] sm:col-span-1 lg:rounded-card lg:p-8",
+              compact ? "lg:col-span-2" : "lg:col-span-3",
+            )}
+          >
+            <p className="text-lg leading-6.5 font-extrabold text-ink lg:text-xl lg:leading-7">
+              {RATING.count} customers have reviewed us on Google, with an average of {RATING.value} stars.
+            </p>
+            <p className="text-sm leading-5.5 text-ink-500 lg:text-[15px]">
+              Read what homeowners across Baltimore County say about their repairs, in their own words.
+            </p>
+            {REVIEWS_HREF && (
+              <a
+                href={REVIEWS_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-fit items-center rounded-full bg-brand px-5 text-[15px] font-bold text-white shadow-cta hover:bg-brand-hover hover:text-white"
+              >
+                Read Our Google Reviews
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )}
+        {REVIEWS.length > 0 && (
+          <ReviewsCarousel count={REVIEWS.length}>
+            {REVIEWS.map(({ quote, author, town }) => (
+              <li
+                key={author}
                 className={cn(
-                  "flex-1 text-sm leading-5 text-ink-700 italic",
-                  compact ? "lg:text-[15px] lg:leading-5.75" : "lg:text-[13px] lg:leading-4.75",
+                  "flex w-75 max-w-[calc(100vw-56px)] shrink-0 sm:w-auto sm:max-w-none snap-start flex-col gap-3.5 rounded-mobile-card bg-surface p-6 shadow-[inset_0_0_0_1px_var(--color-line),0px_10px_30px_-5px_rgba(15,23,42,0.06)] lg:shadow-card lg:transition-all lg:duration-180 lg:hover:-translate-y-0.75 lg:hover:shadow-card-hover",
+                  compact ? "lg:gap-4 lg:p-7" : "lg:rounded-card",
                 )}
               >
-                “{quote}”
-              </blockquote>
-              <div
-                className={cn(
-                  "flex items-center gap-3 border-t border-surface-muted pt-3.5",
-                  compact ? "lg:pt-4" : "lg:gap-2.5 lg:pt-3",
-                )}
-              >
-                <span
-                  aria-hidden="true"
+                <Stars />
+                <blockquote
                   className={cn(
-                    "flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-hover",
-                    compact && "lg:size-10.5",
+                    "flex-1 text-sm leading-5 text-ink-700 italic",
+                    compact ? "lg:text-[15px] lg:leading-5.75" : "lg:text-[13px] lg:leading-4.75",
                   )}
                 >
-                  {initials(author)}
-                </span>
-                <p className="flex flex-col">
-                  <span className={cn("text-sm font-bold text-ink", compact ? "lg:text-[15px]" : "lg:text-[13px]")}>
-                    {author}
+                  “{quote}”
+                </blockquote>
+                <div
+                  className={cn(
+                    "flex items-center gap-3 border-t border-surface-muted pt-3.5",
+                    compact ? "lg:pt-4" : "lg:gap-2.5 lg:pt-3",
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-hover",
+                      compact && "lg:size-10.5",
+                    )}
+                  >
+                    {initials(author)}
                   </span>
-                  <span className="text-[13px] text-ink-500">{town}</span>
-                </p>
-              </div>
-            </li>
-          ))}
-        </ReviewsCarousel>
+                  <p className="flex flex-col">
+                    <span className={cn("text-sm font-bold text-ink", compact ? "lg:text-[15px]" : "lg:text-[13px]")}>
+                      {author}
+                    </span>
+                    <span className="text-[13px] text-ink-500">{town}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ReviewsCarousel>
+        )}
       </div>
     </Section>
   );

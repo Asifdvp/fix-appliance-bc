@@ -1,8 +1,8 @@
 import type { BlogPost, BlogSection } from "@/types";
 import { BYLINE } from "./team";
 
-// Content from the Blog design export (14 posts). Only "fridge-running-constantly" has a full custom article in the
-// design; the others use the design's generic three-part template until real articles are written (BACKLOG).
+// Every post is a written article (SEO plan, stage 5). The design's template posts were rewritten or removed
+// (2026-12-13); removed URLs redirect in next.config.ts.
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -65,32 +65,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    slug: "seasonal-maintenance-checklist",
-    title: "Seasonal Appliance Maintenance Checklist for Baltimore Homeowners",
-    excerpt:
-      "Prevent costly emergency breakdowns with this seasonal checklist covering your washer, dryer, refrigerator, and range.",
-    category: "Maintenance",
-    appliance: { slug: "refrigerator", name: "Refrigerator" },
-    date: "Feb 18, 2026",
-    readTime: "5 min read",
-    cover: "/images/blog/seasonal-maintenance-checklist.jpg",
-    coverAlt: "Working through an appliance maintenance checklist",
-    author: BYLINE,
-  },
-  {
-    slug: "extend-appliance-lifespan",
-    title: "10 Pro Tips to Extend the Lifespan of Your Kitchen & Laundry Appliances",
-    excerpt:
-      "Simple daily and monthly habits that keep your dishwasher sparkling, prevent washer odors, and save hundreds in repair bills.",
-    category: "Homeowner Tips",
-    appliance: { slug: "dishwasher", name: "Dishwasher" },
-    date: "Feb 02, 2026",
-    readTime: "6 min read",
-    cover: "/images/blog/extend-appliance-lifespan.jpg",
-    coverAlt: "Dishwasher loaded with clean dishes",
-    author: BYLINE,
-  },
-  {
     // Written 2026-12-13 (guide 6): "washer/washing machine not spinning" ≈ 40/mo, Baltimore County. Was washer-wont-spin.
     slug: "washer-not-spinning",
     seoTitle: "Washer Not Spinning? Causes and Fixes",
@@ -106,42 +80,33 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
+    // Written 2026-12-13: maintenance guide backed by two real lint-cleaning jobs in Severna Park.
     slug: "dryer-vent-cleaning",
-    title: "How Often Should You Clean Your Dryer Vent?",
+    seoTitle: "How Often Should You Clean Your Dryer Vent?",
+    title: "How Often Should You Clean Your Dryer Vent (and the Inside of the Dryer)?",
     excerpt:
-      "Lint build-up is the leading cause of dryer fires. Learn the warning signs and a simple cleaning schedule for your home.",
+      "Failure to clean is the leading factor in home dryer fires. The warning signs, a simple schedule, and the lint we pull out of dryer cabinets.",
     category: "Maintenance",
     appliance: { slug: "dryer", name: "Dryer" },
-    date: "Jan 09, 2026",
-    readTime: "3 min read",
-    cover: "/images/blog/dryer-vent-cleaning.jpg",
-    coverAlt: "Washer and dryer pair in a laundry room",
+    date: "Dec 13, 2026",
+    readTime: "4 min read",
+    cover: "/images/jobs/dryer-lint-buildup-cleaning/2.webp",
+    coverAlt: "Lint packed beneath a dryer drum, found during a service visit in Severna Park",
     author: BYLINE,
   },
   {
-    slug: "oven-uneven-heat",
-    title: "Oven Heating Unevenly? What It Means and How to Fix It",
+    // Written 2026-12-13 (guide 8): "oven not heating" + "oven not heating up" ≈ 20/mo, Baltimore County. Was oven-uneven-heat.
+    slug: "oven-not-heating",
+    seoTitle: "Oven Not Heating? Causes and Fixes",
+    title: "Oven Not Heating or Heating Unevenly? What to Check",
     excerpt:
-      "Burnt edges and raw centers usually point to a failing bake element, a faulty sensor or a door that no longer seals.",
+      "Oven cold, slow to preheat or burning one side? What usually fails in electric and gas ovens, what you can check yourself and two real repairs nearby.",
     category: "Troubleshooting",
     appliance: { slug: "oven", name: "Oven" },
-    date: "Dec 15, 2025",
+    date: "Dec 13, 2026",
     readTime: "5 min read",
-    cover: "/images/blog/oven-uneven-heat.jpg",
-    coverAlt: "Modern kitchen with a built-in wall oven",
-    author: BYLINE,
-  },
-  {
-    slug: "lower-fridge-energy-bill",
-    title: "Lower Your Refrigerator’s Energy Use by Up to 20%",
-    excerpt:
-      "Temperature settings, coil cleaning and smart loading habits that cut running costs without buying a new fridge.",
-    category: "Homeowner Tips",
-    appliance: { slug: "refrigerator", name: "Refrigerator" },
-    date: "Dec 02, 2025",
-    readTime: "4 min read",
-    cover: "/images/blog/lower-fridge-energy-bill.jpg",
-    coverAlt: "Well-organized refrigerator cooling properly",
+    cover: "/images/jobs/maytag-oven-bake-element/1.webp",
+    coverAlt: "Oven floor removed over a hidden bake element during a repair in Pikesville",
     author: BYLINE,
   },
   {
@@ -160,15 +125,17 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
+    // Written 2026-12-13: decision guide with real jobs on both sides of the line.
     slug: "repair-or-replace",
     title: "Repair or Replace? How to Decide on an Older Appliance",
-    excerpt: "Our 50% rule, typical lifespans by appliance type and the repairs that are almost always worth it.",
+    excerpt:
+      "The questions we ask before recommending a repair or a new appliance, the rule of thumb most technicians use, and real jobs on both sides of the line.",
     category: "Homeowner Tips",
-    appliance: { slug: "washer", name: "Washer" },
-    date: "Nov 05, 2025",
-    readTime: "6 min read",
-    cover: "/images/blog/repair-or-replace.jpg",
-    coverAlt: "Vintage kitchen with an old-fashioned icebox",
+    appliance: { slug: "refrigerator", name: "Refrigerator" },
+    date: "Dec 13, 2026",
+    readTime: "5 min read",
+    cover: "/images/jobs/sub-zero-refrigerator-evaporator-leak/cover.webp",
+    coverAlt: "Built-in Sub-Zero refrigerator repaired in Towson",
     author: BYLINE,
   },
   {
@@ -187,18 +154,6 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    slug: "cooktop-glass-care",
-    title: "Caring for Glass and Induction Cooktops",
-    excerpt: "Cleaners to avoid, how to remove burnt-on residue and when a crack means the surface must be replaced.",
-    category: "Homeowner Tips",
-    appliance: { slug: "cooktop", name: "Cooktop & Stove" },
-    date: "Oct 08, 2025",
-    readTime: "4 min read",
-    cover: "/images/blog/cooktop-glass-care.jpg",
-    coverAlt: "Bright kitchen with a glass cooktop and stainless appliances",
-    author: BYLINE,
-  },
-  {
     // Written 2026-12-13 (guide 7): "ice maker not working" + Samsung ≈ 30/mo, Baltimore County. Was ice-maker-not-making-ice.
     slug: "ice-maker-not-working",
     seoTitle: "Ice Maker Not Working? Causes and Fixes",
@@ -213,22 +168,153 @@ export const BLOG_POSTS: BlogPost[] = [
     coverAlt: "Ice built up in a Samsung refrigerator door ice compartment in Reisterstown",
     author: BYLINE,
   },
-  {
-    slug: "efficient-laundry-habits",
-    title: "Energy-Efficient Laundry Habits That Protect Your Machines",
-    excerpt:
-      "Cold washes, correct load sizes and moisture-sensor drying save energy and reduce wear on belts and bearings.",
-    category: "Maintenance",
-    appliance: { slug: "dryer", name: "Dryer" },
-    date: "Sep 10, 2025",
-    readTime: "5 min read",
-    cover: "/images/blog/efficient-laundry-habits.jpg",
-    coverAlt: "Front-load washer with a pile of laundry",
-    author: BYLINE,
-  },
 ];
 
 const CUSTOM_BODIES: Record<string, BlogSection[]> = {
+  "oven-not-heating": [
+    {
+      heading: "Safety first",
+      paragraphs: [
+        "Let the oven cool completely before you look inside. Turn off the breaker before removing any panel; electric ranges run on 240 volts.",
+        "If a gas oven smells of gas, turn it off, do not touch any switches, leave the house and call your gas utility or 911 from outside.",
+      ],
+    },
+    {
+      heading: "Quick checks",
+      paragraphs: ["Rule these out first:"],
+      list: [
+        "The clock is set; some ovens will not heat until the time is set after a power cut",
+        "The oven is not in a delay start, timed bake or Sabbath mode",
+        "The control is not locked",
+        "On an electric range, both halves of the double breaker are on",
+      ],
+    },
+    {
+      heading: "Electric ovens: a failed bake element",
+      paragraphs: [
+        "If the broiler works but baking does not, the bake element is the first suspect. On older ovens you can see it on the oven floor; a burned-out element often has a visible break or blister.",
+        "On many newer ovens the element is hidden under the oven floor, so a failed one looks like nothing at all. That was the case on a Maytag in Pikesville: we removed the oven floor, replaced the hidden element with a genuine OEM part and the oven heated normally again.",
+      ],
+    },
+    {
+      heading: "Wrong temperature: the temperature sensor",
+      paragraphs: [
+        "The sensor tells the control how hot the oven is. When it starts to fail, the oven can run too hot or too cold, take forever to preheat or show an error code. On a premium induction range in Towson, the oven needed a new temperature sensor; we pulled the range out, took off the rear panel and replaced it.",
+      ],
+      tip: "Put an oven thermometer on the middle rack and preheat to 350°F. If it reads far off after 20 minutes, the sensor or the calibration needs a look.",
+    },
+    {
+      heading: "Gas ovens: a weak igniter",
+      paragraphs: [
+        "In many gas ovens, the igniter has to get hot enough before the gas valve opens. A weak igniter glows but not hot enough, so the oven takes a long time to light or never does. It is one of the most common gas oven repairs. Gas work should be done by a trained technician.",
+      ],
+    },
+    {
+      heading: "Heating unevenly",
+      paragraphs: [
+        "Burnt edges and raw centers are not always a broken part. Let the oven preheat fully, use the middle rack and leave space around pans for air to move. If it still bakes unevenly, the usual causes are a weak element, a convection fan that has stopped, a worn door gasket letting heat out or a sensor that reads wrong.",
+      ],
+    },
+    {
+      heading: "After a self-clean cycle",
+      paragraphs: [
+        "Some ovens stop working right after a self-clean cycle, because the very high heat blows a thermal fuse or damages a control part. If your oven died after self-cleaning, mention it when you call; it helps us bring the right part.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "Elements, igniters and sensors are usually worth repairing. We find the cause, give you a clear quote before any work and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+      ],
+    },
+  ],
+  "dryer-vent-cleaning": [
+    {
+      heading: "Why it matters",
+      paragraphs: [
+        "Lint burns easily, and a dryer makes heat. According to the U.S. Fire Administration, failure to clean is the leading factor in home clothes dryer fires. Lint also slows the airflow, so the dryer runs longer, costs more to run and wears out parts faster.",
+      ],
+    },
+    {
+      heading: "Warning signs",
+      list: [
+        "Clothes take more than one cycle to dry",
+        "The top of the dryer or the clothes feel unusually hot",
+        "A burning smell while it runs",
+        "The flap on the outside vent hood barely opens when the dryer is on",
+        "Lint collecting around the outside vent or behind the dryer",
+      ],
+      paragraphs: ["If you notice any of these, clean the vent before the next load:"],
+    },
+    {
+      heading: "A simple schedule",
+      list: [
+        "Lint screen: after every load",
+        "Lint screen wash: every few months with warm soapy water, to remove the film dryer sheets leave",
+        "Vent duct from the dryer to the outside: at least once a year, more often with a large family or a long duct run",
+        "Inside the dryer cabinet: every year or two, by a technician",
+      ],
+      paragraphs: ["What we recommend to customers:"],
+    },
+    {
+      heading: "The lint you cannot see",
+      paragraphs: [
+        "A clean lint screen does not mean a clean dryer. Some lint always gets past it and settles inside the cabinet: around the blower, the motor, the heater or burner and under the drum. On two recent service visits in Severna Park, we vacuumed heavy lint out of dryer cabinets, and on an LG gas dryer it had collected right around the burner.",
+      ],
+    },
+    {
+      heading: "Use the right duct",
+      paragraphs: [
+        "The duct between the dryer and the wall should be rigid or semi-rigid metal, kept as short and straight as possible. White plastic or thin foil accordion ducts crush easily and trap lint, and they are not recommended. Push the dryer back gently so the duct is not kinked.",
+      ],
+    },
+    {
+      heading: "When to call us",
+      paragraphs: [
+        "If drying times have crept up even with a clean vent, or the dryer smells hot, have the inside cleaned and checked. We clean the cabinet, check the heater or burner and confirm the airflow, with a clear quote before any work.",
+      ],
+    },
+  ],
+  "repair-or-replace": [
+    {
+      heading: "The questions we ask",
+      paragraphs: [
+        "When a repair is borderline, we look at the same few things every time, and we tell you what we see so you can decide:",
+      ],
+      list: [
+        "How old is the appliance, and has it had other major repairs?",
+        "Is the failed part a wear item, like an element, fan, belt or pump, or the core of the machine?",
+        "Are genuine parts still available for this model?",
+        "Is the appliance built in, or would a new one fit the same space?",
+        "Does the repair fix the cause, or will the same problem come back?",
+      ],
+    },
+    {
+      heading: "A rule of thumb",
+      paragraphs: [
+        "Many technicians use the same rough rule: if the appliance is past the middle of its expected life and the repair costs more than half the price of a comparable new one, replacing it usually makes more sense. It is a starting point, not a law. A newer appliance with an expensive repair is often still worth fixing, and an old one with a cheap part can run for years.",
+      ],
+    },
+    {
+      heading: "Usually worth repairing",
+      paragraphs: [
+        "Wear parts that fail on their own are usually good repairs: heating elements, fans, belts, pumps, igniters, sensors and valves. Many of our recent jobs were exactly this: a dryer element in Towson, a washer belt in Pikesville, a hidden oven element in Pikesville, a condenser fan in Westminster.",
+        "Built-in and premium appliances are a special case. A built-in refrigerator is made to fit its cabinetry, and replacing it can mean changing the kitchen. On a Sub-Zero in Towson, a corrosion leak meant a new evaporator, a big repair that still made sense for that refrigerator.",
+      ],
+    },
+    {
+      heading: "Often better to replace",
+      paragraphs: [
+        "Some failures are the end of the road. A garbage disposal that leaks from its body or has seized with rust is replaced, not repaired; that was the case on a disposal in Cockeysville. On an older standard refrigerator, a compressor or major sealed-system repair can approach the price of a new one. Repeated breakdowns on an old machine are another sign it is time.",
+      ],
+    },
+    {
+      heading: "What we do",
+      paragraphs: [
+        "We diagnose first and give you a clear quote before any work. If we think a repair is not worth it, we say so. If you go ahead with the repair, the diagnostic fee is credited toward it, and the repair comes with our warranty.",
+      ],
+    },
+  ],
   "washer-not-spinning": [
     {
       heading: "Before you start",
@@ -708,38 +794,6 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
   ],
 };
 
-/** Design template used for posts that do not have a written article yet. */
-function genericBody(post: BlogPost): BlogSection[] {
-  const appliance = post.appliance.name.toLowerCase();
-  return [
-    {
-      heading: "What causes this problem",
-      paragraphs: [
-        `Most ${appliance} issues we see in Baltimore County homes come down to a small number of worn or dirty components. Knowing which ones to check first saves time and helps you describe the symptoms clearly if you book a repair.`,
-      ],
-      list: [
-        "Worn seals, belts or gaskets after years of daily use",
-        "Dirt, lint or debris restricting airflow or drainage",
-        "A failing sensor, switch or control board",
-        "Incorrect installation or leveling",
-      ],
-    },
-    {
-      heading: "What you can safely check yourself",
-      paragraphs: [
-        "Always unplug the appliance or switch off the breaker before inspecting it. Check the power supply, clean any accessible filters, and look for visible damage or blockages. Consult your owner’s manual for model-specific steps.",
-      ],
-      tip: "Write down any error codes and the model number from the rating plate. It helps us bring the right parts on the first visit.",
-    },
-    {
-      heading: "When to call a professional",
-      paragraphs: [
-        "If the problem continues after basic checks, or involves gas lines, refrigerant or internal electrical parts, it is time to call a qualified professional. Attempting these repairs without training can be unsafe and may void your warranty.",
-      ],
-    },
-  ];
-}
-
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
@@ -755,7 +809,7 @@ export const getWrittenPosts = (applianceSlug: string) =>
   BLOG_POSTS.filter((post) => post.appliance.slug === applianceSlug && isWrittenPost(post.slug));
 
 export function getPostBody(post: BlogPost): BlogSection[] {
-  return CUSTOM_BODIES[post.slug] ?? genericBody(post);
+  return CUSTOM_BODIES[post.slug] ?? [];
 }
 
 /** Same appliance first, then same category, then newest — three posts (design rule). */

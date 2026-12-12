@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       { source: "/blog/disposal-humming", destination: "/blog/garbage-disposal-not-working", permanent: true },
       { source: "/blog/washer-wont-spin", destination: "/blog/washer-not-spinning", permanent: true },
       { source: "/blog/ice-maker-not-making-ice", destination: "/blog/ice-maker-not-working", permanent: true },
+      { source: "/blog/oven-uneven-heat", destination: "/blog/oven-not-heating", permanent: true },
+      // Design template posts removed (2026-12-13).
+      ...[
+        "seasonal-maintenance-checklist",
+        "extend-appliance-lifespan",
+        "lower-fridge-energy-bill",
+        "cooktop-glass-care",
+        "efficient-laundry-habits",
+      ].map((slug) => ({ source: `/blog/${slug}`, destination: "/blog", permanent: true })),
       // The owner does not repair Miele (2026-12-13).
       { source: "/brands/miele", destination: "/brands", permanent: true },
     ];
