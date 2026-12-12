@@ -3,7 +3,7 @@
 ## SEO
 
 - [x] Sahib (2026-12-13): 27 işin şəhərləri invoyslardan verildi — `jobs.ts` `town`, iş səhifəsində Location → Service Area kartına link, title-da şəhər (60 simvola sığanda)
-- [ ] Sahibdən: Columbia, Bel Air, Glen Burnie, Ellicott City, Catonsville, Timonium, Eldersburg-də xidmət edirikmi (tələbat yüksəkdir, saytda kart yoxdur) təməli (2026-12-12, `specs/019-seo-foundation`)
+- [x] Sahib (2026-12-13): xidmət zonası yalnız saytdakı şəhərlərdir — yeni şəhər əlavə olunmur təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı
 - [x] 12 şablon bloq `noindex` və sitemap-dən kənar; xidmət səhifələrindəki 27 ölü bələdçi linki silindi
