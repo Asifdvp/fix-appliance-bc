@@ -61,6 +61,7 @@ export function PageHero({
           alt={imageAlt}
           fill
           priority
+          quality={50}
           sizes="(min-width: 1280px) 1280px, 100vw"
           className="object-cover object-[center_30%]"
         />

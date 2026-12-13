@@ -9,6 +9,7 @@ import { ArrowRightIcon, CheckIcon, PhoneIcon } from "@/shared/icons";
 import { initials } from "@/shared/lib/utils";
 import { Eyebrow } from "@/shared/ui";
 import type { JobLogEntry } from "@/types";
+import JobBackground from "./JobBackground";
 import { JobGallery } from "./JobGallery";
 
 const H2 =
@@ -133,6 +134,8 @@ export default function JobWork({ job, bookingLabel }: JobWorkProps) {
                 </p>
               </div>
             )}
+
+            <JobBackground job={job} />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:gap-6">
               <div className={`${SOFT_CARD} flex flex-col gap-2.5 px-5 py-4.5 lg:gap-3 lg:px-6 lg:py-5.5`}>

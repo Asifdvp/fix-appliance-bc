@@ -123,6 +123,10 @@ const PROFILES: ProfileInput[] = [
         text: "We check fans, the condenser and the defrost system, and test the sealed system for a refrigerant problem.",
       },
     ],
+    more: [
+      "Viking ranges are built for high heat, and many Viking range problems are ignition related: igniters that crack or get wet, spark modules that keep clicking and oven igniters that weaken over time. These are good repairs that keep a pro-style range working for years.",
+      "Viking refrigerators and dishwashers are usually built in, so replacing them would mean changing the kitchen around them. Repairing in place is almost always the better value, including sealed-system work, which we handle under our EPA 608 certification. On a recent job in Severna Park, restoring the refrigerant charge brought a Viking French-door refrigerator back to temperature.",
+    ],
     description:
       "Viking repair in Baltimore County: ranges that will not light, ovens that will not heat, refrigerators that stop cooling. Real local jobs, clear quote first.",
   },
@@ -280,6 +284,10 @@ const PROFILES: ProfileInput[] = [
         text: "A failed bake element or igniter, or a temperature sensor giving the control the wrong reading.",
       },
     ],
+    more: [
+      "Because KitchenAid is a Whirlpool brand, a KitchenAid dishwasher, refrigerator or range often shares its design with a Whirlpool or Maytag model. That helps in two ways: the failure patterns are well known, and the right genuine part is usually easy to find. We match the model number to the exact part before ordering.",
+      "KitchenAid dishwashers are built in, so most repairs happen with the dishwasher pulled partly out of the cabinet. KitchenAid refrigerators and ranges are often in kitchens where replacing them would mean changing cabinetry or counters, which makes a repair the better value in most cases.",
+    ],
     description:
       "KitchenAid repair in Baltimore County: dishwashers that will not clean or drain, refrigerator dispensers, ovens that will not heat. Clear quote, OEM parts.",
   },
@@ -333,6 +341,10 @@ const PROFILES: ProfileInput[] = [
         text: "A failed bake element on electric ranges or a weak igniter on gas ranges.",
       },
     ],
+    more: [
+      "Most Frigidaire problems are well understood: ice makers that stop, fresh food sections that warm up because of a fan or defrost problem, and ranges with a failed bake element or igniter. The parts are widely available, which helps keep these repairs affordable compared with a replacement.",
+      "Because Frigidaire is part of Electrolux, some Frigidaire and Electrolux models share parts and designs. We match the model and serial number to the exact genuine part before ordering, so the repair is done right the first time the part arrives.",
+    ],
     description:
       "Frigidaire repair in Baltimore County: ice makers, refrigerators warm on the fresh food side, ranges and ovens that will not heat. Clear quote, OEM parts.",
   },
@@ -358,6 +370,10 @@ const PROFILES: ProfileInput[] = [
         title: "Dryer runs but no heat",
         text: "A thermal fuse, thermal cutoff or heating element, often after lint build-up.",
       },
+    ],
+    more: [
+      "Amana appliances are usually simple, sturdy designs built on Whirlpool platforms. That keeps repairs straightforward: the parts that wear, such as fans, thermal fuses, lid switches and drive parts, are well known and widely available, so most Amana repairs cost far less than a replacement.",
+      "When an Amana refrigerator stops cooling, we check the condenser coils and fans and the defrost system first, because those are the common causes on everyday models. On washers and dryers, we test the lid lock, the drive parts and the heating circuit before ordering anything.",
     ],
     description:
       "Amana repair in Baltimore County: refrigerators that will not cool, top-load washers that will not spin, dryers with no heat. Whirlpool-family OEM parts.",
@@ -412,6 +428,14 @@ const PROFILES: ProfileInput[] = [
         title: "Leaking under the sink",
         text: "Leaks at the drain or dishwasher connections can be repaired. Leaks from the disposal body mean an internal seal has failed.",
       },
+      {
+        title: "Disposal runs but drains slowly",
+        text: "Usually a clog in the drain line or trap below the disposal, often from grease, rice, pasta or coffee grounds. Running it with plenty of cold water helps; chemical drain cleaners should never be used in a disposal.",
+      },
+    ],
+    more: [
+      "Most InSinkErator problems fall into three groups: jams, power and leaks. A jam is the most common and is often cleared on the spot by turning the grinding plate from below with a hex key and pressing the reset button. A power problem can be the reset, the wall switch, the outlet under the sink or the breaker, and we check them in that order. Leaks depend on where the water comes from: the sink flange, the dishwasher hose and the drain connection can be repaired, while a leak from the body of the unit means the internal seal has failed.",
+      "When a disposal has seized with rust, keeps tripping its reset or leaks from the body, replacement is the honest answer. On a recent job in Cockeysville, corrosion had locked the grinding plate, and a new unit was the right fix. We install the new disposal, connect it to the drain and the dishwasher, remove the dishwasher knockout plug when needed and test everything for leaks before we leave.",
     ],
     description:
       "InSinkErator disposal repair in Baltimore County: humming, jammed, leaking or dead disposals cleared, repaired or replaced. Clear quote before any work.",

@@ -263,6 +263,19 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
+      heading: "Cleaning the vent yourself",
+      paragraphs: [
+        "Unplug the dryer, and on a gas dryer close the gas valve before moving it. Pull the dryer out gently, loosen the clamp and take the duct off the back of the dryer. Use a dryer vent brush kit to clean the duct and the wall vent, working from both ends if you can reach the outside hood. Vacuum the lint out of the dryer outlet, reconnect the duct without kinks and check that the outside flap opens strongly when the dryer runs.",
+        "If the duct runs a long way through walls or the roof, or the outside hood is out of reach, a vent cleaning service is the safer choice.",
+      ],
+    },
+    {
+      heading: "Vent problem or dryer problem?",
+      paragraphs: [
+        "Run the dryer and feel the air at the outside hood. Weak airflow points to the vent. Strong, warm airflow with clothes still damp points to the dryer itself: a weak heater, a thermostat or lint inside the cabinet. Cool airflow with the drum turning usually means the heater has failed.",
+      ],
+    },
+    {
       heading: "Use the right duct",
       paragraphs: [
         "The duct between the dryer and the wall should be rigid or semi-rigid metal, kept as short and straight as possible. White plastic or thin foil accordion ducts crush easily and trap lint, and they are not recommended. Push the dryer back gently so the duct is not kinked.",
@@ -307,6 +320,23 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       paragraphs: [
         "Some failures are the end of the road. A garbage disposal that leaks from its body or has seized with rust is replaced, not repaired; that was the case on a disposal in Cockeysville. On an older standard refrigerator, a compressor or major sealed-system repair can approach the price of a new one. Repeated breakdowns on an old machine are another sign it is time.",
       ],
+    },
+    {
+      heading: "Energy use and efficiency",
+      paragraphs: [
+        "Energy use matters most for refrigerators, because they run all day, every day. A newer refrigerator is often more efficient than one from many years ago, which can tip the decision toward replacing an old standard model with a major failure. For washers, dryers, ranges and dishwashers, the difference is usually smaller, so the repair cost and the age of the machine matter more.",
+      ],
+    },
+    {
+      heading: "Before you buy new",
+      list: [
+        "Get the diagnosis first, so you know what actually failed",
+        "Check whether the appliance is still under the manufacturer's warranty",
+        "Measure the space; built-in sizes are not always available in new models",
+        "Ask what else is close to wearing out on the old machine",
+        "Factor in delivery, installation and haul-away for a new one",
+      ],
+      paragraphs: ["A few things worth checking before replacing an appliance:"],
     },
     {
       heading: "What we do",
@@ -356,6 +386,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "6. Motor coupling, motor or control",
       paragraphs: [
         "On some older direct-drive top-loaders, a plastic coupling between the motor and the transmission wears out and the drum stops turning. On other washers, the motor or the control board that drives it can fail. These need testing with a meter, so this is the point to call.",
+      ],
+    },
+    {
+      heading: "Front-load vs top-load washers",
+      paragraphs: [
+        "Front-load washers spin faster and are more sensitive to balance, so a single towel or a pair of jeans can make them stop and retry the spin several times. They also rely on the door lock: if it does not lock, there is no spin. Many have a drain filter at the bottom front that has to be clear before the spin starts.",
+        "Top-load washers often have a lid switch or lid lock instead, and older models may use a motor coupling or transmission that can wear. Newer high-efficiency top-loaders without an agitator also check balance carefully and may spin slowly with bulky items.",
       ],
     },
     {
@@ -749,6 +786,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
   ],
   "fridge-running-constantly": [
     {
+      heading: "First: how much running is normal?",
+      paragraphs: [
+        "A refrigerator does not run all the time, but it does run more than most people expect: the compressor cycles on and off through the day, and runs longer in a warm kitchen or after the door has been open. Many newer refrigerators use variable-speed (inverter) compressors that are designed to run for long stretches at low speed, so a quiet hum most of the day can be normal.",
+        "What is not normal is a refrigerator that runs nonstop and still does not stay cold, runs much longer than it used to, or feels warm inside. Those point to one of the causes below.",
+      ],
+    },
+    {
       heading: "1. Dirty condenser coils",
       paragraphs: [
         "Condenser coils release heat from inside the refrigerator. When they are covered in dust and pet hair, the compressor has to run longer to keep the cabinet cold.",
@@ -783,7 +827,25 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "5. Failing evaporator or condenser fan",
       paragraphs: [
         "These fans move air across the coils. A noisy, slow or stopped fan reduces cooling efficiency and keeps the compressor on. Fan motors are a common, affordable repair.",
+        "On a GE refrigerator in Westminster, the condenser fan motor had failed, so the compressor overheated and kept shutting off. A new fan motor and a coil cleaning brought it back to temperature.",
       ],
+    },
+    {
+      heading: "6. Low refrigerant",
+      paragraphs: [
+        "If the coils are clean, the fans run and it still runs nonstop, the sealed system may have lost refrigerant through a leak. The refrigerator keeps running because it never reaches its set temperature. On a GE Monogram built-in in Towson, that was the cause, and restoring the charge fixed it. Sealed-system work requires EPA 608 certification.",
+      ],
+    },
+    {
+      heading: "Other things that make it run more",
+      list: [
+        "A hot kitchen, or a refrigerator in a garage during summer",
+        "Too little space around the refrigerator for air to move",
+        "The door opened often, or left ajar",
+        "A large load of warm groceries or leftovers put in at once",
+        "An empty refrigerator; food helps it hold the cold",
+      ],
+      paragraphs: ["Before calling for a repair, rule these out:"],
     },
     {
       heading: "When to call a professional",
@@ -798,10 +860,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
 
-/**
- * True when the post has a written article. The rest still use the design template: they stay visible but are
- * `noindex` and left out of the sitemap until they are rewritten (SEO plan, 2026-12-12).
- */
+/** True when the post has a written article (all posts since 2026-12-13; kept as a guard for new entries). */
 export const isWrittenPost = (slug: string) => slug in CUSTOM_BODIES;
 
 /** Written posts about one appliance (service-page guide cards). */

@@ -4,6 +4,8 @@ import { BRAND_FAQS } from "@/content/faq";
 import BrandGrid from "@/sections/brands/BrandGrid";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
+import { GuideSections } from "@/sections/shared/GuideSections";
+import { BRANDS_GUIDE } from "@/content/hub-guides";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { pageMetadata } from "@/shared/lib/seo";
@@ -30,6 +32,7 @@ export default function BrandsPage() {
         imageAlt="Front-load washer being repaired in a home"
       />
       <BrandGrid />
+      <GuideSections sections={BRANDS_GUIDE} label="About the brands we repair" />
       <CtaBanner
         id="brand-cta-title"
         title="Don’t See Your Brand?"

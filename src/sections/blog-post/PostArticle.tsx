@@ -1,6 +1,7 @@
 import { CheckDisc } from "@/shared/ui";
 import type { BlogPost, BlogSection } from "@/types";
 import { initials } from "@/shared/lib/utils";
+import PostLinks from "./PostLinks";
 
 export const sectionId = (index: number) => `sec-${index + 1}`;
 
@@ -55,6 +56,8 @@ export default function PostArticle({ post, sections }: { post: BlogPost; sectio
           )}
         </section>
       ))}
+
+      <PostLinks post={post} sections={sections} />
 
       <footer className="flex items-center gap-3.5 border-t border-line pt-5 lg:gap-4 lg:pt-7">
         <span

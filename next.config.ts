@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  images: {
+    // AVIF first (smaller), WebP fallback. q50 is used under the heavy dark overlays of the page heroes.
+    formats: ["image/avif", "image/webp"],
+    qualities: [40, 50, 75],
+  },
   async redirects() {
     return [
       // Wolf merged into the Sub-Zero & Wolf page (spec 021).

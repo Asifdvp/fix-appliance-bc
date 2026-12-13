@@ -51,6 +51,8 @@ export type BrandProfile = {
   about: string;
   /** Problems typical of this brand, in our words. */
   issues: { title: string; text: string }[];
+  /** Extra paragraphs under the problems: models, repair or replace, what to check (optional). */
+  more?: string[];
   /** Meta description, 110–158 characters. */
   description: string;
   /** Title when the default "{name} Appliance Repair in Baltimore County" does not fit the brand. */

@@ -12,6 +12,7 @@
 - [x] 6 real Google rəyi saytda (GBP-dən hərfi-hərfinə, Google-dakı ad, 2026-12-13); yeni rəylər üçün `src/content/reviews.ts`
 - [x] 5 şablon bloq yazısı silindi (redirect /blog); ana səhifə bələdçiləri real yazılardan
 - [x] Xidmət səhifələri ~830–1050 sözə, şəhər səhifələri ~690–750 sözə çatdırıldı; hər səhifənin açar söz xəritəsi (Baltimore County) əhatə olunub (spec 022)
+- [x] (2026-12-13) Zəif səhifələr gücləndirildi: iş səhifələri ~372 → ~561 söz (səbəb, əlamətlər, özün nə edə bilərsən, əlaqəli linklər), 5 qısa brend, 4 qısa yazı, /brands, /service-area, /blog hub-ları; bələdçilərin sonunda xidmət/şəhər/brend linkləri; şəkillər AVIF, hero q50 — mobil Lighthouse median 94–96
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı

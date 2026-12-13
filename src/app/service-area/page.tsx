@@ -5,6 +5,8 @@ import { SERVICE_AREA_PAGE } from "@/content/service-area";
 import TownGrid from "@/sections/service-area/TownGrid";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
+import { GuideSections } from "@/sections/shared/GuideSections";
+import { AREA_GUIDE } from "@/content/hub-guides";
 import { ServiceLinks } from "@/sections/shared/ServiceLinks";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
@@ -30,6 +32,7 @@ export default function ServiceAreaPage() {
         imageAlt={hero.imageAlt}
       />
       <TownGrid />
+      <GuideSections sections={AREA_GUIDE} label="How we cover the area" />
       <ServiceLinks id="area-services-title" {...services} />
       <CtaBanner id="area-cta-title" title={cta.title} description={cta.description} />
       <Faq items={SERVICE_AREA_FAQS} title={faqTitle} />

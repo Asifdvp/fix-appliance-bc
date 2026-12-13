@@ -4,6 +4,8 @@ import BlogGrid from "@/sections/blog/BlogGrid";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { pageMetadata } from "@/shared/lib/seo";
+import { GuideSections } from "@/sections/shared/GuideSections";
+import { BLOG_GUIDE } from "@/content/hub-guides";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Blog JSON-LD once the domain is known.
 export const metadata: Metadata = pageMetadata({
@@ -26,6 +28,7 @@ export default function BlogPage() {
         imageAlt="Appliance repair in progress on a front-load washer"
       />
       <BlogGrid />
+      <GuideSections sections={BLOG_GUIDE} label="About these guides" />
       <RevealOnScroll />
     </>
   );

@@ -27,6 +27,11 @@ export default function BrandAbout({ brand }: { brand: BrandProfile }) {
           </li>
         ))}
       </ul>
+      {brand.more?.map((text) => (
+        <p key={text.slice(0, 40)} className="max-w-200 text-base leading-6.75 text-pretty text-ink-700">
+          {text}
+        </p>
+      ))}
     </Section>
   );
 }
