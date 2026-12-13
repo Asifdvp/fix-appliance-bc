@@ -9,7 +9,7 @@
 - [ ] Sahibdən: Samsung, LG, Maytag və s. üçün loqo faylları (indi yalnız 6 loqo var)
 - [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. bələdçi 4: washer-not-draining; bələdçi 5: dryer-not-heating. bələdçi 6: washer-not-spinning; bələdçi 7: ice-maker-not-working; sonra oven-not-heating, dryer-vent-cleaning, repair-or-replace (köhnə şablon URL-lər redirect). Bloqda 11 yazılmış məqalə var, şablon qalmayıb
 - [x] Dizaynın nümunə rəyləri silindi (real deyildi); rəylər bölməsi Google reytinqi + profil linki göstərir. Reytinq sayı 186 (2026-12-13)
-- [ ] Sahibdən: saytda sitat gətirmək üçün 3–6 real Google rəyi (orijinal mətn, Google-dakı ad)
+- [x] 6 real Google rəyi saytda (GBP-dən hərfi-hərfinə, Google-dakı ad, 2026-12-13); yeni rəylər üçün `src/content/reviews.ts`
 - [x] 5 şablon bloq yazısı silindi (redirect /blog); ana səhifə bələdçiləri real yazılardan
 - [x] Xidmət səhifələri ~830–1050 sözə, şəhər səhifələri ~690–750 sözə çatdırıldı; hər səhifənin açar söz xəritəsi (Baltimore County) əhatə olunub (spec 022)
 - [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
@@ -21,7 +21,7 @@
 - [x] Sahib (2026-12-12): iş saatları B.e.–Şənbə 7:00–21:00, Bazar 8:00–20:00 (GBP ilə eyni) — `HOURS` və JSON-LD yeniləndi
 - [x] Küçə ünvanı: GBP-yə toxunmuruq (2026-12-13); saytda yalnız şəhər/ZIP
 - [x] Ana səhifə (2026-12-13): H1 "Reliable Appliance Repair in Baltimore County", 8/8 açar söz, 1260 söz; xidmət kartlarının başlığı xidmət səhifəsinə link
-- [ ] Sahibdən təsdiq: hero-dakı "Licensed & Insured" (dizayndan gəlir; lisenziya/sığorta varsa saxlanır, yoxsa silinməlidir)
+- [x] "Licensed & Insured": lisenziya var, qalır (RTH, 2026-12-13)
 - [x] 27 işin şəhərləri sahibdən gəldi (2026-12-13)
 - [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi

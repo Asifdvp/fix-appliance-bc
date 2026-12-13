@@ -127,8 +127,10 @@ export type JobFilter = { id: string; label: string; appliances: string[] };
 
 export type Review = {
   quote: string;
+  /** The name as shown on Google. */
   author: string;
-  town: string;
+  /** Where the review was left, e.g. "Google review" (Google does not show the reviewer's town). */
+  source: string;
 };
 
 export type Tone = "blue" | "amber" | "green";

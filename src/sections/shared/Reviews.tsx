@@ -49,7 +49,13 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center gap-1.5 rounded-mobile-card bg-surface-subtle p-7 text-center shadow-ring lg:gap-2 lg:rounded-card lg:p-6">
+          <div
+            className={cn(
+              "flex flex-col items-center justify-center gap-1.5 rounded-mobile-card bg-surface-subtle p-7 text-center shadow-ring lg:gap-2 lg:rounded-card lg:p-6",
+              // Six quotes fill two rows of three next to a rating card that spans both.
+              REVIEWS.length > 3 && "lg:row-span-2",
+            )}
+          >
             <p className="text-[34px] leading-none font-extrabold text-ink lg:text-[44px] lg:leading-12 lg:tracking-[-1.5px]">
               {RATING.value}
               <span className="sr-only"> out of 5 stars</span>
@@ -89,7 +95,7 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
         )}
         {REVIEWS.length > 0 && (
           <ReviewsCarousel count={REVIEWS.length}>
-            {REVIEWS.map(({ quote, author, town }) => (
+            {REVIEWS.map(({ quote, author, source }) => (
               <li
                 key={author}
                 className={cn(
@@ -125,7 +131,7 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
                     <span className={cn("text-sm font-bold text-ink", compact ? "lg:text-[15px]" : "lg:text-[13px]")}>
                       {author}
                     </span>
-                    <span className="text-[13px] text-ink-500">{town}</span>
+                    <span className="text-[13px] text-ink-500">{source}</span>
                   </p>
                 </div>
               </li>
