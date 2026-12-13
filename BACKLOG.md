@@ -1,4 +1,6 @@
-﻿# Fix Appliance — Backlog / Xatırlatmalar
+# Fix Appliance — Backlog / Xatırlatmalar
+
+> SEO vəziyyəti, görülən və qalan işlər, sahibə mesajlar: `docs/seo-status.md` (2026-12-13).
 
 ## SEO
 
@@ -36,7 +38,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Hər iş: h1, title, 135–160 simvolluq description, OpenGraph, qalereya (mərhələ teqi + alt mətn), problem → diaqnoz → təmir, hissələr, ev sahibinə məsləhət
 - [x] `/jobs`-da cihaz filtri; Home, servis və brend səhifələri real işləri göstərir; dizayn nümunə işləri, `RECENT_JOBS` və istifadəsiz fotolar silindi
 - [x] Hər işin şəhəri sahibdən gəldi (2026-12-13); tarixlər hələ gizlidir (`date` sahəsi hazırdır)
-- [ ] **Müştəri:** gözləyən 7 iş — job-05, job-23 (qeyd yoxdur); job-12 (Maytag quruducu, lint + yanmış naqil), job-21 (KitchenAid F1E0/F2E1), job-24 (Frigidaire panel), job-31 (Samsung soba), job-32 (LG Er FF) — nə təmir olunub? Fotolar `public/images/jobs/job-XX/`-dadır
+- [ ] **Müştəri (mesaj göndərildi 2026-12-13, mətn `docs/seo-status.md`-də):** gözləyən 7 iş — job-05, job-23 (qeyd yoxdur); job-12 (Maytag quruducu, lint + yanmış naqil), job-21 (KitchenAid F1E0/F2E1), job-24 (Frigidaire panel), job-31 (Samsung soba), job-32 (LG Er FF) — nə təmir olunub? Fotolar `public/images/jobs/job-XX/`-dadır
 - [ ] **Təsdiq:** job-34 (Samsung FlexWash) öz qeydi yoxdur — mətn job-29-un "drain filter blockages" qeydinə və fotolara əsaslanır; job-15, job-22 təmiri fotodan götürülüb (buz təmizləndi; yeni klapan qutuda)
 - [ ] Domen gələndə: iş səhifələrinə canonical, OG şəkil (cover), BreadcrumbList JSON-LD
 
@@ -73,7 +75,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [ ] **Dizayner:** "Special Discount Available for Online Bookings — Call Us for Details!" — "Book a Repair" yanında (#6)
 - [x] **Dizayner:** xəritə bölməsinin görünüşü (#4) — gəldi, quruldu (2026-11-30)
 - [ ] **Dizayner:** Recent Jobs şəkil layout-u və retuş (#5)
-- [ ] **Müştəri:** real Google rəyləri (orijinal mətn və ad) + Google Business Profile linki → `REVIEWS`, `REVIEWS_HREF` (#3). Rəy mətnləri hələ nümunədir
+- [x] Real Google rəyləri + GBP linki (`reviews.ts`, `REVIEWS_HREF`, 2026-12-13) (#3)
 - [x] Real Google xəritə (#4) — `specs/016`; açar və profil linki yuxarıda
 - [ ] **Müştəri:** iş şəkilləri (Google Drive / Dropbox qovluğu, orijinal keyfiyyət) (#5); yeni üsluba uyğun garbage disposal şəkli
 
@@ -133,13 +135,13 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [ ] Recent Jobs: nümunə işlər və stok foto-lar çıxarılmalı (Home, /jobs, brend, servis səhifələri) — qərar gözlənilir
 - [ ] Range üçün ayrıca şəkil yoxdur (Oven ilə eyni `oven-range.png`)
 - [x] Google reytinqi/rəy sayı — GBP-dən təsdiqləndi: 5.0 / 167 rəy
-- [ ] Rəy mətnləri (Jessica M., David R., Sarah T.) — GBP-dəki real rəylərlə əvəz olunmalı
+- [x] Nümunə rəylər silindi, 6 real Google rəyi (2026-12-13)
 - [ ] Sahibkar adı/foto-su, real email, ZIP siyahısı, real foto-lar
 
 ## Placeholder kimi qalanlar (`#`) — `src/constants/index.ts`
 - [x] Sosial şəbəkə linkləri — yeni footer dizaynında sosial sıra yoxdur, `SOCIAL_LINKS` silindi (real profillər olsa geri əlavə oluna bilər)
 - [x] Domen: `SITE_URL` = `https://fixappliancebc.com` (2026-12-12)
-- [ ] Google rəylər səhifəsi — `REVIEWS_HREF` ("View All Reviews")
+- [x] Google rəylər səhifəsi — `REVIEWS_HREF` = GBP linki (2026-12-13)
 - [ ] Contact səhifəsindəki rəy (feedback) formu — `src/sections/contact/submitFeedback.ts` stub-dır, heç yerə göndərmir (booking ilə eyni backend-ə qoşulacaq)
 - [ ] Booking formu — `src/shared/components/booking/submitBooking.ts` hələ sorğunu heç yerə göndərmir.
       Telegram üçün yeni bot token + chat ID lazımdır (`/api/book` route yazılacaq).
@@ -152,9 +154,9 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 ## SEO (bütün səhifələr hazır olandan sonra)
 - [x] Hər səhifədə self-referential canonical
 - [x] `sitemap.ts`, `robots.ts`
-- [ ] JSON-LD schema: LocalBusiness, AggregateRating, Service
+- [x] JSON-LD schema: LocalBusiness, Service, BreadcrumbList, Article (2026-12-12)
 - [x] OpenGraph / Twitter metadata, OG şəkilləri
-- [ ] Hər səhifədə tək H1, meta description 140–160 simvol, bütün şəkillərdə alt (home-da artıq var)
+- [x] Hər səhifədə tək H1, description 110–158 simvol, şəkillərdə alt — crawl audit 77 səhifə (2026-12-13)
 - [ ] http/www → https non-www 301 redirect
 
 ## Digər səhifələr (hər biri ayrıca spec-kit feature)
@@ -176,13 +178,13 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] İş nümunələri real işlərlə əvəz olundu (`getServiceJobs`, 2026-12-12); Cooktop-un öz işi yoxdur — "Related Repair Jobs" (range) göstərir
 
 ## Blog — məzmun (`src/content/blog.ts`)
-- [ ] 14 yazıdan yalnız `fridge-running-constantly` dizaynda tam məqalədir; qalan 13-ü ümumi 3 bölməli şablondur — real mətnlər yazılmalıdır
-- [ ] Service Detail-dəki 27 bələdçi kartı (hər xidmətdə 3) blog yazıları deyil, `/blog/<slug>` 404 verir — ya bloga əlavə olunmalı, ya da linklər mövcud yazılara yönəldilməlidir
+- [x] Şablon yazılar yenidən yazıldı və ya silindi — 11 tam məqalə (2026-12-13)
+- [x] Ölü bələdçi linkləri silindi; 0 ölü link (2026-12-13)
 - [ ] Bloq örtük şəkilləri 440×240 / 512×286-dır — məqalə hero-sunda (1280px) bulanıq görünür; ən azı 1600px genişlikdə orijinallar lazımdır
 - [ ] Müəlliflər (Michael Carter, James Whitaker, Daniel Brooks) About komandası ilə birlikdə təsdiqlənməlidir
 
 ## Brands — məzmun (`src/content/brands.ts`, `brand-problems.ts`, `jobs.ts`)
-- [ ] Loqo yalnız 6 brend üçün var (GE, Bosch, Electrolux, Amana, Whirlpool, Sub-Zero); Thermador, Wolf, Viking, Miele, Samsung, LG, KitchenAid, Maytag, Frigidaire, InSinkErator yazı (wordmark) kimi görünür — rəsmi loqolar (icazə ilə) lazımdır
+- [x] 15 loqo var, yalnız InSinkErator yoxdur (2026-12-13). Köhnə qeyd: loqo yalnız 6 brend üçün var (GE, Bosch, Electrolux, Amana, Whirlpool, Sub-Zero); Thermador, Wolf, Viking, Miele, Samsung, LG, KitchenAid, Maytag, Frigidaire, InSinkErator yazı (wordmark) kimi görünür — rəsmi loqolar (icazə ilə) lazımdır
 - [ ] "Factory-trained", "Genuine OEM Parts", hər brend üçün mətnlər və problem/“Same day” siyahısı sahibkar tərəfindən təsdiqlənməlidir
 - [x] Brend səhifələri real işləri göstərir (2026-12-12); Thermador, Bosch, Wolf, Miele, KitchenAid, Frigidaire, Amana, InSinkErator üçün hələ dərc olunmuş iş yoxdur (boş vəziyyət)
 
