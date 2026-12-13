@@ -1,7 +1,7 @@
 import type { JobFilter, JobLogEntry, JobPhotoTag } from "@/types";
 import { BYLINE } from "./team";
 
-/** The client has not supplied towns yet (BACKLOG): the region stands in until they do. */
+/** Towns come from the owner’s invoices (2026-12-13); a job without one falls back to the region. */
 const AREA = "Baltimore County, MD";
 
 type JobSource = Omit<JobLogEntry, "town" | "technician" | "cover" | "photos"> & {
@@ -18,6 +18,7 @@ const JOBS: JobSource[] = [
   // job-01
   {
     slug: "whirlpool-dryer-not-drying-clothes",
+    town: "Towson, MD",
     title: "Whirlpool Dryer Runs but Won’t Dry Clothes",
     appliance: "dryer",
     brand: "whirlpool",
@@ -42,6 +43,7 @@ const JOBS: JobSource[] = [
   // job-11
   {
     slug: "samsung-refrigerator-evaporator-ice",
+    town: "Westminster, MD",
     title: "Samsung Refrigerator Fresh Food Section Too Warm",
     appliance: "refrigerator",
     brand: "samsung",
@@ -67,6 +69,7 @@ const JOBS: JobSource[] = [
   // job-03
   {
     slug: "ge-washer-leaking-door-seal",
+    town: "Owings Mills, MD",
     title: "GE Front-Load Washer Leaking From the Door Seal",
     appliance: "washer",
     brand: "ge",
@@ -93,6 +96,7 @@ const JOBS: JobSource[] = [
   // job-04
   {
     slug: "whirlpool-dryer-bypassed-thermal-cutoff",
+    town: "Reisterstown, MD",
     title: "Whirlpool Dryer Not Heating, Safety Cutoff Bypassed",
     appliance: "dryer",
     brand: "whirlpool",
@@ -118,6 +122,7 @@ const JOBS: JobSource[] = [
   // job-02
   {
     slug: "samsung-washer-not-draining-5e-error",
+    town: "Parkville, MD",
     title: "Samsung Front-Load Washer Not Draining Fully",
     appliance: "washer",
     brand: "samsung",
@@ -143,6 +148,7 @@ const JOBS: JobSource[] = [
   // job-06
   {
     slug: "sub-zero-refrigerator-evaporator-leak",
+    town: "Towson, MD",
     title: "Sub-Zero Refrigerator Not Cooling, Evaporator Replaced",
     appliance: "refrigerator",
     brand: "sub-zero",
@@ -172,6 +178,7 @@ const JOBS: JobSource[] = [
   // job-10
   {
     slug: "ge-refrigerator-condenser-fan-motor",
+    town: "Westminster, MD",
     title: "GE Refrigerator Getting Warm, Condenser Fan Replaced",
     appliance: "refrigerator",
     brand: "ge",
@@ -196,6 +203,7 @@ const JOBS: JobSource[] = [
   // job-14
   {
     slug: "lg-gas-dryer-lint-cleaning",
+    town: "Severna Park, MD",
     title: "LG Gas Dryer Cleaning: Lint Removed From Burner",
     appliance: "dryer",
     brand: "lg",
@@ -221,6 +229,7 @@ const JOBS: JobSource[] = [
   // job-09
   {
     slug: "garbage-disposal-not-spinning",
+    town: "Cockeysville, MD",
     title: "Garbage Disposal Making Noise but Not Grinding",
     appliance: "disposal",
     model: "Under-sink garbage disposal",
@@ -246,6 +255,7 @@ const JOBS: JobSource[] = [
   // job-20
   {
     slug: "whirlpool-dishwasher-not-drying",
+    town: "Owings Mills, MD",
     title: "Whirlpool Dishwasher Not Drying Dishes",
     appliance: "dishwasher",
     brand: "whirlpool",
@@ -270,6 +280,7 @@ const JOBS: JobSource[] = [
   // job-07
   {
     slug: "ge-monogram-refrigerator-not-cooling",
+    town: "Towson, MD",
     title: "GE Monogram Refrigerator Struggling to Stay Cold",
     appliance: "refrigerator",
     brand: "ge",
@@ -295,6 +306,7 @@ const JOBS: JobSource[] = [
   // job-33
   {
     slug: "samsung-range-glass-cooktop",
+    town: "Parkville, MD",
     title: "Samsung Electric Range Cracked Glass Top Replaced",
     appliance: "range",
     brand: "samsung",
@@ -319,6 +331,7 @@ const JOBS: JobSource[] = [
   // job-19
   {
     slug: "lg-dishwasher-circulation-pump",
+    town: "Westminster, MD",
     title: "LG Dishwasher Not Washing, Circulation Pump Replaced",
     appliance: "dishwasher",
     brand: "lg",
@@ -342,6 +355,7 @@ const JOBS: JobSource[] = [
   // job-18
   {
     slug: "maytag-oven-bake-element",
+    town: "Pikesville, MD",
     title: "Maytag Electric Oven Bake Element Replacement",
     appliance: "oven",
     brand: "maytag",
@@ -368,6 +382,7 @@ const JOBS: JobSource[] = [
   // job-28
   {
     slug: "lg-washer-drain-pump",
+    town: "Owings Mills, MD",
     title: "LG Front-Load Washer Not Draining, Pump Replaced",
     appliance: "washer",
     brand: "lg",
@@ -392,6 +407,7 @@ const JOBS: JobSource[] = [
   // job-08
   {
     slug: "viking-refrigerator-not-cooling",
+    town: "Severna Park, MD",
     title: "Viking French-Door Refrigerator Stopped Cooling",
     appliance: "refrigerator",
     brand: "viking",
@@ -418,6 +434,7 @@ const JOBS: JobSource[] = [
   // job-13
   {
     slug: "whirlpool-dryer-heating-element",
+    town: "Towson, MD",
     title: "Whirlpool Dryer Not Heating, Element Replaced",
     appliance: "dryer",
     brand: "whirlpool",
@@ -442,6 +459,7 @@ const JOBS: JobSource[] = [
   // job-16
   {
     slug: "ge-range-surface-element",
+    town: "White Marsh, MD",
     title: "GE Electric Range Glass-Top Burner Replacement",
     appliance: "range",
     brand: "ge",
@@ -466,6 +484,7 @@ const JOBS: JobSource[] = [
   // job-22
   {
     slug: "maytag-ice-maker-freezing-up",
+    town: "Westminster, MD",
     title: "Maytag Refrigerator Ice Maker Freezing Up",
     appliance: "icemaker",
     brand: "maytag",
@@ -492,6 +511,7 @@ const JOBS: JobSource[] = [
   // job-34
   {
     slug: "samsung-flexwash-drain-filter-clog",
+    town: "Parkville, MD",
     title: "Samsung FlexWash Washer Drain Filter Clogged",
     appliance: "washer",
     brand: "samsung",
@@ -517,6 +537,7 @@ const JOBS: JobSource[] = [
   // job-27
   {
     slug: "lg-refrigerator-evaporator-fan-motor",
+    town: "Owings Mills, MD",
     title: "LG Side-by-Side Refrigerator Stopped Cooling",
     appliance: "refrigerator",
     brand: "lg",
@@ -541,6 +562,7 @@ const JOBS: JobSource[] = [
   // job-15
   {
     slug: "samsung-ice-maker-not-working",
+    town: "Reisterstown, MD",
     title: "Samsung Refrigerator Ice Maker Not Working",
     appliance: "icemaker",
     brand: "samsung",
@@ -564,6 +586,7 @@ const JOBS: JobSource[] = [
   // job-25
   {
     slug: "induction-range-temperature-sensor",
+    town: "Towson, MD",
     title: "Induction Range Oven Temperature Sensor Replacement",
     appliance: "range",
     model: "Induction range",
@@ -587,6 +610,7 @@ const JOBS: JobSource[] = [
   // job-17
   {
     slug: "ge-refrigerator-defrost-evaporator-fan",
+    town: "Westminster, MD",
     title: "GE Top-Freezer Refrigerator Defrost Repair",
     appliance: "refrigerator",
     brand: "ge",
@@ -611,6 +635,7 @@ const JOBS: JobSource[] = [
   // job-29
   {
     slug: "lg-washer-drain-filter-clog",
+    town: "Cockeysville, MD",
     title: "LG Front-Load Washer Drain Filter Blockage",
     appliance: "washer",
     brand: "lg",
@@ -635,6 +660,7 @@ const JOBS: JobSource[] = [
   // job-30
   {
     slug: "electrolux-washer-not-spinning",
+    town: "Pikesville, MD",
     title: "Electrolux Front-Load Washer Not Spinning, Belt Replaced",
     appliance: "washer",
     brand: "electrolux",
@@ -658,6 +684,7 @@ const JOBS: JobSource[] = [
   // job-26
   {
     slug: "dryer-lint-buildup-cleaning",
+    town: "Severna Park, MD",
     title: "Dryer Lint Buildup Cleaned From Inside the Cabinet",
     appliance: "dryer",
     model: "Clothes dryer",

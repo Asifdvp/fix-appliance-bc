@@ -8,6 +8,15 @@ const AREA_ANSWER =
 const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
 const SAME_DAY_ANSWER = `Same-day appointments are available when our schedule allows. Call ${CONTACT.phone} to check today’s availability. Some repairs need replacement parts to be ordered, which can add a return visit.`;
 
+/** Home page only: the local question people search, ahead of the shared FAQ. */
+export const HOME_FAQS: FaqItem[] = [
+  {
+    question: "Where can I find appliance repair near me in Baltimore County?",
+    answer:
+      "We provide appliance repair in Baltimore County and nearby parts of Carroll, Harford, Howard and Anne Arundel counties, from our base in Reisterstown. Towns we serve include Owings Mills, Pikesville, Towson, Westminster, Cockeysville, Parkville, White Marsh and Severna Park. Book online any time or call us to check today’s availability.",
+  },
+];
+
 export const FAQS: FaqItem[] = [
   {
     question: "Which appliances do you repair?",
@@ -46,7 +55,7 @@ export const BRAND_FAQS: FaqItem[] = [
   {
     question: "What replacement parts do you use?",
     answer:
-      "We use suitable replacement parts for your model and explain the options, including manufacturer parts when they are available, before any work begins.",
+      "We use only genuine OEM parts from your appliance’s manufacturer, never aftermarket parts. We confirm the right part for your model before any work begins.",
   },
   {
     question: "My appliance is still under the manufacturer’s warranty. Can you fix it?",
@@ -89,8 +98,7 @@ export const SERVICE_AREA_FAQS: FaqItem[] = [
   },
   {
     question: "Do you offer same-day appointments?",
-    answer:
-      "Same-day appointments are available when our schedule allows. Otherwise we book the next available appointment, 7 days a week, 8:00 AM – 8:00 PM.",
+    answer: `Same-day appointments are available when our schedule allows. Otherwise we book the next available appointment, 7 days a week (${HOURS.long}).`,
   },
   {
     question: "What does a service visit cost?",

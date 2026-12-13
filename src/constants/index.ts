@@ -7,8 +7,14 @@ export const SITE_REGION = "Baltimore County";
 export const SITE_DESCRIPTION =
   "Locally owned appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Honest diagnosis, upfront quotes and same-day appointments when available.";
 
-/** TODO(BACKLOG): production domain — used later for canonical URLs, sitemap and JSON-LD. */
-export const SITE_URL = "http://localhost:3000";
+/**
+ * Production origin for canonical URLs, the sitemap, Open Graph and JSON-LD (no trailing slash).
+ * `NEXT_PUBLIC_SITE_URL` overrides it for a staging host; it is read at build time.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fixappliancebc.com").replace(/\/+$/, "");
+
+/** Absolute URL for a site path, e.g. `absoluteUrl("/services/washer")`. */
+export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 export const CONTACT = {
   phone: "(443) 707-6173",
@@ -19,9 +25,10 @@ export const CONTACT = {
   townLong: "Reisterstown, Maryland",
 } as const;
 
+/** Business hours, confirmed by the owner (2026-12-12) and matching the Google Business Profile. */
 export const HOURS = {
-  short: "Mon – Sun: 8AM – 8PM",
-  long: "Mon – Sun: 8:00 AM – 8:00 PM",
+  short: "Mon–Sat 7AM–9PM · Sun 8AM–8PM",
+  long: "Mon – Sat: 7:00 AM – 9:00 PM, Sun: 8:00 AM – 8:00 PM",
 } as const;
 
 /** Top bar (short) and service-area heading (full county list). */
@@ -37,11 +44,20 @@ export const SERVICE_COUNTIES = [
   "Anne Arundel County",
 ] as const;
 
-/** One warranty statement for the whole site (client email, 2026-10-30). */
+/**
+ * One warranty statement for the whole site (owner, 2026-12-12): 180 days standard, 1 year on selected repairs.
+ */
 export const WARRANTY = {
-  title: "90-Day to 1-Year Warranty",
+  title: "180-Day & 1-Year Warranty",
+  short: "180 days standard, 1 year on selected repairs",
   terms:
-    "Our warranty ranges from 90 days to 1 year, depending on the type of repair and the appliance brand. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+    "Our standard warranty is 180 days, and selected repairs come with a 1-year warranty. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+} as const;
+
+/** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket. */
+export const PARTS = {
+  title: "Genuine OEM Parts",
+  terms: "We use only genuine OEM parts from the appliance manufacturer. We never use aftermarket parts.",
 } as const;
 
 /** Service call / diagnostic fee — fully applied toward the repair when the customer approves it. */
@@ -57,7 +73,8 @@ export const GAS_LEAK_NOTICE =
 /** Google Business Profile figures, confirmed by the client (2026-10-30). */
 export const RATING = {
   value: "5.0",
-  count: "167",
+  // Google Business Profile, checked 2026-12-13. Update when it changes.
+  count: "186",
   source: "Google Reviews",
 } as const;
 
@@ -77,6 +94,7 @@ export const ROUTES = {
   privacy: "/privacy-policy",
   terms: "/terms-of-service",
   area: "/service-area",
+  town: (slug: string) => `/service-area/${slug}`,
 } as const;
 
 export const BOOK_HREF = "#book";
@@ -97,10 +115,22 @@ export const MOBILE_NAV_LINKS: NavLink[] = [
 ];
 
 /** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
-export const REVIEWS_HREF = "";
+export const REVIEWS_HREF = "https://maps.google.com/maps?cid=10201028121961268188";
 
-/** TODO(BACKLOG): Google Business Profile link. Until it is set, map links open a Google Maps search for the business. */
-export const GOOGLE_PROFILE_HREF = "";
+/** Google Business Profile on Google Maps (CID from the verified profile, 2026-12-12). */
+export const GOOGLE_PROFILE_HREF = "https://maps.google.com/maps?cid=10201028121961268188";
+
+/**
+ * Official profiles of the business, used as `sameAs` in the LocalBusiness JSON-LD.
+ * Taken from the Google Business Profile links (2026-12-12). Add Yelp / BBB once their exact URLs are confirmed.
+ */
+export const SAME_AS = [
+  GOOGLE_PROFILE_HREF,
+  "https://www.facebook.com/FixApplianceBaltimoreCounty",
+  "https://www.instagram.com/fix_appliance",
+  "https://www.youtube.com/@fixappliancebaltimorecounty",
+  "https://www.tiktok.com/@fixappliancebc",
+] as const;
 export const MAPS_HREF =
   GOOGLE_PROFILE_HREF ||
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE_NAME}, ${CONTACT.town}`)}`;

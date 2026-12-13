@@ -1,24 +1,38 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { BRANDS } from "@/content/brands";
+import { BRAND_PROFILES, BRANDS } from "@/content/brands";
 import { TextLink } from "@/shared/ui";
 import type { Brand } from "@/types";
 
 function LogoRow({ brands, hidden = false }: { brands: Brand[]; hidden?: boolean }) {
   return (
     <ul className="flex shrink-0 items-center gap-10 pr-10 lg:gap-16 lg:pr-16" aria-hidden={hidden || undefined}>
-      {brands.map((brand) => (
-        <li key={brand.name} className="shrink-0">
+      {brands.map((brand) => {
+        const image = (
           <Image
             src={brand.logo}
             alt={hidden ? "" : `${brand.name} appliance repair`}
             width={brand.width}
             height={brand.height}
             style={{ height: brand.displayHeight, width: "auto" }}
-            className="max-w-30 object-contain opacity-85 lg:max-w-none"
+            className="max-w-30 object-contain opacity-85 transition-opacity duration-180 hover:opacity-100 lg:max-w-none"
           />
-        </li>
-      ))}
+        );
+        // Wolf shares the Sub-Zero & Wolf page.
+        const profile = BRAND_PROFILES.find((p) => p.name.split(" & ").includes(brand.name));
+        return (
+          <li key={brand.name} className="shrink-0">
+            {profile && !hidden ? (
+              <Link href={ROUTES.brand(profile.slug)} className="flex min-h-11 items-center">
+                {image}
+              </Link>
+            ) : (
+              <span className="flex min-h-11 items-center">{image}</span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

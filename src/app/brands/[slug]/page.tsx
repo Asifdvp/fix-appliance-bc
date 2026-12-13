@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BOOK_HREF, CONTACT, ROUTES, WARRANTY } from "@/constants";
+import { BOOK_HREF, CONTACT, PARTS, ROUTES, WARRANTY } from "@/constants";
 import { BRAND_PROFILES, getBrand, getBrandJobs } from "@/content/brands";
+import BrandAbout from "@/sections/brand/BrandAbout";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
 import BrandProblems from "@/sections/brand/BrandProblems";
@@ -9,6 +10,7 @@ import OtherBrands from "@/sections/brand/OtherBrands";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { PhoneIcon } from "@/shared/icons";
+import { pageMetadata } from "@/shared/lib/seo";
 
 type BrandPageProps = { params: Promise<{ slug: string }> };
 
@@ -18,19 +20,22 @@ export function generateStaticParams() {
   return BRAND_PROFILES.map(({ slug }) => ({ slug }));
 }
 
-// TODO(BACKLOG): canonical URL, OpenGraph and JSON-LD once the domain is known.
 export async function generateMetadata({ params }: BrandPageProps): Promise<Metadata> {
   const brand = getBrand((await params).slug);
   if (!brand) return {};
-  return {
-    title: `${brand.name} Appliance Repair in Baltimore County`,
-    description: `${brand.name} appliance repair in Reisterstown, Owings Mills and nearby Maryland communities. Same-day appointments when available and a clear quote before any work begins.`,
-  };
+  return pageMetadata({
+    title: brand.seoTitle ?? `${brand.name} Appliance Repair in Baltimore County`,
+    description: brand.description,
+    path: ROUTES.brand(brand.slug),
+  });
 }
 
 export default async function BrandPage({ params }: BrandPageProps) {
   const brand = getBrand((await params).slug);
   if (!brand) notFound();
+  const jobs = getBrandJobs(brand.slug);
+  // A real job photo of this brand when there is one; the stock hero otherwise.
+  const cover = jobs[0];
 
   return (
     <>
@@ -40,14 +45,9 @@ export default async function BrandPage({ params }: BrandPageProps) {
         size="base"
         title={`${brand.name} Repair in Baltimore County`}
         lead={brand.lead}
-        trust={[
-          `Experienced With ${brand.name}`,
-          "Suitable Replacement Parts",
-          "Upfront Written Quote",
-          WARRANTY.title,
-        ]}
-        image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance repair in progress on a front-load washer"
+        trust={[`Experienced With ${brand.name}`, PARTS.title, "Upfront Written Quote", WARRANTY.title]}
+        image={cover?.cover ?? "/images/photos/hero-technician-washer.jpg"}
+        imageAlt={cover ? `${cover.title} in ${cover.town}` : "Appliance repair in progress on a front-load washer"}
         actions={
           <div className="flex gap-2.5 sm:hidden">
             <a
@@ -68,8 +68,9 @@ export default async function BrandPage({ params }: BrandPageProps) {
         }
       />
       <BrandAppliances brand={brand} />
+      <BrandAbout brand={brand} />
       <BrandProblems brand={brand} />
-      <BrandJobs brand={brand} jobs={getBrandJobs(brand.slug)} />
+      <BrandJobs brand={brand} jobs={jobs} />
       <OtherBrands current={brand.slug} />
       <RevealOnScroll />
     </>

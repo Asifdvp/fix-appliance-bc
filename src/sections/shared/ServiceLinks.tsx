@@ -1,28 +1,21 @@
 import Link from "next/link";
 import { ROUTES } from "@/constants";
-import { SERVICE_AREA_PAGE } from "@/content/service-area";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon } from "@/shared/icons";
 import { Section, SectionHeader } from "@/shared/ui";
 
-const COPY = SERVICE_AREA_PAGE.services;
+type ServiceLinksProps = { id: string; eyebrow: string; title: string; description: string };
 
-/** "Available in every town": a link to each service page. List on phones, 2 columns from `sm`, 3 from `lg`. */
-export default function AreaServices() {
+/** A link to each service page (Service Area, town pages). List on phones, 2 columns from `sm`, 3 from `lg`. */
+export function ServiceLinks({ id, eyebrow, title, description }: ServiceLinksProps) {
   return (
     <Section
-      aria-labelledby="area-services-title"
+      aria-labelledby={id}
       padding="py-12 lg:py-16"
       containerClassName="flex flex-col gap-5 lg:gap-8"
       data-reveal
     >
-      <SectionHeader
-        id="area-services-title"
-        eyebrow={COPY.eyebrow}
-        title={COPY.title}
-        description={COPY.description}
-        className="lg:max-w-160"
-      />
+      <SectionHeader id={id} eyebrow={eyebrow} title={title} description={description} className="lg:max-w-160" />
       <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
         {SERVICES.map(({ slug, repairLabel }) => (
           <li key={slug}>

@@ -47,6 +47,18 @@ export type BrandProfile = {
   /** Service slugs this brand page links to, in display order */
   appliances: string[];
   lead: string;
+  /** Unique copy for the brand page (spec 021): what the brand is and what we have seen on real jobs. */
+  about: string;
+  /** Problems typical of this brand, in our words. */
+  issues: { title: string; text: string }[];
+  /** Extra paragraphs under the problems: models, repair or replace, what to check (optional). */
+  more?: string[];
+  /** Meta description, 110–158 characters. */
+  description: string;
+  /** Title when the default "{name} Appliance Repair in Baltimore County" does not fit the brand. */
+  seoTitle?: string;
+  /** Per-appliance brand name on a combined page, e.g. Wolf for ranges on "Sub-Zero & Wolf". */
+  applianceBrand?: Partial<Record<string, string>>;
   logo?: Brand;
 };
 
@@ -117,8 +129,10 @@ export type JobFilter = { id: string; label: string; appliances: string[] };
 
 export type Review = {
   quote: string;
+  /** The name as shown on Google. */
   author: string;
-  town: string;
+  /** Where the review was left, e.g. "Google review" (Google does not show the reviewer's town). */
+  source: string;
 };
 
 export type Tone = "blue" | "amber" | "green";
@@ -171,6 +185,19 @@ export type ServiceTown = {
   home?: true;
 };
 
+/** A town with its own page under /service-area (spec 020). */
+export type TownPage = {
+  slug: string;
+  /** Matches `ServiceTown.name`. */
+  town: string;
+  /** Hero lead: names the real jobs done in this town. */
+  lead: string;
+  /** Meta description, 110–158 characters. */
+  description: string;
+  /** Long-form copy from the real jobs in this town (spec 020, expanded 2026-12-13). */
+  sections: ServiceGuideSection[];
+};
+
 export type ServiceProblem = { title: string; description: string };
 
 export type ServiceDetail = {
@@ -180,15 +207,19 @@ export type ServiceDetail = {
   intro: [string, string];
   types: string[];
   problems: ServiceProblem[];
-  guides: Post[];
   faqs: FaqItem[];
 };
+
+/** One block of long-form copy on a service page (`src/content/service-guides.ts`). */
+export type ServiceGuideSection = { heading: string; paragraphs: string[]; list?: string[] };
 
 export type BlogAuthor = Technician;
 
 /** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
 export type BlogPost = Post & {
   appliance: { slug: string; name: string };
+  /** Shorter search title when the headline runs past ~60 characters. */
+  seoTitle?: string;
   author: BlogAuthor;
 };
 

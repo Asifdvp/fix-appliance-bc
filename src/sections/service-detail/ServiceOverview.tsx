@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT, ROUTES } from "@/constants";
+import { BRAND_PROFILES } from "@/content/brands";
 import { ArrowRightIcon, PhoneIcon } from "@/shared/icons";
 import { Eyebrow, buttonClasses } from "@/shared/ui";
 import type { Service, ServiceDetail } from "@/types";
@@ -15,6 +16,9 @@ type ServiceOverviewProps = { service: Service; detail: ServiceDetail };
 
 /** "About the service": copy, types we service, product panel and primary actions. */
 export default function ServiceOverview({ service, detail }: ServiceOverviewProps) {
+  // Brand pages that cover this appliance: links that tie the service to "brand + appliance" searches.
+  const brands = BRAND_PROFILES.filter((brand) => brand.appliances.includes(service.slug));
+
   return (
     <section
       id="about"
@@ -53,6 +57,25 @@ export default function ServiceOverview({ service, detail }: ServiceOverviewProp
               ))}
             </ul>
           </div>
+          {brands.length > 0 && (
+            <div className="flex flex-col gap-2.5 pt-1.5">
+              <p id="service-brands" className="text-[13px] font-extrabold tracking-[0.6px] text-ink-500 uppercase">
+                Brands we repair
+              </p>
+              <ul aria-labelledby="service-brands" className="flex flex-wrap gap-2">
+                {brands.map((brand) => (
+                  <li key={brand.slug}>
+                    <Link
+                      href={ROUTES.brand(brand.slug)}
+                      className="inline-flex min-h-11 items-center rounded-full bg-surface-muted px-3.5 text-sm font-semibold text-ink-700 hover:text-brand-hover lg:min-h-9"
+                    >
+                      {brand.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="order-last flex gap-3 pt-2.5 max-lg:hidden">
             <Actions />
           </div>

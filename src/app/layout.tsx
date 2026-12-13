@@ -6,6 +6,8 @@ import { BookingProvider } from "@/shared/components/booking/BookingProvider";
 import { ActionBar, WhatsAppButton } from "@/shared/components/QuickActions";
 import { SiteFooter } from "@/shared/components/SiteFooter";
 import { SiteHeader } from "@/shared/components/SiteHeader";
+import { JsonLd } from "@/shared/components/JsonLd";
+import { businessJsonLd, OG_IMAGE } from "@/shared/lib/seo";
 
 /**
  * Plus Jakarta Sans (variable, latin subset) is self-hosted: next/font/google breaks in Turbopack dev for this
@@ -22,10 +24,13 @@ const jakarta = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: `%s | ${SITE_NAME}`,
+    // Short brand suffix keeps page titles under ~60 characters; the region is in each page's own title.
+    template: `%s | Fix Appliance`,
     default: `${SITE_NAME} — Appliance Repair in Baltimore County, MD`,
   },
   description: SITE_DESCRIPTION,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -38,6 +43,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-US" className={jakarta.variable}>
       {/* Bottom padding keeps the footer clear of the fixed mobile action bar. */}
       <body className="flex min-h-dvh min-w-80 flex-col pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0 touch-tablet:pb-[calc(76px+env(safe-area-inset-bottom))]">
+        <JsonLd data={businessJsonLd()} />
         <BookingProvider>
           <a
             href="#main"

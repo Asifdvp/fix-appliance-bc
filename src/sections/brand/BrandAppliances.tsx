@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants";
 import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
+import { brandLabel } from "@/content/brands";
 import { SERVICES } from "@/content/services";
 import { ArrowRightIcon } from "@/shared/icons";
 import { Section, SectionHeader } from "@/shared/ui";
@@ -45,7 +46,7 @@ export default function BrandAppliances({ brand }: { brand: BrandProfile }) {
                 </span>
                 <span className="flex flex-1 flex-col gap-0.75 lg:gap-2.5">
                   <span className="text-base font-extrabold lg:text-lg lg:leading-6">
-                    {brand.name} {app.label}
+                    {brandLabel(brand, slug)} {app.label}
                   </span>
                   <span className="text-[13px] leading-4.5 text-ink-500">
                     <b className="font-bold text-ink-700 lg:font-normal lg:text-ink-500">{app.issue}:</b>{" "}

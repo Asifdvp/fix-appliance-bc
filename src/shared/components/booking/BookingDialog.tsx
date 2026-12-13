@@ -12,7 +12,7 @@ import type { BookingPrefill } from "./BookingProvider";
 import { submitBooking } from "./submitBooking";
 
 const APPLIANCES = [...SERVICES.map((s) => s.bookingLabel), "Other"];
-const TIMES = ["As soon as possible", "Morning (8 AM – 12 PM)", "Afternoon (12 – 4 PM)", "Evening (4 – 8 PM)"];
+const TIMES = ["As soon as possible", "Morning (before 12 PM)", "Afternoon (12 – 4 PM)", "Evening (after 4 PM)"];
 const PROMISES = [
   "Clear quote before any work begins",
   FEE_POLICY,

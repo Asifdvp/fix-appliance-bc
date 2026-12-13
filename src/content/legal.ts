@@ -107,7 +107,7 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: "Parts",
       paragraphs: [
-        "We use suitable replacement parts for your model and explain the options, including manufacturer parts when they are available, before the repair. Parts that have to be ordered may require a second visit.",
+        "We use only genuine OEM parts from the appliance manufacturer and never aftermarket parts. We confirm the right part for your model before the repair. Parts that have to be ordered may require a second visit.",
       ],
     },
     {

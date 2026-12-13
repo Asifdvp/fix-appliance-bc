@@ -4,15 +4,19 @@ import { BRAND_FAQS } from "@/content/faq";
 import BrandGrid from "@/sections/brands/BrandGrid";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
+import { GuideSections } from "@/sections/shared/GuideSections";
+import { BRANDS_GUIDE } from "@/content/hub-guides";
 import { PageHero } from "@/shared/components/PageHero";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
+import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and JSON-LD once the domain is known.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Appliance Brands We Repair in Baltimore County",
   description:
-    "Sub-Zero, Thermador, Bosch, Wolf, Viking, Miele, Whirlpool, Samsung, LG, GE and more. Experienced, EPA 608 certified local repair with upfront quotes across central Maryland.",
-};
+    "Samsung, LG, Whirlpool, GE, Maytag, Bosch, Sub-Zero, Viking and more. EPA 608 certified local repair with upfront quotes across Baltimore County, MD.",
+  path: ROUTES.brands,
+});
 
 export default function BrandsPage() {
   return (
@@ -28,6 +32,7 @@ export default function BrandsPage() {
         imageAlt="Front-load washer being repaired in a home"
       />
       <BrandGrid />
+      <GuideSections sections={BRANDS_GUIDE} label="About the brands we repair" />
       <CtaBanner
         id="brand-cta-title"
         title="Don’t See Your Brand?"
