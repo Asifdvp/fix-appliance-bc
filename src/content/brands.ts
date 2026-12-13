@@ -1,14 +1,27 @@
 import type { Brand, BrandProfile } from "@/types";
 import { JOB_LOG } from "./jobs";
 
-/** Manufacturer marks — never recolour (design system: assets/Brands). */
+/**
+ * Manufacturer marks — never recolour (design system: assets/Brands). The six PNGs came with the design; the nine
+ * WebPs are the same grey set from the Margus Appliance project (2026-12-13). InSinkErator has no mark yet.
+ * Order = brand strip order: everyday brands first, then built-in.
+ */
 export const BRANDS: Brand[] = [
-  { name: "GE", logo: "/images/brands/ge.png", width: 44, height: 42, displayHeight: 28 },
-  { name: "Bosch", logo: "/images/brands/bosch.png", width: 152, height: 34, displayHeight: 22 },
-  { name: "Electrolux", logo: "/images/brands/electrolux.png", width: 175, height: 40, displayHeight: 22 },
-  { name: "Amana", logo: "/images/brands/amana.png", width: 165, height: 21, displayHeight: 16 },
+  { name: "Samsung", logo: "/images/brands/samsung.webp", width: 119, height: 40, displayHeight: 24 },
+  { name: "LG", logo: "/images/brands/lg.webp", width: 88, height: 42, displayHeight: 26 },
   { name: "Whirlpool", logo: "/images/brands/whirlpool.png", width: 121, height: 40, displayHeight: 26 },
+  { name: "GE", logo: "/images/brands/ge.png", width: 44, height: 42, displayHeight: 28 },
+  { name: "Maytag", logo: "/images/brands/maytag.webp", width: 189, height: 34, displayHeight: 20 },
+  { name: "Bosch", logo: "/images/brands/bosch.png", width: 152, height: 34, displayHeight: 22 },
+  { name: "KitchenAid", logo: "/images/brands/kitchenaid.webp", width: 318, height: 32, displayHeight: 16 },
+  { name: "Frigidaire", logo: "/images/brands/frigidaire.webp", width: 231, height: 27, displayHeight: 15 },
+  { name: "Electrolux", logo: "/images/brands/electrolux.png", width: 175, height: 40, displayHeight: 22 },
+  { name: "Kenmore", logo: "/images/brands/kenmore.webp", width: 194, height: 40, displayHeight: 22 },
+  { name: "Amana", logo: "/images/brands/amana.png", width: 165, height: 21, displayHeight: 16 },
   { name: "Sub-Zero", logo: "/images/brands/sub-zero.png", width: 188, height: 40, displayHeight: 20 },
+  { name: "Wolf", logo: "/images/brands/wolf.webp", width: 131, height: 38, displayHeight: 22 },
+  { name: "Thermador", logo: "/images/brands/thermador.webp", width: 243, height: 36, displayHeight: 18 },
+  { name: "Viking", logo: "/images/brands/viking.webp", width: 127, height: 40, displayHeight: 26 },
 ];
 
 const logo = (name: string) => BRANDS.find((b) => b.name === name);

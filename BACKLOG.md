@@ -6,7 +6,8 @@
 - [x] Sahib (2026-12-13): xidmət zonası yalnız saytdakı şəhərlərdir — yeni şəhər əlavə olunmur
 - [x] Şəhər səhifələri (spec 020): Towson, Westminster, Owings Mills, Parkville, Severna Park (≥3 real iş + ≥50 axtarış/ay)
 - [x] Sahib (2026-12-13): bütün brendlər + Kenmore təmir olunur, Miele yox; disposal hər brend. Miele silindi (redirect), Kenmore səhifəsi açıldı
-- [ ] Sahibdən: Samsung, LG, Maytag və s. üçün loqo faylları (indi yalnız 6 loqo var)
+- [x] Brend loqoları (2026-12-13): 9 loqo Margus layihəsindən (eyni boz dəst) — Samsung, LG, Maytag, Kenmore, KitchenAid, Frigidaire, Thermador, Viking, Wolf; zolaq 15 loqo, hər loqo brend səhifəsinə link
+- [ ] InSinkErator loqosu (yoxdur; kartda ad yazılır)
 - [x] Bələdçi 1: /blog/garbage-disposal-not-working (köhnə disposal-humming şablonu → redirect). Bələdçi 2: dishwasher-not-draining; bələdçi 3: refrigerator-not-cooling. bələdçi 4: washer-not-draining; bələdçi 5: dryer-not-heating. bələdçi 6: washer-not-spinning; bələdçi 7: ice-maker-not-working; sonra oven-not-heating, dryer-vent-cleaning, repair-or-replace (köhnə şablon URL-lər redirect). Bloqda 11 yazılmış məqalə var, şablon qalmayıb
 - [x] Dizaynın nümunə rəyləri silindi (real deyildi); rəylər bölməsi Google reytinqi + profil linki göstərir. Reytinq sayı 186 (2026-12-13)
 - [x] 6 real Google rəyi saytda (GBP-dən hərfi-hərfinə, Google-dakı ad, 2026-12-13); yeni rəylər üçün `src/content/reviews.ts`
