@@ -46,10 +46,10 @@ export default function About() {
             More Than Repairs. <br className="hidden lg:block" />A Local Company You Can Trust.
           </h2>
           <p className="text-[15px] leading-5.75 text-ink-600 lg:text-sm lg:leading-5.5">
-            At Fix Appliance Baltimore County, we are a locally owned appliance repair business serving Reisterstown,
-            Owings Mills and nearby Maryland communities. We take personal responsibility for a careful diagnosis, a
-            clear quote before any work begins and professional workmanship, and we treat every customer like a
-            neighbor.
+            At Fix Appliance Baltimore County, we are a locally owned appliance repair service based in Reisterstown. We
+            handle appliance repair in Reisterstown, Owings Mills, Towson and nearby Maryland communities. We take
+            personal responsibility for a careful diagnosis, a clear quote before any work begins and professional
+            workmanship, and we treat every customer like a neighbor.
           </p>
         </div>
 

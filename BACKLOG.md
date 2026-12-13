@@ -20,7 +20,8 @@
 - [x] Sahib (2026-12-12): zəmanət 180 gün standart, seçilmiş təmirlərdə 1 il (90 gün yalnız istehsalçı məhdudiyyətində, əvvəlcədən danışılır); yalnız original OEM hissələr — saytda tətbiq edildi (`WARRANTY`, `PARTS`). GBP-ni sahib özü yeniləyir
 - [x] Sahib (2026-12-12): iş saatları B.e.–Şənbə 7:00–21:00, Bazar 8:00–20:00 (GBP ilə eyni) — `HOURS` və JSON-LD yeniləndi
 - [x] Küçə ünvanı: GBP-yə toxunmuruq (2026-12-13); saytda yalnız şəhər/ZIP
-- [ ] Ana səhifə: eyni açar söz yoxlaması (appliance repair baltimore county / near me, hər biri 320/ay)
+- [x] Ana səhifə (2026-12-13): H1 "Reliable Appliance Repair in Baltimore County", 8/8 açar söz, 1260 söz; xidmət kartlarının başlığı xidmət səhifəsinə link
+- [ ] Sahibdən təsdiq: hero-dakı "Licensed & Insured" (dizayndan gəlir; lisenziya/sığorta varsa saxlanır, yoxsa silinməlidir)
 - [x] 27 işin şəhərləri sahibdən gəldi (2026-12-13)
 - [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi

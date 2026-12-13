@@ -8,6 +8,15 @@ const AREA_ANSWER =
 const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
 const SAME_DAY_ANSWER = `Same-day appointments are available when our schedule allows. Call ${CONTACT.phone} to check today’s availability. Some repairs need replacement parts to be ordered, which can add a return visit.`;
 
+/** Home page only: the local question people search, ahead of the shared FAQ. */
+export const HOME_FAQS: FaqItem[] = [
+  {
+    question: "Where can I find appliance repair near me in Baltimore County?",
+    answer:
+      "We provide appliance repair in Baltimore County and nearby parts of Carroll, Harford, Howard and Anne Arundel counties, from our base in Reisterstown. Towns we serve include Owings Mills, Pikesville, Towson, Westminster, Cockeysville, Parkville, White Marsh and Severna Park. Book online any time or call us to check today’s availability.",
+  },
+];
+
 export const FAQS: FaqItem[] = [
   {
     question: "Which appliances do you repair?",

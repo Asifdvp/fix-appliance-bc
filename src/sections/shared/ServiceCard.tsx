@@ -29,7 +29,20 @@ export function ServiceCard({ service, action }: ServiceCardProps) {
         />
       </div>
       <div className="flex flex-col gap-1 lg:contents">
-        <h3 className="text-[19px] font-extrabold text-ink lg:text-lg lg:leading-6">{service.name}</h3>
+        <h3 className="text-[19px] font-extrabold text-ink lg:text-lg lg:leading-6">
+          {action === "book" ? (
+            // Booking stays the card's main action; the title links to the service page (internal link from Home).
+            // The ::after pad gives a 44px touch target without changing the layout.
+            <Link
+              href={ROUTES.service(service.slug)}
+              className="relative text-ink after:absolute after:inset-x-0 after:-inset-y-2.5 hover:text-brand-hover lg:after:-inset-y-1"
+            >
+              {service.name}
+            </Link>
+          ) : (
+            service.name
+          )}
+        </h3>
         <p className="text-sm text-ink-500 lg:text-[13px] lg:leading-4.5">{service.models}</p>
       </div>
       <ul className="flex flex-wrap gap-1.5" aria-label={`Common ${service.name.toLowerCase()} problems`}>

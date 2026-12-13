@@ -28,8 +28,8 @@ export default function Hero() {
             className="text-[32px] leading-9.25 font-extrabold tracking-[-1px] text-ink sm:text-[38px] sm:leading-11 lg:text-[44px] lg:leading-12.5 lg:tracking-[-1.2px]"
           >
             Reliable Appliance <br className="hidden sm:block" />
-            Repair. Right Here in <br className="hidden sm:block" />
-            Your Area.
+            Repair in Baltimore <br className="hidden sm:block" />
+            County.
           </h1>
 
           <div className="flex max-w-130 flex-col gap-1.5 text-base leading-6.5 lg:gap-0">
