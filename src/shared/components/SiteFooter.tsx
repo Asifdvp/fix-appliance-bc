@@ -78,7 +78,7 @@ export function SiteFooter() {
             <a href={CONTACT.phoneHref} className="text-[15px] font-bold text-white hover:text-brand lg:text-sm">
               {CONTACT.phone}
             </a>
-            <p className="text-[13px]">{CONTACT.town}</p>
+            <address className="text-[13px] not-italic">{CONTACT.address}</address>
             <p className="text-[13px]">{HOURS.long}</p>
             <p className="text-[13px]">{WARRANTY.title}</p>
             <a

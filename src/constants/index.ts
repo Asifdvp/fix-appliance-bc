@@ -23,6 +23,11 @@ export const CONTACT = {
   // TODO(BACKLOG): add email / emailHref once the company confirms an active address.
   town: "Reisterstown, MD",
   townLong: "Reisterstown, Maryland",
+  // Street address as shown on the Google Business Profile (2026-12-23). Shown until the owner decides whether the
+  // profile stays a storefront or becomes a service-area business with a hidden address (BACKLOG).
+  street: "20 Marsham Ct",
+  zip: "21136",
+  address: "20 Marsham Ct, Reisterstown, MD 21136",
 } as const;
 
 /** Business hours, confirmed by the owner (2026-12-12) and matching the Google Business Profile. */

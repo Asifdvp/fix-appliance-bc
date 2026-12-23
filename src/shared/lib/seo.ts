@@ -12,8 +12,8 @@ const HOME_TOWN = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
 
 /**
  * The one LocalBusiness node for the whole site (rendered in the root layout).
- * Town and ZIP only, no street address: the business is listed as a service-area business on the site.
- * Hours mirror `HOURS` in constants; keep both in step with the Google Business Profile.
+ * The address matches the Google Business Profile, street included (2026-12-23), until the owner decides on a hidden
+ * service-area address (BACKLOG). Hours mirror `HOURS` in constants; keep both in step with the Google Business Profile.
  */
 export function businessJsonLd(): JsonLdNode {
   return {
@@ -28,6 +28,7 @@ export function businessJsonLd(): JsonLdNode {
     telephone: CONTACT.phoneHref.replace("tel:", ""),
     address: {
       "@type": "PostalAddress",
+      streetAddress: CONTACT.street,
       addressLocality: HOME_TOWN.name,
       postalCode: HOME_TOWN.zips[0],
       addressRegion: "MD",

@@ -18,7 +18,7 @@ export const CONTACT_CHANNELS = [
   },
   // TODO(BACKLOG): email card returns once the company confirms an active address.
   { id: "hours", label: "Hours", value: "Open 7 days", note: HOURS.long },
-  { id: "area", label: "Based in", value: CONTACT.town, note: "Serving central Maryland" },
+  { id: "area", label: "Address", value: CONTACT.address, note: "Serving central Maryland" },
 ] as const;
 
 export type ContactChannelId = (typeof CONTACT_CHANNELS)[number]["id"];

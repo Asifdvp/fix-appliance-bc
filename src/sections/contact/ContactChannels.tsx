@@ -31,7 +31,8 @@ export default function ContactChannels() {
         </p>
       </div>
 
-      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-2 lg:gap-4">
+      {/* One column from lg: the left column is narrow there and the street address needs the full width. */}
+      <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
         {CONTACT_CHANNELS.map((channel) => {
           const Icon = ICONS[channel.id];
           const linked = "href" in channel;
@@ -57,7 +58,7 @@ export default function ContactChannels() {
             </>
           );
           return (
-            <li key={channel.id} className={cn(linked && "lg:col-span-2")}>
+            <li key={channel.id}>
               {linked ? (
                 <a
                   href={channel.href}
