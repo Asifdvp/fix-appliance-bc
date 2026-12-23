@@ -1,11 +1,17 @@
 import { BOOKING_PHOTOS } from "@/constants";
 import { BOOKING_APPLIANCES, BOOKING_TIMES } from "@/content/booking";
-import { deliver, fail, isBot, isRateLimited, ok, textField } from "@/shared/lib/formEndpoint";
+import { deliver, fail, isBot, isRateLimited, isTooLarge, ok, textField } from "@/shared/lib/formEndpoint";
 import { telegramMessage } from "@/shared/lib/telegram";
+
+/** The largest request worth reading: every photo at its size limit, plus room for the text fields. */
+const MAX_BODY_BYTES = BOOKING_PHOTOS.max * BOOKING_PHOTOS.maxBytes + 1024 * 1024;
+
+const PHOTO_TYPES: readonly string[] = BOOKING_PHOTOS.types;
 
 /** Booking requests from the booking dialog: the form fields plus up to 5 photos, sent to Telegram (spec 026). */
 export async function POST(request: Request) {
   if (isRateLimited(request)) return fail("Too many requests.", 429);
+  if (isTooLarge(request, MAX_BODY_BYTES)) return fail("The request is too large.", 413);
 
   const data = await request.formData().catch(() => null);
   if (!data) return fail("Expected form data.", 400);
@@ -43,11 +49,11 @@ export async function POST(request: Request) {
 /** Ten or more digits: a US number with its area code, in any format. */
 const isPhoneNumber = (value: string) => value.replace(/\D/g, "").length >= 10;
 
-/** Images within the size limit, at most `BOOKING_PHOTOS.max`. Anything else is counted, not forwarded. */
+/** JPEG, PNG or WebP photos within the size limit, at most `BOOKING_PHOTOS.max`. Anything else is counted, not forwarded. */
 function acceptedPhotos(entries: FormDataEntryValue[]) {
   const files = entries.filter((entry): entry is File => entry instanceof File && entry.size > 0);
   const photos = files
-    .filter((file) => file.type.startsWith("image/") && file.size <= BOOKING_PHOTOS.maxBytes)
+    .filter((file) => PHOTO_TYPES.includes(file.type) && file.size <= BOOKING_PHOTOS.maxBytes)
     .slice(0, BOOKING_PHOTOS.max);
   return { photos, rejected: files.length - photos.length };
 }
@@ -55,6 +61,6 @@ function acceptedPhotos(entries: FormDataEntryValue[]) {
 function photoSummary(attached: number, rejected: number) {
   const parts: string[] = [];
   if (attached) parts.push(`${attached} attached below`);
-  if (rejected) parts.push(`${rejected} not accepted (not an image, too large or over the limit)`);
+  if (rejected) parts.push(`${rejected} not accepted (not a JPEG, PNG or WebP photo, too large or over the limit)`);
   return parts.join("; ");
 }

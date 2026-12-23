@@ -12,6 +12,7 @@ const QUICK_LINKS = [
   { label: "About Us", href: ROUTES.about },
   { label: "Recent Jobs", href: ROUTES.jobs },
   { label: "Service Area", href: ROUTES.area },
+  { label: "Repair Pricing", href: ROUTES.cost },
 ];
 
 const LINK = "text-[13px] text-ink-400 hover:text-brand";

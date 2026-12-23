@@ -3,7 +3,8 @@ import { PostCard } from "@/sections/shared/PostCard";
 import { Section, SectionHeader, TextLink } from "@/shared/ui";
 import type { BlogPost } from "@/types";
 
-export default function RelatedPosts({ posts }: { posts: BlogPost[] }) {
+/** "Related Guides": a row of post cards (blog posts, the repair cost guide). */
+export function RelatedPosts({ posts }: { posts: BlogPost[] }) {
   return (
     <Section
       id="related"

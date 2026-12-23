@@ -7,19 +7,18 @@ import type { FaqItem, ServiceGuideSection } from "@/types";
  */
 export const WARRANTY_PAGE = {
   title: "Appliance Repair Warranty & Service Terms",
-  description:
-    "Our appliance repair warranty: 180 days standard, 1 year on selected repairs, covering the parts we install and our work. What is covered and how to claim.",
+  description: `Our appliance repair warranty: ${WARRANTY.short}, covering the parts we install and our work. What is covered and how to claim.`,
   hero: {
     eyebrow: "Our warranty",
     lead: `${WARRANTY.terms} ${WARRANTY.covers}`,
-    trust: [WARRANTY.title, "Parts & Labor Covered", "Response in 3 Business Days", PARTS.title],
+    trust: [WARRANTY.title, "Parts & Labor Covered", WARRANTY.responseTitle, PARTS.title],
   },
   sections: [
     {
       heading: "What Our Warranty Covers",
       paragraphs: [
         "If a part we installed fails, or the problem we repaired comes back because of our work, we fix it at no additional charge.",
-        "Most repairs carry our standard 180-day warranty. Selected repairs carry 1 year. The period that applies to your repair is written on your invoice, so keep it with your appliance papers.",
+        `Warranty periods are ${WARRANTY.short}. The period that applies to your repair is written on your invoice, so keep it with your appliance papers.`,
       ],
     },
     {
@@ -49,11 +48,10 @@ export const WARRANTY_PAGE = {
 export const WARRANTY_FAQS: FaqItem[] = [
   {
     question: "How do I know how long my repair is covered?",
-    answer:
-      "Check your invoice. It lists the warranty period for your repair: 180 days as standard, or 1 year on selected repairs.",
+    answer: `Check your invoice. It lists the warranty period for your repair: ${WARRANTY.short}.`,
   },
   {
-    question: "Is a new clog covered after you clear a drain or disposal?",
+    question: "Is a new clog covered after you clear a blockage?",
     answer:
       "No. Clearing a clog removes the blockage that is there on the day. A new blockage later comes from what goes down the drain, not from our repair, so it is not covered.",
   },
@@ -63,7 +61,7 @@ export const WARRANTY_FAQS: FaqItem[] = [
       "No. We install only genuine OEM parts that we source and match to your model, because those are the parts our warranty can stand behind.",
   },
   {
-    question: "Does a warranty visit cost anything?",
+    question: "Do I pay for a repair covered by the warranty?",
     answer:
       "No. A repair covered by our warranty is performed at no additional charge. If the problem turns out not to be covered, we tell you before any work and quote it like any other repair.",
   },

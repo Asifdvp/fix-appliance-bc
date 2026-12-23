@@ -40,7 +40,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Is it worth repairing a Bosch dishwasher?",
       answer:
-        "Usually, yes. Most Bosch faults we see, from E24 and E25 drain errors to poor drying, come down to a blocked filter, a drain pump or rinse aid rather than major parts. A failed control board or a leaking tub on an older machine can make replacement the better choice.",
+        "Usually, yes. Most Bosch dishwasher faults, from E24 and E25 drain errors to poor drying, come down to a blocked filter, a drain pump or rinse aid rather than major parts. A failed control board or a leaking tub on an older machine can make replacement the better choice.",
     },
   ],
   viking: [
@@ -82,7 +82,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Why is my LG gas dryer taking so long to dry?",
       answer:
-        "Most often lint. It gets past the screen and packs around the burner and under the drum, which cuts airflow and heat. On an LG gas dryer in Severna Park we vacuumed under the drum and cleared the burner area. If that is not the cause, we test the igniter and gas valve coils.",
+        "Most often lint. It gets past the screen and packs around the burner and under the drum, which cuts airflow and heat. On an LG gas dryer in Severna Park, we found lint packed around the burner during a service visit and cleared it. If that is not the cause, we test the igniter and gas valve coils.",
     },
     {
       question: "Do you repair LG refrigerator ice makers?",
@@ -106,7 +106,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Is Electrolux expensive to repair?",
       answer:
-        "Not usually. Electrolux also owns Frigidaire, so many parts are shared and easy to get. Common repairs, such as a washer drive belt, a dryer thermal fuse or a refrigerator water valve, are routine; a broken belt was all that stopped an Electrolux washer in Pikesville.",
+        "Not usually. Electrolux also owns Frigidaire, so many parts are shared and easy to get. Common repairs, such as a washer drive belt, a dryer thermal fuse or a refrigerator water valve, are routine; a new drive belt was all an Electrolux washer in Pikesville needed to spin again.",
     },
     {
       question: "Why is my Electrolux refrigerator not cooling?",
@@ -183,7 +183,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Can an InSinkErator be repaired, or does it need replacing?",
       answer:
-        "Jams, a tripped reset and leaks at the sink flange or hose connections can be repaired. A disposal that leaks from its body or has seized with rust needs replacing; a corroded grinding plate meant a new unit on a recent job in Cockeysville.",
+        "Jams, a tripped reset and leaks at the sink flange or hose connections can be repaired. A disposal that leaks from its body or has seized with rust needs replacing.",
     },
   ],
 };

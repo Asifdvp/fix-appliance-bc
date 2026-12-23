@@ -27,11 +27,20 @@ const REQUESTS_PER_WINDOW = 5;
 const recent = new Map<string, { count: number; resetAt: number }>();
 
 /**
+ * The visitor's IP as the proxy in front of the app saw it: the last X-Forwarded-For entry, which that proxy adds.
+ * Earlier entries come from the client and can be forged, so they would let a script reset its own limit.
+ */
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  return forwarded || request.headers.get("x-real-ip") || "?";
+}
+
+/**
  * At most 5 requests per visitor IP in 10 minutes. The count lives in this server process, which stops a script
  * flooding the owner's chat; it is not meant to stop a distributed attack.
  */
 export function isRateLimited(request: Request, now = Date.now()): boolean {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "?";
+  const ip = clientIp(request);
   const entry = recent.get(ip);
   if (!entry || entry.resetAt <= now) {
     if (recent.size > 10_000) recent.clear();
@@ -41,6 +50,13 @@ export function isRateLimited(request: Request, now = Date.now()): boolean {
   entry.count += 1;
   return entry.count > REQUESTS_PER_WINDOW;
 }
+
+/**
+ * True when the declared body is larger than `maxBytes`, checked before the body is read into memory. A body sent
+ * without Content-Length is read as usual and still meets the per-field limits.
+ */
+export const isTooLarge = (request: Request, maxBytes: number) =>
+  Number(request.headers.get("content-length") ?? 0) > maxBytes;
 
 /** Sends the message, then the photos as a reply to it. Photos that fail do not undo the request. */
 export async function deliver(html: string, photos: readonly File[] = []): Promise<Response> {

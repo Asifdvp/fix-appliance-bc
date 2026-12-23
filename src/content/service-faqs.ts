@@ -36,7 +36,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "What affects the cost of refrigerator repair?",
-      answer: `Mostly which part failed. A fan motor, defrost part or control is a smaller repair; sealed-system work such as a compressor, evaporator or refrigerant leak is the largest. We quote after the ${DIAGNOSTIC_FEE} diagnosis, and the fee is credited when you approve the repair.`,
+      answer: `Mostly which part failed. A fan motor, defrost part or thermostat is a smaller repair; sealed-system work such as a compressor, evaporator or refrigerant leak is the largest. We quote after the ${DIAGNOSTIC_FEE} diagnosis, and the fee is credited when you approve the repair.`,
     },
     {
       question: "Is it worth repairing a refrigerator?",
@@ -63,7 +63,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "What is the most common washer repair?",
       answer:
-        "Draining. Most of our washer jobs were a clogged drain filter or a failed drain pump on Samsung and LG front-loaders. The others were a torn door seal on a GE and a broken drive belt on an Electrolux.",
+        "Draining. Most of our washer jobs were a clogged drain filter or a failed drain pump on Samsung and LG front-loaders. The others were a leaking door seal on a GE and a drive belt on an Electrolux.",
     },
     {
       question: "What affects the cost of washer repair?",
@@ -94,7 +94,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "What is the most common dryer failure?",
       answer:
-        "No heat. In our dryer jobs it was a burned-out heating element on Whirlpool dryers, one with its safety cutoff bypassed, and lint buildup that blocked airflow on LG and Electrolux models.",
+        "No heat. In our dryer jobs it was a burned-out heating element on three Whirlpool dryers, one with its safety cutoff bypassed. On two dryers in Severna Park, one an LG gas model, we found heavy lint packed inside the cabinet and cleaned it out.",
     },
     {
       question: "What affects the cost of dryer repair?",
@@ -129,7 +129,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "What is the most common dishwasher problem?",
       answer:
-        "Poor washing or draining. In our jobs an LG dishwasher stopped washing because its circulation pump failed, and a Whirlpool stopped drying because of its control board.",
+        "Poor washing or drying. In our jobs an LG dishwasher stopped washing because its circulation pump failed, and a Whirlpool stopped drying because of its control board.",
     },
     {
       question: "Is it worth repairing a dishwasher?",
@@ -254,12 +254,12 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "My ice maker is frozen solid. What causes that?",
       answer:
-        "Usually a water inlet valve that lets in too much water, or a freezer set too cold. On Samsung door ice makers, ice can also build up in the compartment.",
+        "Usually a water inlet valve that lets in too much water, or a freezer set too cold; on a Maytag in Westminster that kept freezing up, we replaced the inlet valve. On Samsung door ice makers, ice can also build up in the compartment.",
     },
     {
       question: "Why did my ice maker stop making ice?",
       answer:
-        "The most common causes are a frozen fill line, a failed water inlet valve or a clogged water filter. We replaced the inlet valve on a Maytag in Westminster.",
+        "The most common causes are a frozen fill line, a failed water inlet valve or a clogged water filter. We test the valve and the fill line before replacing anything.",
     },
     {
       question: "Is it worth repairing an ice maker?",

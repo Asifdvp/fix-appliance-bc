@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, CONTACT, SAME_AS, SERVICE_COUNTIES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants";
-import { SERVICE_TOWNS } from "@/content/service-area";
+import { HOME_TOWN, SERVICE_TOWNS } from "@/content/service-area";
 import { SERVICES } from "@/content/services";
 import type { FaqItem } from "@/types";
 
@@ -8,8 +8,6 @@ import type { FaqItem } from "@/types";
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 type JsonLdNode = Record<string, unknown>;
-
-const HOME_TOWN = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
 
 /** The counties we serve plus Baltimore City, an independent city outside any county (owner list, 2026-12-23). */
 const REGIONS_SERVED: JsonLdNode[] = [
@@ -37,7 +35,7 @@ export function businessJsonLd(): JsonLdNode {
       "@type": "PostalAddress",
       streetAddress: CONTACT.street,
       addressLocality: HOME_TOWN.name,
-      postalCode: HOME_TOWN.zips[0],
+      postalCode: CONTACT.zip,
       addressRegion: "MD",
       addressCountry: "US",
     },
@@ -162,7 +160,7 @@ export function articleJsonLd({
 /** `<script>` payload: `<` is escaped so the JSON can never close the script tag. */
 export const serializeJsonLd = (data: JsonLdNode) => JSON.stringify(data).replace(/</g, "\\u003c");
 
-/** Short brand name appended to page titles, and the visible title length Google shows on desktop. */
+/** Short brand name appended to page titles. */
 const BRAND_SUFFIX = "Fix Appliance";
 /** Google shows about 60 characters of a page title. */
 const TITLE_LIMIT = 60;

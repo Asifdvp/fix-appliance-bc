@@ -16,18 +16,21 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fixapplian
 /** Absolute URL for a site path, e.g. `absoluteUrl("/services/washer")`. */
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "/" : path}`;
 
+/** Street address as shown on the Google Business Profile (2026-12-23). */
+const ADDRESS = { street: "20 Marsham Ct", town: "Reisterstown, MD", zip: "21136" } as const;
+
 export const CONTACT = {
   phone: "(443) 707-6173",
   phoneHref: "tel:+14437076173",
   whatsappHref: "https://wa.me/14437076173",
   // TODO(BACKLOG): add email / emailHref once the company confirms an active address.
-  town: "Reisterstown, MD",
+  town: ADDRESS.town,
   townLong: "Reisterstown, Maryland",
-  // Street address as shown on the Google Business Profile (2026-12-23). Shown until the owner decides whether the
-  // profile stays a storefront or becomes a service-area business with a hidden address (BACKLOG).
-  street: "20 Marsham Ct",
-  zip: "21136",
-  address: "20 Marsham Ct, Reisterstown, MD 21136",
+  // Shown until the owner decides whether the profile stays a storefront or becomes a service-area business with a
+  // hidden address (BACKLOG).
+  street: ADDRESS.street,
+  zip: ADDRESS.zip,
+  address: `${ADDRESS.street}, ${ADDRESS.town} ${ADDRESS.zip}`,
 } as const;
 
 /** Business hours, confirmed by the owner (2026-12-12) and matching the Google Business Profile. */
@@ -55,6 +58,8 @@ export const SERVICE_COUNTIES = [
  * What it covers, what it does not and how fast claims are handled come from the client's review (2026-12-23).
  * `exclusions` are noun phrases so they read both as a list (Terms) and in a sentence (FAQ).
  */
+const WARRANTY_RESPONSE_DAYS = 3;
+
 export const WARRANTY = {
   title: "180-Day & 1-Year Warranty",
   short: "180 days standard, 1 year on selected repairs",
@@ -66,7 +71,8 @@ export const WARRANTY = {
     "recurring blockages after a clog removal",
     "damage from misuse, power surges, water supply problems or work by others",
   ],
-  response: "We address warranty requests within 3 business days.",
+  response: `We address warranty requests within ${WARRANTY_RESPONSE_DAYS} business days.`,
+  responseTitle: `Response in ${WARRANTY_RESPONSE_DAYS} Business Days`,
 } as const;
 
 /** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket; none supplied by the customer. */
@@ -133,6 +139,11 @@ export const BOOKING_PHOTOS = {
   maxSide: 1600,
   /** Largest photo the server forwards, in bytes (Telegram accepts up to 10 MB per photo). */
   maxBytes: 8 * 1024 * 1024,
+  /**
+   * Formats the server forwards. The browser re-encodes what it can decode to JPEG; anything it cannot (HEIC outside
+   * Safari, for example) is counted as not accepted instead of risking the whole photo album.
+   */
+  types: ["image/jpeg", "image/png", "image/webp"],
 } as const;
 
 export const NAV_LINKS: NavLink[] = [

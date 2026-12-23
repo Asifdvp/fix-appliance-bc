@@ -62,6 +62,9 @@ export const SERVICE_TOWNS: ServiceTown[] = [
   },
 ];
 
+/** The business's base (Reisterstown): distances on town pages and the address in the business schema. */
+export const HOME_TOWN = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
+
 /**
  * Every place the owner covers (2026-12-23), grouped by county, in the owner's order. The site has no limit here,
  * unlike the Google Business Profile (20 areas), so this is the full list. A place gets its own page only with

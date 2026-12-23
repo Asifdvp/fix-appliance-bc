@@ -92,9 +92,11 @@ export function PhotoPicker({ onChange, onBusyChange }: PhotoPickerProps) {
               type="button"
               onClick={() => remove(i)}
               aria-label={`Remove photo ${i + 1}`}
-              className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-night/70 text-white transition-colors hover:bg-night"
+              className="group absolute top-0 right-0 flex size-11 items-start justify-end p-1"
             >
-              <CloseIcon className="size-3" />
+              <span className="flex size-6 items-center justify-center rounded-full bg-night/70 text-white transition-colors group-hover:bg-night">
+                <CloseIcon className="size-3" />
+              </span>
             </button>
           </div>
         ))}

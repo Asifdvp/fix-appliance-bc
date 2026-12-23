@@ -3,7 +3,7 @@ import { ROUTES } from "@/constants";
 import { getBlogPost } from "@/content/blog";
 import { heroPhoto } from "@/content/jobs";
 import { REPAIR_COST_PAGE } from "@/content/repair-cost";
-import RelatedPosts from "@/sections/blog-post/RelatedPosts";
+import { RelatedPosts } from "@/sections/shared/RelatedPosts";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
 import { GuideSections } from "@/sections/shared/GuideSections";

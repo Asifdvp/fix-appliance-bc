@@ -3,7 +3,7 @@ import { joinList } from "@/shared/lib/utils";
 import type { FaqItem, LatLng, ServiceTown, TownPage } from "@/types";
 import { brandLabel, getBrand } from "./brands";
 import { JOB_LOG } from "./jobs";
-import { SERVICE_TOWNS } from "./service-area";
+import { HOME_TOWN, SERVICE_TOWNS } from "./service-area";
 
 /**
  * Town pages (specs 020, 029, 030). A town in the owner's 20 main towns gets one once it has 2 real jobs there; the
@@ -56,7 +56,7 @@ export const TOWN_PAGES: TownPage[] = [
         heading: "What We Have Fixed in Pikesville",
         paragraphs: [
           "A Maytag electric oven in Pikesville could no longer bake. On this model the bake element sits under the oven floor, where it cannot be seen from inside the oven, so we removed the floor and replaced the element with a genuine OEM part.",
-          "An Electrolux front-load washer filled and drained, but its drum would not spin. The drive belt that links the motor to the drum pulley had failed. We exposed the pulley, fitted a new belt and set the washer back in its place.",
+          "The drum of an Electrolux front-load washer would not spin. We exposed the drum pulley and fitted a new drive belt, the part that links the motor to the drum, then set the washer back in its place.",
         ],
       },
       {
@@ -90,7 +90,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "What We Have Fixed in Cockeysville",
         paragraphs: [
-          "A garbage disposal in Cockeysville made noise when switched on but no longer ground anything. Corrosion inside had locked the grinding plate, so the motor ran without turning it. A seized unit cannot be repaired, so we installed a new disposal, covered by a one-year warranty.",
+          "A garbage disposal in Cockeysville made noise when switched on but no longer ground anything. Corrosion inside had locked the grinding plate, so it made noise but could not grind. A disposal seized by rust is not worth repairing, so we installed a new one, covered by a one-year warranty.",
           "An LG front-load washer on a pedestal had a blocked drain filter. We took off the front panel, pulled out the drain pump and filter housing, removed the blockage and cleaned both. No parts were needed.",
         ],
       },
@@ -285,22 +285,27 @@ function milesBetween(a: LatLng, b: LatLng) {
   return Math.round(2 * 3958.8 * Math.asin(Math.sqrt(h)));
 }
 
+/** Names and proper adjectives keep their capital mid-sentence: "FlexWash washer", "French-door refrigerator". */
+const KEEPS_CAPITAL = /^(French\b|[A-Z][a-z]*[A-Z])/;
+
+/** A model written for a heading, as it reads mid-sentence: "Built-in dishwasher" → "built-in dishwasher". */
+const asPhrase = (model: string) =>
+  KEEPS_CAPITAL.test(model) ? model : model.charAt(0).toLowerCase() + model.slice(1);
+
 /** "Whirlpool electric dryer (2 jobs)", one entry per brand and appliance type, from the town's real jobs. */
 function townJobLabels(town: string) {
   const counts = new Map<string, number>();
   for (const { brand, appliance, model } of getTownJobs(town)) {
     const profile = getBrand(brand);
-    const label = `${profile ? `${brandLabel(profile, appliance)} ` : ""}${model.toLowerCase()}`;
+    const label = `${profile ? `${brandLabel(profile, appliance)} ` : ""}${asPhrase(model)}`;
     counts.set(label, (counts.get(label) ?? 0) + 1);
   }
   return [...counts].map(([label, count]) => (count > 1 ? `${label} (${count} jobs)` : label));
 }
 
-const HOME_BASE = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
-
 /**
  * Town page FAQ (spec 024): only facts that differ by town (ZIP codes, distance from our base, the jobs done there)
- * plus any questions written for that town. Fee, warranty and same-day policy live on the home page.
+ * plus any questions written for that town. Fee and warranty questions live on the home page.
  */
 export function townFaqs(page: TownPage): FaqItem[] {
   const { name, zips, position, home } = getServiceTown(page.town);
@@ -308,7 +313,7 @@ export function townFaqs(page: TownPage): FaqItem[] {
   // The home base has no distance to give, so it says what being the base means instead.
   const distance = home
     ? `${name} is our home base, so it is the closest town we serve.`
-    : `${name} is about ${milesBetween(HOME_BASE.position, position)} miles in a straight line from our base in ${HOME_BASE.name}.`;
+    : `${name} is about ${milesBetween(HOME_TOWN.position, position)} miles in a straight line from our base in ${HOME_TOWN.name}.`;
   return [
     {
       question: `Do you cover all of ${name}?`,

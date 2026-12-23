@@ -1,5 +1,7 @@
 import { DIAGNOSTIC_FEE, HOURS } from "@/constants";
+import { joinList } from "@/shared/lib/utils";
 import type { ServiceGuideSection } from "@/types";
+import { TOWN_PAGES } from "./town-pages";
 
 /** Long-form copy for the hub pages (/brands, /service-area, /blog), 2026-12-13. Facts only. */
 export const BRANDS_GUIDE: ServiceGuideSection[] = [
@@ -40,7 +42,7 @@ export const AREA_GUIDE: ServiceGuideSection[] = [
   {
     heading: "Towns With Their Own Page",
     paragraphs: [
-      "Towson, Westminster, Owings Mills, Parkville and Severna Park each have their own page with the real repairs we have done there, the appliances we see most and the ZIP codes we cover. Open a town card above to see it. The other towns link straight to booking, and the full list of communities we cover is grouped by county above.",
+      `${joinList(TOWN_PAGES.map((page) => page.town))} each have their own page with the real repairs we have done there, the appliances we see most and the ZIP codes we cover. Open a town card above to see it. The other towns link straight to booking, and the full list of communities we cover is grouped by county above.`,
     ],
   },
 ];

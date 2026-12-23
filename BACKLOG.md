@@ -156,6 +156,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Contact səhifəsindəki rəy (feedback) formu → `/api/feedback` → Telegram (spec 026)
 - [x] Booking formu → `/api/book` → Telegram: mesaj + fotolar reply kimi; honeypot, IP üzrə limit (10 dəq-də 5), server yoxlaması (spec 026)
 - [ ] **Deploy:** hosting-də `TELEGRAM_BOT_TOKEN` və `TELEGRAM_CHAT_ID` (`.env.example`-da təlimat). Onlarsız production-da forma xəta göstərir və sorğu server log-una yazılır
+- [ ] **Deploy:** saytın qarşısında proxy (nginx, Vercel və s.) `X-Forwarded-For`-a ziyarətçinin IP-sini əlavə etməlidir: formaların limiti (10 dəqiqədə 5 sorğu) sonuncu girişə baxır. Proxy olmadan limit etibarlı işləmir
       Qeyd: `.env.local`-da köhnə Margus açarları qalıb (SerpApi, Telegram) — yeniləri ilə əvəz edilməlidir.
 - [ ] "Watch (1 min)" videosu — video faylı və ya linki yoxdur (indi About şəklinə scroll edir)
 - [x] ZIP yoxlaması — yeni dizaynda kart silindi (2026-11-30); ZIP yalnız booking formunda soruşulur

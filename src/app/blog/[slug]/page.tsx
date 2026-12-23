@@ -5,7 +5,7 @@ import { BLOG_POSTS, getBlogPost, getPostBody, getRelatedPosts, isWrittenPost } 
 import PostArticle from "@/sections/blog-post/PostArticle";
 import PostHero from "@/sections/blog-post/PostHero";
 import PostSidebar from "@/sections/blog-post/PostSidebar";
-import RelatedPosts from "@/sections/blog-post/RelatedPosts";
+import { RelatedPosts } from "@/sections/shared/RelatedPosts";
 import { JsonLd } from "@/shared/components/JsonLd";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { articleJsonLd, pageMetadata } from "@/shared/lib/seo";

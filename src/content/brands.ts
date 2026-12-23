@@ -152,7 +152,7 @@ const PROFILES: ProfileInput[] = [
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Dishwashers",
     appliances: ["refrigerator", "washer", "dryer", "dishwasher"],
-    lead: "Whirlpool refrigerators, dryers, washers and dishwashers are some of our most common calls. We find the cause, quote it and fix it.",
+    lead: "We repair Whirlpool refrigerators, dryers, washers and dishwashers across Baltimore County. We find the cause, quote it and fix it.",
     about:
       "Whirlpool also makes Maytag, KitchenAid and Amana, so many parts carry over between those brands. Most of our recent Whirlpool jobs were dryers that ran but made no heat, in Towson and Reisterstown.",
     issues: [
@@ -441,7 +441,7 @@ const PROFILES: ProfileInput[] = [
     issues: [
       {
         title: "Humming but not grinding",
-        text: "Something is jamming the grinding plate. We free it, and if corrosion has seized it, as on a recent job in Cockeysville, we replace the unit.",
+        text: "Something is jamming the grinding plate. We free it, and if corrosion has seized it, we replace the unit.",
       },
       {
         title: "No sound at all",

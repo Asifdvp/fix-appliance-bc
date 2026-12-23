@@ -594,13 +594,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Samsung washer not draining: 5E or 5C",
       paragraphs: [
-        "Samsung front-loaders show 5E or 5C when water drains too slowly. Check the drain filter first. Two of our Samsung jobs in Parkville covered both common causes: on a FlexWash, the filter was full of socks, tags and small items, and clearing it was the whole repair; on another front-loader, the pump still ran but moved too little water, and the 5E appeared only with a full tub. A new drain pump fixed that one.",
+        "Samsung front-loaders show 5E or 5C when water drains too slowly. Check the drain filter first. On a Samsung FlexWash in Parkville, the filter was full of socks, tags and small items, and clearing it was the whole repair. If the filter is clear, the pump is next: on another Samsung front-loader in Parkville, the pump still ran but moved too little water, and the 5E appeared only with a full tub. A new drain pump fixed it.",
       ],
     },
     {
       heading: "LG washer not draining: OE",
       paragraphs: [
-        "LG washers show OE for a drain problem. On most LG front-loaders the drain filter sits behind a small door at the lower front, but on pedestal models it can be hard to reach; on one in Cockeysville we removed the front panel to clear it. When the filter and hose are clear and the OE comes back, the pump is next: on an LG in Owings Mills, the drain pump had failed, and a new one fixed it.",
+        "LG washers show OE for a drain problem. On most LG front-loaders the drain filter sits behind a small door at the lower front; clean it first. When the filter and hose are clear and the OE comes back, the pump is next: on an LG in Owings Mills, the drain pump had failed, and a new one fixed it.",
       ],
     },
     {
@@ -665,13 +665,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "GE refrigerator not cooling",
       paragraphs: [
-        "Three recent GE jobs each came down to a different part. On a GE in Westminster, the condenser fan motor had failed, so the compressor overheated and shut off; we replaced the motor and cleaned the coil. On a GE top-freezer, also in Westminster, a defrost failure had frosted over the evaporator; we repaired the defrost and replaced the evaporator fan motor. The GE Monogram in Towson was low on refrigerant. The symptoms overlap, so the part is found by testing.",
+        "Three recent GE jobs show how one symptom can have different causes. On a GE in Westminster, the condenser fan motor had failed, so the compressor overheated and shut off; we replaced the motor and cleaned the coil. On a GE top-freezer, also in Westminster, we repaired a defrost problem and replaced the evaporator fan motor. The GE Monogram in Towson was low on refrigerant. The symptoms overlap, so the cause is found by testing.",
       ],
     },
     {
       heading: "LG refrigerator not cooling",
       paragraphs: [
-        "On an LG side-by-side in Owings Mills that stopped cooling, the evaporator fan motor had failed, so cold air never moved from the evaporator into the fresh food side, even though the compressor kept running. We replaced the fan motor behind the freezer's rear panel. A silent fan when you open the freezer door and press the light switch is the sign to look for.",
+        "On an LG side-by-side in Owings Mills that stopped cooling, the evaporator fan motor had failed. That fan moves cold air from the evaporator into the fresh food side, so without it the refrigerator warmed up. We replaced the fan motor behind the freezer's rear panel. A silent fan when you open the freezer door and press the light switch is the sign to look for.",
       ],
     },
     {

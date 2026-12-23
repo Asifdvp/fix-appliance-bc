@@ -9,7 +9,7 @@ import { SERVICES } from "./services";
 // `PAGE_FAQS` (faq-index.ts) fails the build if one repeats. Policy facts come from `@/constants`.
 
 /** Built from `SERVICE_TOWNS`, so the answer follows the owner's town list (2026-12-23). */
-export const AREA_ANSWER = `We serve Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties from our base in Reisterstown. Our main towns are ${joinList(SERVICE_TOWNS.map((town) => town.name))}. Not listed? Call us: we cover many nearby communities too.`;
+const AREA_ANSWER = `We serve Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties from our base in Reisterstown. Our main towns are ${joinList(SERVICE_TOWNS.map((town) => town.name))}. Not listed? Call us: we cover many nearby communities too.`;
 
 /** Published jobs per appliance, most repaired first (from `jobs.ts`, so the answer follows new jobs). */
 function countJobsByAppliance() {
