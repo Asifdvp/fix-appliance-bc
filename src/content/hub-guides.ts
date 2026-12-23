@@ -33,14 +33,14 @@ export const AREA_GUIDE: ServiceGuideSection[] = [
   {
     heading: "How We Cover the Area",
     paragraphs: [
-      `We are based in Reisterstown and work ${HOURS.long}. Requests can be made online at any time, and same-day appointments are available when our schedule allows. Towns close to our base, such as Owings Mills and Pikesville, are among the quickest for us to reach, and we cover the rest of Baltimore County and nearby parts of Carroll, Harford, Howard and Anne Arundel counties as well.`,
+      `We are based in Reisterstown and work ${HOURS.long}. Requests can be made online at any time, and same-day appointments are available when our schedule allows. Towns close to our base, such as Owings Mills and Pikesville, are among the quickest for us to reach, and we cover the rest of Baltimore County, Baltimore City and nearby parts of Carroll, Harford, Howard and Anne Arundel counties as well.`,
       "Every visit follows the same steps wherever you live: we diagnose the problem, give you a clear quote before any work begins, and repair it with genuine OEM parts. If a part has to be ordered, we schedule a return visit to finish the job.",
     ],
   },
   {
     heading: "Towns With Their Own Page",
     paragraphs: [
-      "Towson, Westminster, Owings Mills, Parkville and Severna Park each have their own page with the real repairs we have done there, the appliances we see most and the ZIP codes we cover. Open a town card above to see it. The other towns link straight to booking.",
+      "Towson, Westminster, Owings Mills, Parkville and Severna Park each have their own page with the real repairs we have done there, the appliances we see most and the ZIP codes we cover. Open a town card above to see it. The other towns link straight to booking, and the full list of communities we cover is grouped by county above.",
     ],
   },
 ];

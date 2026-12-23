@@ -28,7 +28,7 @@ export default function TownLinks({ current }: { current: string }) {
         id="town-links-title"
         eyebrow="Nearby"
         title="Other Towns We Serve"
-        description="Based in Reisterstown, we work across Baltimore, Carroll and Anne Arundel counties."
+        description="Based in Reisterstown, we work across Baltimore County, Baltimore City and nearby Carroll, Howard, Harford and Anne Arundel towns."
         className="lg:max-w-160"
       />
       <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">

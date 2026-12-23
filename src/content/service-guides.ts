@@ -7,8 +7,9 @@ import type { FaqItem, ServiceGuideSection } from "@/types";
  * cluster in plain sentences, no stuffing. Examples come only from the real jobs in `jobs.ts`.
  */
 
+/** A spread of main towns across the whole area (owner list, 2026-12-23); the full list is on /service-area. */
 const TOWNS =
-  "Reisterstown, Owings Mills, Pikesville, Towson, Westminster, Cockeysville, Parkville, White Marsh and Severna Park";
+  "Reisterstown, Owings Mills, Towson, Catonsville, Baltimore City, Westminster, Columbia, Bel Air and Annapolis";
 const FEE = `Our ${DIAGNOSTIC_FEE} service call covers the trip and the diagnosis, and it is credited toward the repair if you go ahead with it.`;
 
 export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {

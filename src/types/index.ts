@@ -185,6 +185,12 @@ export type ServiceTown = {
   home?: true;
 };
 
+/** Baltimore City is an independent city (a county equivalent in Maryland), so it is grouped beside the counties. */
+export type ServiceRegion = County | "Baltimore City";
+
+/** The places we cover in one county (or Baltimore City), in the owner's order. */
+export type CoverageRegion = { region: ServiceRegion; places: string[] };
+
 /** A town with its own page under /service-area (spec 020). */
 export type TownPage = {
   slug: string;

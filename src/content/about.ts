@@ -1,6 +1,7 @@
 import { CONTACT, DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
+import { AREA_ANSWER } from "./faq";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
 // differ: EPA 608 certified, $79 fully credited to an approved repair. Warranty (180 days / 1 year) and genuine OEM
@@ -170,7 +171,6 @@ export const ABOUT_FAQS: FaqItem[] = [
   },
   {
     question: "Which areas do you serve?",
-    answer:
-      "We serve Reisterstown, Owings Mills, Pikesville, Westminster, Towson, Cockeysville, Parkville, White Marsh, Severna Park and nearby communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties.",
+    answer: AREA_ANSWER,
   },
 ];

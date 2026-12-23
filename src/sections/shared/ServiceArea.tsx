@@ -31,7 +31,7 @@ export default function ServiceArea() {
             {AREA_LINE}
           </h2>
           <p className="text-sm leading-5.25 text-ink-500">{AREA_COPY.intro}</p>
-          <ul className="grid grid-cols-2 gap-x-2.5 gap-y-3 lg:gap-x-5">
+          <ul className="grid grid-cols-2 gap-x-2.5 gap-y-3 sm:grid-cols-3 lg:grid-cols-2 lg:gap-x-5">
             {[...SERVICE_TOWNS.map((t) => t.name), AREA_COPY.nearby].map((name) => (
               <li key={name} className={TOWN}>
                 <CheckIcon className="size-3.5 shrink-0 text-success" strokeWidth={2.4} />

@@ -38,7 +38,8 @@ export const HOURS = {
 
 /** Top bar (short) and service-area heading (full county list). */
 export const AREA_SHORT = "Proudly Serving Baltimore County & Surrounding Counties";
-export const AREA_LINE = "Proudly Serving Baltimore, Carroll, Harford, Howard & Anne Arundel Counties";
+export const AREA_LINE =
+  "Proudly Serving Baltimore City and Baltimore, Carroll, Harford, Howard & Anne Arundel Counties";
 
 /** Counties we serve (client brief, 2026-10-30). */
 export const SERVICE_COUNTIES = [

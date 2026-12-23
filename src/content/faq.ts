@@ -1,10 +1,12 @@
 import { CONTACT, DIAGNOSTIC_FEE, GAS_LEAK_NOTICE, HOURS, WARRANTY } from "@/constants";
+import { joinList } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
+import { SERVICE_TOWNS } from "./service-area";
 
 // Shared answers so the same policy reads the same everywhere (client brief, 2026-10-30).
 const WARRANTY_ANSWER = `Yes. We stand behind every repair. ${WARRANTY.terms}`;
-const AREA_ANSWER =
-  "We serve Reisterstown, Owings Mills, Pikesville, Westminster, Towson, Cockeysville, Parkville, White Marsh, Severna Park and nearby communities across Baltimore, Carroll, Harford, Howard and Anne Arundel counties.";
+/** Built from `SERVICE_TOWNS`, so the answer follows the owner's town list (2026-12-23). */
+export const AREA_ANSWER = `We serve Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties from our base in Reisterstown. Our main towns are ${joinList(SERVICE_TOWNS.map((town) => town.name))}. Not listed? Call us: we cover many nearby communities too.`;
 const FEE_ANSWER = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`;
 const SAME_DAY_ANSWER = `Same-day appointments are available when our schedule allows. Call ${CONTACT.phone} to check today’s availability. Some repairs need replacement parts to be ordered, which can add a return visit.`;
 
@@ -13,7 +15,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "Where can I find appliance repair near me in Baltimore County?",
     answer:
-      "We provide appliance repair in Baltimore County and nearby parts of Carroll, Harford, Howard and Anne Arundel counties, from our base in Reisterstown. Towns we serve include Owings Mills, Pikesville, Towson, Westminster, Cockeysville, Parkville, White Marsh and Severna Park. Book online any time or call us to check today’s availability.",
+      "We provide appliance repair across Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties, from our base in Reisterstown. Towns we serve include Owings Mills, Pikesville, Towson, Catonsville, Westminster, Columbia, Bel Air and Annapolis. Book online any time or call us to check today’s availability.",
   },
 ];
 

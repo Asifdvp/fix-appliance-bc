@@ -10,6 +10,12 @@ type JsonLdNode = Record<string, unknown>;
 
 const HOME_TOWN = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
 
+/** The counties we serve plus Baltimore City, an independent city outside any county (owner list, 2026-12-23). */
+const REGIONS_SERVED: JsonLdNode[] = [
+  ...SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+  { "@type": "City", name: "Baltimore, MD" },
+];
+
 /**
  * The one LocalBusiness node for the whole site (rendered in the root layout).
  * The address matches the Google Business Profile, street included (2026-12-23), until the owner decides on a hidden
@@ -49,7 +55,7 @@ export function businessJsonLd(): JsonLdNode {
         name: `${name}, MD`,
         containedInPlace: { "@type": "AdministrativeArea", name: `${county}, MD` },
       })),
-      ...SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+      ...REGIONS_SERVED,
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -91,7 +97,7 @@ export function serviceJsonLd({
   serviceType: string;
   description: string;
   path: string;
-  /** A single town (town pages); the default is every county we serve. */
+  /** A single town (town pages); the default is every county we serve plus Baltimore City. */
   areaServed?: string;
 }): JsonLdNode {
   return {
@@ -102,9 +108,7 @@ export function serviceJsonLd({
     description,
     url: absoluteUrl(path),
     provider: { "@id": BUSINESS_ID },
-    areaServed: areaServed
-      ? { "@type": "City", name: `${areaServed}, MD` }
-      : SERVICE_COUNTIES.map((county) => ({ "@type": "AdministrativeArea", name: `${county}, MD` })),
+    areaServed: areaServed ? { "@type": "City", name: `${areaServed}, MD` } : REGIONS_SERVED,
   };
 }
 
