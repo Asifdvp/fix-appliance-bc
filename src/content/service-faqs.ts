@@ -58,7 +58,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "Can I clear a washer drain error myself?",
       answer:
-        "Often, yes. On a front-loader, unplug it and clean the drain filter behind the small door at the bottom front. If the error comes back, the pump or hose needs checking. Clearing a clog is not covered against future blockages.",
+        "Often, yes. On a front-loader, unplug it and clean the drain filter behind the small door at the bottom front. If the error comes back, the pump or hose needs checking. When we clear a clog for you, there is no warranty against new blockages, so check the filter every few months.",
     },
     {
       question: "What is the most common washer repair?",

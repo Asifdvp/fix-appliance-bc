@@ -1,4 +1,4 @@
-import { CONTACT, DIAGNOSTIC_FEE, HOURS, RATING, WARRANTY } from "@/constants";
+import { CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
 import { JOB_LOG } from "./jobs";
@@ -36,7 +36,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "How much does an appliance service call cost in Baltimore County?",
-    answer: `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the full ${DIAGNOSTIC_FEE} is credited toward it; if you decide not to repair, the ${DIAGNOSTIC_FEE} is all you pay. You always get a clear quote before any work begins.`,
+    answer: `${FEE_TERMS} You always get a clear quote before any work begins.`,
   },
   {
     question: "Do you offer same-day appliance repair?",
@@ -44,7 +44,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "What does your repair warranty cover?",
-    answer: `${WARRANTY.terms} It covers the parts we install and the work we do.`,
+    answer: `${WARRANTY.terms} ${WARRANTY.covers} It does not cover ${joinList(WARRANTY.exclusions, "or")}. ${WARRANTY.response}`,
   },
   {
     question: "Which appliances do you repair?",

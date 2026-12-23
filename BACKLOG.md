@@ -34,6 +34,7 @@
 - [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
+- [x] Müştərinin rəyi (2026-12-23), zəmanət və şərtlər (spec 025): 180 gün / 1 il, hissə və iş əhatə olunur, əlaqəsiz sonrakı nasazlıqlar, tıxanmadan sonra təkrar tıxanma və sui-istifadə əhatə olunmur, müraciətə 3 iş günü ərzində baxılır, müddət invoysda yazılır, müştərinin gətirdiyi hissə taxılmır, $79 təsdiqdə çıxılır, imtinada yalnız $79 ödənilir — `WARRANTY`, `PARTS`, `FEE_TERMS` (constants) → Terms, About, Home FAQ
 
 Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
 
@@ -199,7 +200,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 
 ## Contact / Legal
 - [ ] Privacy Policy və Terms of Service mətnləri **qaralamadır** (`src/content/legal.ts`) — sahibkar və ya hüquqşünas yoxlamalıdır (diagnostika haqqı, zəmanət şərtləri, ləğv qaydası)
-- [ ] "We reply within 2 business hours", "Warranty Issues Resolved Free", diagnostika haqqının kreditə sayılması — sahibkar təsdiqləməlidir
+- [x] ~~"We reply within 2 business hours", "Warranty Issues Resolved Free", diagnostika haqqının kreditə sayılması — sahibkar təsdiqləməlidir~~ (müştərinin 2026-12-23 rəyi: zəmanət təmiri pulsuz, $79 təsdiqdə çıxılır; "2 business hours" saytda yoxdur)
 
 ## Dizayn / məzmun
 - [ ] Recent Jobs foto-ları 440×240-dir — retina üçün daha böyük orijinallar olsa yaxşı olar

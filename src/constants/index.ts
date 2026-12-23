@@ -51,19 +51,29 @@ export const SERVICE_COUNTIES = [
 ] as const;
 
 /**
- * One warranty statement for the whole site (owner, 2026-12-12): 180 days standard, 1 year on selected repairs.
+ * One warranty statement for the whole site: 180 days standard, 1 year on selected repairs (owner, 2026-12-12).
+ * What it covers, what it does not and how fast claims are handled come from the client's review (2026-12-23).
+ * `exclusions` are noun phrases so they read both as a list (Terms) and in a sentence (FAQ).
  */
 export const WARRANTY = {
   title: "180-Day & 1-Year Warranty",
   short: "180 days standard, 1 year on selected repairs",
   terms:
     "Our standard warranty is 180 days, and selected repairs come with a 1-year warranty. Any repair covered under our warranty is performed at no additional charge. Your exact coverage is listed on your invoice.",
+  covers: "The warranty covers the parts we install and the work we perform.",
+  exclusions: [
+    "later failures that are not related to the original repair",
+    "recurring blockages after a clog removal",
+    "damage from misuse, power surges, water supply problems or work by others",
+  ],
+  response: "We address warranty requests within 3 business days.",
 } as const;
 
-/** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket. */
+/** Parts policy (owner, 2026-12-12): genuine OEM parts only, never aftermarket; none supplied by the customer. */
 export const PARTS = {
   title: "Genuine OEM Parts",
   terms: "We use only genuine OEM parts from the appliance manufacturer. We never use aftermarket parts.",
+  customerParts: "We do not install replacement parts supplied by the customer.",
 } as const;
 
 /** Service call / diagnostic fee — fully applied toward the repair when the customer approves it. */
@@ -71,6 +81,9 @@ export const DIAGNOSTIC_FEE = "$79";
 
 /** The client's wording for the fee policy (2026-11-08). */
 export const FEE_POLICY = `${DIAGNOSTIC_FEE} Service Call Fee — Fully Credited Toward Your Repair When Approved`;
+
+/** The fee in full (client review, 2026-12-23): credited when the repair is approved, otherwise the only charge. */
+export const FEE_TERMS = `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total repair cost. If you decide not to go ahead, only the ${DIAGNOSTIC_FEE} fee is due.`;
 
 /** Safety guidance for a suspected gas leak — never treated as a regular booking. */
 export const GAS_LEAK_NOTICE =

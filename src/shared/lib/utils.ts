@@ -31,8 +31,8 @@ export function cn(...classes: (string | undefined | null | false)[]): string {
 }
 
 /** ["A", "B", "C"] → "A, B and C": the site's list style, without a serial comma. */
-export const joinList = (items: readonly string[]) =>
-  items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+export const joinList = (items: readonly string[], conjunction: "and" | "or" = "and") =>
+  items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} ${conjunction} ${items[items.length - 1]}`;
 
 /** "Michael Carter" → "MC" (avatar placeholders). */
 export const initials = (name: string) =>

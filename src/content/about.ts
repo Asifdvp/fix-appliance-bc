@@ -1,4 +1,4 @@
-import { CONTACT, DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
@@ -108,12 +108,16 @@ export const WARRANTY_TERMS: Value[] = [
     title: "Free warranty repairs",
     description: "Any repair covered under our warranty is performed at no additional charge.",
   },
+  {
+    title: "Quick warranty response",
+    description: WARRANTY.response,
+  },
 ];
 
 export const COMMITMENTS = [
   "We inspect your appliance, identify the problem and explain our findings.",
   "You receive a clear repair quote before any work begins. You decide whether to proceed.",
-  `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total cost.`,
+  FEE_TERMS,
   "If replacing makes more financial sense than repairing, we will tell you.",
   "We complete the approved repair with genuine OEM parts.",
   `Open seven days a week: ${HOURS.long}. Online requests accepted 24/7.`,

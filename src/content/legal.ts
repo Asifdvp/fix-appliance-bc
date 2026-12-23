@@ -1,13 +1,15 @@
-import { DIAGNOSTIC_FEE, GAS_LEAK_NOTICE, HOURS, SITE_NAME, WARRANTY } from "@/constants";
+import { FEE_TERMS, GAS_LEAK_NOTICE, HOURS, PARTS, SITE_NAME, WARRANTY } from "@/constants";
 import type { LegalDocument } from "@/types";
 
 // DRAFT (BACKLOG): plain-language templates written for the site. They must be reviewed by the owner or a lawyer
 // before launch; nothing here is legal advice.
-const UPDATED = "October 23, 2026";
+
+/** Legal lists read as one sentence: every clause but the last ends with a semicolon. */
+const asClauses = (items: readonly string[]) => items.map((item, i) => `${item}${i < items.length - 1 ? ";" : "."}`);
 
 export const PRIVACY_POLICY: LegalDocument = {
   title: "Privacy Policy",
-  updated: UPDATED,
+  updated: "October 23, 2026",
   intro: `This policy explains what information ${SITE_NAME} collects when you visit our website, book a repair or contact us, how we use it, and the choices you have.`,
   sections: [
     {
@@ -81,7 +83,7 @@ export const PRIVACY_POLICY: LegalDocument = {
 
 export const TERMS_OF_SERVICE: LegalDocument = {
   title: "Terms of Service",
-  updated: UPDATED,
+  updated: "December 23, 2026",
   intro: `These terms apply when you use the ${SITE_NAME} website or book an in-home appliance repair with us. By booking a visit you agree to them.`,
   sections: [
     {
@@ -100,23 +102,24 @@ export const TERMS_OF_SERVICE: LegalDocument = {
     {
       heading: "Diagnosis, quotes and payment",
       paragraphs: [
-        `Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, the fee is fully credited toward the total repair cost — it is not an extra charge on top of your quote, so diagnostics are free when you go ahead with the repair.`,
+        `${FEE_TERMS} The fee is never added on top of your repair quote.`,
         "We give you a written quote before any repair begins, and no work is done without your approval. Payment is due when the work is completed unless agreed otherwise in writing.",
       ],
     },
     {
       heading: "Parts",
       paragraphs: [
-        "We use only genuine OEM parts from the appliance manufacturer and never aftermarket parts. We confirm the right part for your model before the repair. Parts that have to be ordered may require a second visit.",
+        `${PARTS.terms} ${PARTS.customerParts} We confirm the right part for your model before the repair. Parts that have to be ordered may require a second visit.`,
       ],
     },
     {
       heading: "Warranty",
-      paragraphs: [`${WARRANTY.terms} The warranty covers the parts we installed and the work we performed.`],
-      list: [
-        "It does not cover unrelated failures, damage from misuse, power surges, water supply problems or work by others.",
-        "Contact us first with your invoice number so we can review the issue under the terms of your warranty.",
+      paragraphs: [
+        `${WARRANTY.terms} ${WARRANTY.covers}`,
+        `For a warranty request, contact us first with your invoice number. ${WARRANTY.response}`,
+        "The warranty does not cover:",
       ],
+      list: asClauses(WARRANTY.exclusions),
     },
     {
       heading: "Your responsibilities",
