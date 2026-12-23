@@ -6,9 +6,8 @@ import { JOB_LOG } from "./jobs";
 import { SERVICE_TOWNS } from "./service-area";
 
 /**
- * Town pages (spec 020). A town gets one only with 3+ real jobs there and 50+ local searches a month (SearchAtlas,
- * 2026-12-13); the home base is the one exception (spec 029). Each lead names the jobs the owner reported for that
- * town; keep it in step with `jobs.ts`.
+ * Town pages (specs 020, 029, 030). A town in the owner's 20 main towns gets one once it has 2 real jobs there; the
+ * home base always has one. Each lead names the jobs the owner reported for that town; keep it in step with `jobs.ts`.
  */
 export const TOWN_PAGES: TownPage[] = [
   {
@@ -42,6 +41,76 @@ export const TOWN_PAGES: TownPage[] = [
         heading: "Booking Appliance Repair in Reisterstown",
         paragraphs: [
           `We cover Reisterstown ZIP code 21136 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pikesville",
+    town: "Pikesville",
+    lead: "We repair appliances in Pikesville homes in ZIP code 21208. Our recent Pikesville jobs were a Maytag electric oven with a failed bake element hidden under the oven floor and an Electrolux front-load washer whose drum would not spin.",
+    description:
+      "Appliance repair in Pikesville, MD (21208): ovens, front-load washers and every major brand, with a clear quote before any work and genuine OEM parts.",
+    sections: [
+      {
+        heading: "What We Have Fixed in Pikesville",
+        paragraphs: [
+          "A Maytag electric oven in Pikesville could no longer bake. On this model the bake element sits under the oven floor, where it cannot be seen from inside the oven, so we removed the floor and replaced the element with a genuine OEM part.",
+          "An Electrolux front-load washer filled and drained, but its drum would not spin. The drive belt that links the motor to the drum pulley had failed. We exposed the pulley, fitted a new belt and set the washer back in its place.",
+        ],
+      },
+      {
+        heading: "Oven and Washer Repair in Pikesville",
+        paragraphs: [
+          "An oven that heats slowly or not at all from the bottom usually has a failing bake element; on a gas oven, a weak igniter does the same. Turn the oven off and have it checked rather than prying up the floor panel yourself.",
+          "A washer that fills and drains but never spins, or squeals and smells of burning rubber during the spin, often has a worn belt. Overloading the drum puts extra strain on the belt, so split very heavy loads.",
+        ],
+      },
+      {
+        heading: "Appliance Repair Around Pikesville",
+        paragraphs: [
+          "We also work in the communities around Pikesville, including Owings Mills, Randallstown and Woodlawn. Whatever the brand, from Whirlpool, Samsung, LG and GE to Bosch and Sub-Zero, we diagnose first and quote the repair before any work starts.",
+        ],
+      },
+      {
+        heading: "Booking Appliance Repair in Pikesville",
+        paragraphs: [
+          `We cover Pikesville ZIP code 21208 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cockeysville",
+    town: "Cockeysville",
+    lead: "We repair appliances in Cockeysville, ZIP code 21030. Our recent jobs here were a garbage disposal locked up by corrosion, which we replaced, and an LG front-load washer with a blocked drain filter.",
+    description:
+      "Appliance repair in Cockeysville, MD (21030): garbage disposals, LG front-load washers and every major brand. Clear quote first, OEM parts, open 7 days.",
+    sections: [
+      {
+        heading: "What We Have Fixed in Cockeysville",
+        paragraphs: [
+          "A garbage disposal in Cockeysville made noise when switched on but no longer ground anything. Corrosion inside had locked the grinding plate, so the motor ran without turning it. A seized unit cannot be repaired, so we installed a new disposal, covered by a one-year warranty.",
+          "An LG front-load washer on a pedestal had a blocked drain filter. We took off the front panel, pulled out the drain pump and filter housing, removed the blockage and cleaned both. No parts were needed.",
+        ],
+      },
+      {
+        heading: "Disposal and Washer Repair in Cockeysville",
+        paragraphs: [
+          "Rust marks or damp spots on and around a disposal under the sink can be early signs of corrosion. Catching them gives you time to plan a replacement before the unit stops grinding.",
+          "Most LG front-loaders have a drain filter behind a small door at the lower front. Checking it every few months catches coins, socks and hair ties before they build up into a blockage that slows draining and strains the pump.",
+        ],
+      },
+      {
+        heading: "Appliance Repair Around Cockeysville",
+        paragraphs: [
+          "We also cover the towns around Cockeysville, including Timonium, Lutherville, Hunt Valley, Sparks and Phoenix. We repair refrigerators, washers, dryers, dishwashers, ovens and more from every major brand, and every repair starts with a diagnosis and a clear quote.",
+        ],
+      },
+      {
+        heading: "Booking Appliance Repair in Cockeysville",
+        paragraphs: [
+          `We cover Cockeysville ZIP code 21030 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
         ],
       },
     ],

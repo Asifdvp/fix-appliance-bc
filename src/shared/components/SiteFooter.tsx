@@ -80,7 +80,9 @@ export function SiteFooter() {
             </a>
             <address className="text-[13px] not-italic">{CONTACT.address}</address>
             <p className="text-[13px]">{HOURS.long}</p>
-            <p className="text-[13px]">{WARRANTY.title}</p>
+            <Link href={ROUTES.warranty} className={LINK}>
+              {WARRANTY.title}
+            </Link>
             <a
               href={CONTACT.phoneHref}
               className="mt-1.5 flex min-h-11 items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-bold text-white shadow-cta transition-all duration-180 hover:-translate-y-px hover:bg-brand-hover hover:text-white lg:mt-0"

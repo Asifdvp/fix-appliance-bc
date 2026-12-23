@@ -112,6 +112,7 @@ export const ROUTES = {
   contact: "/contact",
   privacy: "/privacy-policy",
   terms: "/terms-of-service",
+  warranty: "/warranty",
   area: "/service-area",
   town: (slug: string) => `/service-area/${slug}`,
 } as const;
