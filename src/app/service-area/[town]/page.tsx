@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PARTS, ROUTES, WARRANTY } from "@/constants";
+import { heroPhoto, jobPhoto } from "@/content/jobs";
 import { getServiceTown, getTownJobs, getTownPage, TOWN_PAGES } from "@/content/town-pages";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: titleFor(page.town),
     description: page.description,
     path: ROUTES.town(page.slug),
-    image: cover ? { url: cover.cover, alt: `${cover.title} in ${page.town}` } : undefined,
+    image: cover && jobPhoto(cover),
   });
 }
 
@@ -40,7 +41,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
   if (!page) notFound();
   const town = getServiceTown(page.town);
   const jobs = getTownJobs(page.town);
-  const cover = jobs[0];
+  const photo = heroPhoto(jobs[0]);
 
   return (
     <>
@@ -64,8 +65,8 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         title={titleFor(page.town)}
         lead={page.lead}
         trust={["Open 7 Days a Week", "Upfront Repair Quotes", PARTS.title, WARRANTY.title]}
-        image={cover?.cover ?? "/images/photos/hero-technician-washer.jpg"}
-        imageAlt={cover ? `${cover.title} in ${page.town}` : "Appliance repair in progress"}
+        image={photo.url}
+        imageAlt={photo.alt}
       />
       <TownJobs town={page.town} jobs={jobs} />
       <GuideSections sections={page.sections} label={`Appliance repair in ${page.town}`} />

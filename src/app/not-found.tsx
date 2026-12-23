@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BOOK_HREF, CONTACT, ROUTES } from "@/constants";
+import { BOOK_HREF, CONTACT, HOURS, ROUTES } from "@/constants";
 import { PhoneIcon } from "@/shared/icons";
 import { Button, Eyebrow, buttonClasses } from "@/shared/ui";
 
@@ -17,8 +17,7 @@ export default function NotFound() {
           This Page Is Being Repaired
         </h1>
         <p className="text-base leading-6.5 text-ink-600">
-          The page you are looking for is not available yet. Head back home, book a repair, or call us — we answer every
-          day from 8AM to 8PM.
+          {`The page you are looking for has moved or does not exist. Head back home, book a repair, or call us: we answer ${HOURS.long}.`}
         </p>
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           <Button href={ROUTES.home} size="lg">

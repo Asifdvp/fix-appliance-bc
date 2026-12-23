@@ -92,8 +92,8 @@ export const GAS_LEAK_NOTICE =
 /** Google Business Profile figures, confirmed by the client (2026-10-30). */
 export const RATING = {
   value: "5.0",
-  // Google Business Profile, checked 2026-12-13. Update when it changes.
-  count: "186",
+  // Google Business Profile, checked 2026-12-23. Update when it changes.
+  count: "192",
   source: "Google Reviews",
 } as const;
 

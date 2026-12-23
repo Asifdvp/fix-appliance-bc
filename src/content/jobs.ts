@@ -727,6 +727,17 @@ export const JOB_FILTERS: JobFilter[] = [
 
 export const getJob = (slug: string) => JOB_LOG.find((job) => job.slug === slug);
 
+/** A job's cover photo as a page image, with the job named in the alt text. */
+export const jobPhoto = (job: JobLogEntry) => ({ url: job.cover, alt: `${job.title} in ${job.town}` });
+
+const STOCK_PHOTO = {
+  url: "/images/photos/hero-technician-washer.jpg",
+  alt: "Appliance repair in progress on a front-load washer",
+} as const;
+
+/** Hero photo of a page: its first real job, or the stock photo when it has none. */
+export const heroPhoto = (job?: JobLogEntry) => (job ? jobPhoto(job) : STOCK_PHOTO);
+
 /** Same appliance first, then same brand, then the rest (curated order breaks ties). */
 export function getRelatedJobs(job: JobLogEntry, count = 3) {
   const score = (other: JobLogEntry) =>

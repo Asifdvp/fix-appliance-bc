@@ -226,8 +226,9 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
         "Most leaks come from worn seals or loose connections. If the housing itself is cracked, the unit needs replacing.",
     },
     {
-      question: "Do you repair InSinkErator disposals?",
-      answer: "Yes, and every other disposal brand.",
+      question: "Why does my disposal keep tripping its reset button?",
+      answer:
+        "A grinding plate that is partly jammed or overloaded, a motor near the end of its life, or a problem at the switch or outlet. If the plate turns freely and the reset still trips, the motor is usually failing and the disposal needs replacing.",
     },
     {
       question: "How long does a garbage disposal last?",

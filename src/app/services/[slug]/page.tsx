@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROUTES, WARRANTY } from "@/constants";
+import { getServiceJobs, heroPhoto, jobPhoto } from "@/content/jobs";
 import { SERVICE_DETAILS, SERVICE_SEO } from "@/content/service-details";
 import { SERVICE_GUIDES } from "@/content/service-guides";
 import { SERVICES } from "@/content/services";
@@ -35,7 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const slug = (await params).slug;
   const seo = SERVICE_SEO[slug];
   if (!getService(slug) || !seo) return {};
-  return pageMetadata({ title: seo.title, description: seo.description, path: ROUTES.service(slug) });
+  const cover = getServiceJobs(slug).jobs[0];
+  return pageMetadata({
+    title: seo.title,
+    description: seo.description,
+    path: ROUTES.service(slug),
+    image: cover && jobPhoto(cover),
+  });
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<Params> }) {
@@ -44,6 +51,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
   const { service, detail } = data;
 
   const seo = SERVICE_SEO[service.slug];
+  const photo = heroPhoto(getServiceJobs(service.slug).jobs[0]);
 
   return (
     <>
@@ -67,8 +75,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         size="sm"
         title={seo?.heading ?? `${detail.name} Repair in Baltimore County`}
         trust={TRUST}
-        image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance repair in progress on a front-load washer"
+        image={photo.url}
+        imageAlt={photo.alt}
       />
       <ServiceOverview service={service} detail={detail} />
       <ServiceProblems service={service} detail={detail} />
