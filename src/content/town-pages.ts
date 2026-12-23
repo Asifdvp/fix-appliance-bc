@@ -7,9 +7,45 @@ import { SERVICE_TOWNS } from "./service-area";
 
 /**
  * Town pages (spec 020). A town gets one only with 3+ real jobs there and 50+ local searches a month (SearchAtlas,
- * 2026-12-13). Each lead names the jobs the owner reported for that town; keep it in step with `jobs.ts`.
+ * 2026-12-13); the home base is the one exception (spec 029). Each lead names the jobs the owner reported for that
+ * town; keep it in step with `jobs.ts`.
  */
 export const TOWN_PAGES: TownPage[] = [
+  {
+    slug: "reisterstown",
+    town: "Reisterstown",
+    lead: "Reisterstown is our home base, so it is the closest town we serve. Recent jobs here include a Whirlpool dryer that stopped heating after an earlier repair had bypassed its safety cutoff, and a Samsung door ice maker blocked by ice.",
+    description:
+      "Appliance repair in Reisterstown, MD (21136), our home base. Dryers, refrigerators, ice makers and every major brand, open 7 days, with a clear quote first.",
+    sections: [
+      {
+        heading: "What We Have Fixed in Reisterstown",
+        paragraphs: [
+          "A Whirlpool electric dryer in Reisterstown had stopped heating. The heating element had burned out, and when we opened the dryer we found why: an earlier repair had bypassed the thermal cutoff, so nothing cut the power when the thermostat failed and the heater overheated. We replaced the element and the thermostat with genuine parts and restored the cutoff, so the safety protection works again.",
+          "The ice maker in the door of a Samsung refrigerator had stopped making ice. Ice had built up in the bottom of its compartment, a common problem on Samsung French-door models. Clearing the buildup was the whole repair; no parts were needed.",
+        ],
+      },
+      {
+        heading: "Dryer and Ice Maker Repair in Reisterstown",
+        paragraphs: [
+          "A dryer that runs but makes no heat usually needs a heating element, thermal fuse or thermostat, and lint is often what made it fail. Never bypass a thermal cutoff or any other safety device to get a dryer heating again: it is there to stop a fire. If you find one bypassed, stop using the dryer until it is put right.",
+          "When a door ice maker stops, look inside its compartment for ice stuck together at the bottom, and do not chip at it with a knife, which can crack the plastic. If ice keeps building up, the cause is usually a fan, a heater or a door seal, and that is what we test.",
+        ],
+      },
+      {
+        heading: "Appliance Repair Near Reisterstown",
+        paragraphs: [
+          "Because our base is in Reisterstown, the communities around it are among the quickest for us to reach, including Glyndon, Owings Mills, Upperco, Hampstead and Finksburg. We repair refrigerators, washers, dryers, dishwashers, ranges, ovens, cooktops, garbage disposals and ice makers from every major brand, from Whirlpool, Samsung, LG and GE to Sub-Zero and Viking.",
+        ],
+      },
+      {
+        heading: "Booking Appliance Repair in Reisterstown",
+        paragraphs: [
+          `We cover Reisterstown ZIP code 21136 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
+        ],
+      },
+    ],
+  },
   {
     slug: "towson",
     town: "Towson",
@@ -198,8 +234,12 @@ const HOME_BASE = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
  * plus any questions written for that town. Fee, warranty and same-day policy live on the home page.
  */
 export function townFaqs(page: TownPage): FaqItem[] {
-  const { name, zips, position } = getServiceTown(page.town);
+  const { name, zips, position, home } = getServiceTown(page.town);
   const zipText = zips.length > 1 ? `ZIP codes ${joinList(zips)} are` : `ZIP code ${zips[0]} is`;
+  // The home base has no distance to give, so it says what being the base means instead.
+  const distance = home
+    ? `${name} is our home base, so it is the closest town we serve.`
+    : `${name} is about ${milesBetween(HOME_BASE.position, position)} miles in a straight line from our base in ${HOME_BASE.name}.`;
   return [
     {
       question: `Do you cover all of ${name}?`,
@@ -207,7 +247,7 @@ export function townFaqs(page: TownPage): FaqItem[] {
     },
     {
       question: `How quickly can you get to ${name}?`,
-      answer: `${name} is about ${milesBetween(HOME_BASE.position, position)} miles in a straight line from our base in ${HOME_BASE.name}. We can often come the same day; otherwise we book the next open slot, 7 days a week.`,
+      answer: `${distance} We can often come the same day; otherwise we book the next open slot, 7 days a week.`,
     },
     {
       question: `What appliance repairs have you done in ${name}?`,

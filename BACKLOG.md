@@ -16,7 +16,8 @@
 - [x] 5 şablon bloq yazısı silindi (redirect /blog); ana səhifə bələdçiləri real yazılardan
 - [x] Xidmət səhifələri ~830–1050 sözə, şəhər səhifələri ~690–750 sözə çatdırıldı; hər səhifənin açar söz xəritəsi (Baltimore County) əhatə olunub (spec 022)
 - [x] (2026-12-13) Zəif səhifələr gücləndirildi: iş səhifələri ~372 → ~561 söz (səbəb, əlamətlər, özün nə edə bilərsən, əlaqəli linklər), 5 qısa brend, 4 qısa yazı, /brands, /service-area, /blog hub-ları; bələdçilərin sonunda xidmət/şəhər/brend linkləri; şəkillər AVIF, hero q50 — mobil Lighthouse median 94–96
-- [ ] Reisterstown, Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır təməli (2026-12-12, `specs/019-seo-foundation`)
+- [x] Reisterstown səhifəsi: baza şəhəri istisnası, 2 real iş (2026-12-23, `specs/029-reisterstown-page`)
+- [ ] Pikesville, Cockeysville, White Marsh: 3 real işə çatanda səhifə açılır (2026-12-12, `specs/019-seo-foundation`, `specs/020-town-pages`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı
 - [x] Qərarlar (2026-12-23): qiymət olaraq yalnız $79 diaqnostika göstərilir, təmir qiyməti baxışdan sonra təklif olunur (qiymət aralığı yazılmır); xidmətlər yalnız saytdakı 9-dur (microwave, dryer vent cleaning, range hood yox); xidmət ərazisi = sahibin 20 şəhərlik siyahısı (aşağıda); saytda gediş haqqı, əlavə haqq, həftə sonu haqqı barədə heç nə yazılmır (zəngdə deyilir); brendlər: hamısı, Miele yox (2026-12-13)
