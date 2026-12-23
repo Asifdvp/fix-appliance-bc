@@ -11,7 +11,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Is it worth repairing a Sub-Zero refrigerator?",
       answer:
-        "Usually, yes. A Sub-Zero is built into the cabinetry and made to be serviced, so even sealed-system work often costs far less than a new built-in unit. In Towson we replaced a corroded evaporator with a genuine Sub-Zero coil instead of replacing the refrigerator.",
+        "Usually, yes. A Sub-Zero is built into the cabinetry and made to be serviced, so even sealed-system work often costs far less than a new built-in unit.",
     },
     {
       question: "Do you repair Wolf ranges and ovens too?",
@@ -23,7 +23,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Is Thermador higher end than Bosch?",
       answer:
-        "Yes. Both are made by BSH, and Thermador is its luxury line: pro-style ranges with Star burners, column refrigerators and built-in wall ovens. Parts are specific to each model, so we read the model and serial number and order the exact genuine part.",
+        "Yes. Both are made by BSH, and Thermador is its luxury line: pro-style ranges with Star burners, column refrigerators and built-in wall ovens.",
     },
     {
       question: "Is it worth repairing a Thermador appliance?",
@@ -64,7 +64,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Is it worth repairing a Whirlpool dryer?",
       answer:
-        "Almost always. The three Whirlpool dryers we repaired recently in Towson and Reisterstown all ran without heating, and each needed a new heating element; on one, we also restored a safety cutoff that an earlier repair had bypassed. That is a small repair next to the price of a new dryer.",
+        "Almost always. A Whirlpool dryer that runs without heat usually needs a heating element, a thermal fuse or a thermostat, a small repair next to the price of a new dryer. Never let anyone bypass a safety cutoff to get the heat back.",
     },
   ],
   samsung: [
@@ -99,14 +99,14 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Do you repair GE ovens and ranges?",
       answer:
-        "Yes, including GE Profile and Café ranges and wall ovens. The usual faults are a failed bake element, a weak igniter on a gas oven, a temperature sensor or a glass-top surface element, like the one we replaced on a GE range in White Marsh.",
+        "Yes, including GE Profile and Café ranges and wall ovens. The usual faults are a failed bake element, a weak igniter on a gas oven, a temperature sensor or a glass-top surface element.",
     },
   ],
   electrolux: [
     {
       question: "Is Electrolux expensive to repair?",
       answer:
-        "Not usually. Electrolux also owns Frigidaire, so many parts are shared and easy to get. Common repairs, such as a washer drive belt, a dryer thermal fuse or a refrigerator water valve, are routine; a new drive belt was all an Electrolux washer in Pikesville needed to spin again.",
+        "Not usually. Electrolux also owns Frigidaire, so many parts are shared and easy to get. Common repairs, such as a washer drive belt, a dryer thermal fuse or a refrigerator water valve, are routine.",
     },
     {
       question: "Why is my Electrolux refrigerator not cooling?",
@@ -118,7 +118,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Why is my KitchenAid dishwasher not cleaning or draining?",
       answer:
-        "Usually a clogged filter, a blocked chopper or a drain pump fault, and one blockage often causes both problems. We clean what can be cleaned first and replace a part only when testing shows it has failed.",
+        "Usually one blockage causes both: food in the filter or the chopper slows the water that sprays the dishes and the water that drains. Clean the filter first; if it still drains slowly, the chopper or the drain pump needs testing.",
     },
     {
       question: "Why won't my KitchenAid oven heat?",
@@ -147,14 +147,14 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Do you repair Frigidaire ovens and ranges?",
       answer:
-        "Yes. Electric Frigidaire ranges most often need a new bake element, and gas models a new igniter when the oven glows but will not heat. Frigidaire parts are widely available, which keeps these repairs affordable.",
+        "Yes. Electric Frigidaire ranges most often need a new bake element, and gas models a new igniter when the oven glows but will not heat.",
     },
   ],
   amana: [
     {
       question: "What is the most common problem with Amana washers?",
       answer:
-        "A top-load washer that fills but will not spin or agitate. It is usually a lid switch or lid lock fault, or a worn drive part such as a coupler. These parts come from Whirlpool designs and are easy to get.",
+        "A top-load washer that fills but will not spin or agitate. It is usually a lid switch or lid lock fault, or a worn drive part such as a coupler.",
     },
     {
       question: "Is it worth fixing an Amana washer?",
@@ -166,7 +166,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Does Sears still repair Kenmore appliances?",
       answer:
-        "You do not need Sears for a Kenmore repair. Other manufacturers built Kenmore appliances, including Whirlpool, LG and Frigidaire, so we read the model number to see who made yours and order the matching genuine part.",
+        "You do not need Sears for a Kenmore repair. We repair Kenmore appliances like any other brand and order the genuine part made for your model.",
     },
     {
       question: "Is it worth repairing a Kenmore refrigerator?",
@@ -183,7 +183,7 @@ export const BRAND_PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
     {
       question: "Can an InSinkErator be repaired, or does it need replacing?",
       answer:
-        "Jams, a tripped reset and leaks at the sink flange or hose connections can be repaired. A disposal that leaks from its body or has seized with rust needs replacing.",
+        "Most faults can be repaired; a leak from the body or a grinding plate seized by rust means a new unit. Before paying for one, check whether yours is still under InSinkErator's in-home warranty, which runs from 1 or 2 years on basic models to as long as 10 years on premium ones.",
     },
   ],
 };

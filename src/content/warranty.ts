@@ -18,7 +18,7 @@ export const WARRANTY_PAGE = {
       heading: "What Our Warranty Covers",
       paragraphs: [
         "If a part we installed fails, or the problem we repaired comes back because of our work, we fix it at no additional charge.",
-        `Warranty periods are ${WARRANTY.short}. The period that applies to your repair is written on your invoice, so keep it with your appliance papers.`,
+        `The period that applies to your repair is written on your invoice, so keep it with your appliance papers.`,
       ],
     },
     {
@@ -47,10 +47,6 @@ export const WARRANTY_PAGE = {
 /** Questions only the warranty page answers; the general warranty question lives on Home (spec 024). */
 export const WARRANTY_FAQS: FaqItem[] = [
   {
-    question: "How do I know how long my repair is covered?",
-    answer: `Check your invoice. It lists the warranty period for your repair: ${WARRANTY.short}.`,
-  },
-  {
     question: "Is a new clog covered after you clear a blockage?",
     answer:
       "No. Clearing a clog removes the blockage that is there on the day. A new blockage later comes from what goes down the drain, not from our repair, so it is not covered.",
@@ -61,8 +57,8 @@ export const WARRANTY_FAQS: FaqItem[] = [
       "No. We install only genuine OEM parts that we source and match to your model, because those are the parts our warranty can stand behind.",
   },
   {
-    question: "Do I pay for a repair covered by the warranty?",
+    question: "What if the problem is not covered by the warranty?",
     answer:
-      "No. A repair covered by our warranty is performed at no additional charge. If the problem turns out not to be covered, we tell you before any work and quote it like any other repair.",
+      "We tell you before any work and quote it like any other repair, so nothing is charged without your approval.",
   },
 ];

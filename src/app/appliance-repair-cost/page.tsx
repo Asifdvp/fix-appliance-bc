@@ -50,7 +50,7 @@ export default function RepairCostPage() {
       <CtaBanner
         id="cost-cta-title"
         title="Get a Clear Quote Before Any Work"
-        description="Book a diagnosis; the service call is credited toward the repair if you go ahead."
+        description="Book a diagnosis online or call us, and we come to your home across Baltimore County."
       />
       <Faq path={ROUTES.cost} title="Repair Cost Questions" />
       <RevealOnScroll />

@@ -12,12 +12,19 @@ or from facts already on the site.
 
 - repair-or-replace: title leads with the 50/50 rule (the most asked PAA question); new washer and dishwasher
   sections.
-- refrigerator-not-cooling: Samsung, GE, LG, Whirlpool/Frigidaire sections; "freezer cold but fridge not cooling".
+- refrigerator-not-cooling: Samsung, GE and LG sections; "freezer cold but fridge not cooling".
 - washer-not-draining: Samsung 5E/5C and LG OE sections, after the numbered causes.
 - dryer-not-heating: gas, Samsung and Maytag sections. dryer-vent-cleaning: "dryer takes two cycles to dry".
 - washer-not-spinning: "washer shaking violently". dishwasher-not-draining: Bosch E24/E25 and LG OE.
 - oven-not-heating and garbage-disposal-not-working: headings carry "electric oven not heating", "garbage disposal
   humming" and "leaking from the bottom".
+
+## Writing rule (content review, 2026-12-23)
+
+One fact, one place per page. Each brand section opens with a direct answer (40–60 words) and then gives what is
+specific to that brand, one real job told once in the whole post, and a check the homeowner can do. The numbered
+"causes" explain the mechanism and leave the jobs to the brand sections. A section with no brand fact and no job
+(Whirlpool/Frigidaire on refrigerator-not-cooling) is left out rather than written as keyword filler.
 
 ## Out of scope
 

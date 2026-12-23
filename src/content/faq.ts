@@ -1,4 +1,4 @@
-import { BOOKING_PHOTOS, CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
+import { BOOKING_PHOTOS, CONTACT, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
 import { JOB_LOG } from "./jobs";
@@ -63,7 +63,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "Who has the best appliance repair service in Baltimore County?",
-    answer: `Judge any company on what you can check: certification, clear pricing, warranty and reviews. We are EPA 608 certified and use genuine OEM parts. Our diagnostic is ${DIAGNOSTIC_FEE}, credited to the repair; our warranty is ${WARRANTY.short}; we publish photos of real jobs; and we hold a ${RATING.value}-star rating from ${RATING.count} ${RATING.source}.`,
+    answer: `Judge any company on what you can check: certification, clear pricing, warranty and reviews. We are EPA 608 certified, we publish photos of real jobs, and we hold a ${RATING.value}-star rating from ${RATING.count} ${RATING.source}.`,
   },
 ];
 
@@ -100,11 +100,6 @@ export const BRAND_FAQS: FaqItem[] = [
     question: "Do you repair brands not listed on this page?",
     answer:
       "Usually, yes: JennAir, Dacor, Fisher & Paykel, Café, Monogram, Speed Queen and Hotpoint, among others. The one brand we do not service is Miele. Tell us the brand and model when you book.",
-  },
-  {
-    question: "What replacement parts do you use?",
-    answer:
-      "We use only genuine OEM parts from your appliance’s manufacturer, never aftermarket parts. We confirm the right part for your model before any work begins.",
   },
   {
     question: "My appliance is still under the manufacturer’s warranty. Can you fix it?",
@@ -157,7 +152,8 @@ export const SERVICE_AREA_FAQS: FaqItem[] = [
 export const CONTACT_FAQS: FaqItem[] = [
   {
     question: "When can I request an appointment?",
-    answer: `Online requests are accepted 24/7. We confirm every request during business hours: ${HOURS.long}.`,
+    answer:
+      "Any time: online requests are accepted 24/7, and we confirm each one during the business hours listed above.",
   },
   {
     question: "What information should I have ready?",

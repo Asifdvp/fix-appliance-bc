@@ -85,7 +85,7 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle: "How Often Should You Clean Your Dryer Vent?",
     title: "How Often Should You Clean Your Dryer Vent (and the Inside of the Dryer)?",
     excerpt:
-      "Failure to clean is the leading factor in home dryer fires. The warning signs, a simple schedule, and the lint we pull out of dryer cabinets.",
+      "Why a clogged dryer vent is a fire risk, the warning signs, a simple cleaning schedule, and the lint we pull out of dryer cabinets.",
     category: "Maintenance",
     appliance: { slug: "dryer", name: "Dryer" },
     date: "Dec 13, 2026",
@@ -260,7 +260,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "When a dryer takes two cycles to dry",
       paragraphs: [
-        "A dryer that needs two cycles is usually short of airflow, not heat. Lint in the vent duct or inside the cabinet slows the air, so the moisture in the drum has nowhere to go. Clean the lint screen and the vent first. If it still takes two cycles with strong airflow at the outside hood, the dryer itself needs checking: on a Whirlpool in Towson that ran but would not dry, the heating element had burned out under lint packed inside the cabinet.",
+        "A dryer that needs two cycles is usually short of airflow, not heat. Lint in the vent duct or inside the cabinet slows the air, so the moisture in the drum has nowhere to go. Clean the lint screen and the vent first; if it still takes two cycles, the airflow test below tells you whether the vent or the dryer is the problem. On a Whirlpool in Towson that ran but would not dry, the heating element had burned out under lint packed inside the cabinet.",
       ],
     },
     {
@@ -318,7 +318,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Usually worth repairing",
       paragraphs: [
-        "Wear parts that fail on their own are usually good repairs: heating elements, fans, belts, pumps, igniters, sensors and valves. Many of our recent jobs were exactly this: a dryer element in Towson, a washer belt in Pikesville, a hidden oven element in Pikesville, a condenser fan in Westminster.",
+        "Wear parts that fail on their own are usually good repairs: heating elements, fans, belts, pumps, igniters, sensors and valves. Many of our recent jobs were exactly this: a dryer element in Towson, a hidden oven element in Pikesville and a condenser fan on a refrigerator in Westminster.",
         "Built-in and premium appliances are a special case. A built-in refrigerator is made to fit its cabinetry, and replacing it can mean changing the kitchen. On a Sub-Zero in Towson, a corrosion leak meant a new evaporator, a big repair that still made sense for that refrigerator.",
       ],
     },
@@ -416,8 +416,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Front-load vs top-load washers",
       paragraphs: [
-        "Front-load washers spin faster and are more sensitive to balance, so a single towel or a pair of jeans can make them stop and retry the spin several times. They also rely on the door lock: if it does not lock, there is no spin. Many have a drain filter at the bottom front that has to be clear before the spin starts.",
-        "Top-load washers often have a lid switch or lid lock instead, and older models may use a motor coupling or transmission that can wear. Newer high-efficiency top-loaders without an agitator also check balance carefully and may spin slowly with bulky items.",
+        "Front-load washers spin faster than most top-loaders and are more sensitive to balance, so a single towel or a pair of jeans can make them stop and retry the spin several times before they give up. High-efficiency top-loaders without an agitator also check balance carefully and may spin slowly with bulky items, so wash a comforter on its own.",
       ],
     },
     {
@@ -522,13 +521,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Samsung dryer not heating",
       paragraphs: [
-        "Samsung electric dryers that stop heating usually have the same causes as other brands: a blown thermal fuse, a failed heating element or a restricted vent. We check airflow first, because a vent problem will make the new part fail too.",
+        "A Samsung dryer that stops heating often shows an HE or hE code, which means the heater did not reach temperature in time. The usual causes are the same as on other brands: a blown thermal fuse, a failed heating element or a restricted vent. Many newer Samsung dryers also have a vent sensor that shows a warning when the duct is restricted; if that warning is on, have the vent cleaned before any part is replaced.",
       ],
     },
     {
       heading: "Maytag dryer not heating",
       paragraphs: [
-        "Maytag has been part of Whirlpool since 2006, and most Maytag dryers are built on the same designs as Whirlpool's. They use the same kind of heating element, thermal fuse and thermostats, so the Whirlpool repairs above apply: check the vent and the lint inside the cabinet, then test the fuse, the thermostats and the element. Never bypass a blown fuse to get the heat back.",
+        "A Maytag electric dryer that tumbles without heat usually has a blown thermal fuse, a failed heating element or a failed thermostat. Maytag has been part of Whirlpool since 2006, and most Maytag dryers share Whirlpool's designs and parts, so the Whirlpool jobs above apply. On many of these models the thermal fuse sits on the blower housing at the back, behind the rear panel, and with the dryer unplugged it can be checked for continuity with a meter.",
       ],
     },
     {
@@ -549,7 +548,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "1. A clogged drain filter (front-load washers)",
       paragraphs: [
         "This is the most common cause we see. Most front-load washers have a drain filter behind a small door at the bottom front. Socks, coins, hair ties and clothing tags slip past the door seal and collect there until water cannot get through.",
-        "If there is a small drain tube next to the filter, empty the water through it first. Then unscrew the filter slowly, let the water run into the pan and pull out whatever is caught in it. On a Samsung FlexWash in Parkville, the filter was packed with a sock, lint and a handful of clothing tags. Cleaning it was the whole repair.",
+        "If there is a small drain tube next to the filter, empty the water through it first. Then unscrew the filter slowly, let the water run into the pan and pull out whatever is caught in it.",
         "Some filters cannot be reached from the front. On an LG washer on a pedestal in Cockeysville, we had to take off the front panel and pull the pump and filter housing out to clear the blockage.",
       ],
       tip: "Check the drain filter every few months, and wash socks and small items in a mesh bag.",
@@ -557,7 +556,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "2. A drain error code",
       paragraphs: [
-        "Many washers stop and show a code when water does not drain in time: 5E or 5C on Samsung, OE on LG. The code tells you the washer saw the problem; it does not say whether the cause is a clog, the hose or the pump. Check the filter and hose first.",
+        "Many washers stop and show a code when water does not drain in time; the Samsung and LG codes are covered below. The code tells you the washer saw the problem, not whether the cause is a clog, the hose or the pump, so check the filter and hose first.",
       ],
     },
     {
@@ -570,13 +569,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "4. A weak drain pump",
       paragraphs: [
-        "A pump can still run and make its usual sound while moving too little water. That is easy to miss. On a Samsung front-load in Parkville, the washer drained slowly for a while and then showed a 5E error. The pump was running, but it could not keep up with a full tub, so we replaced it.",
+        "A pump can still run and make its usual sound while moving too little water, which is easy to miss. The washer drains more and more slowly, and the error often appears only with a full tub, so a small test load can drain fine.",
       ],
     },
     {
       heading: "5. A failed drain pump",
       paragraphs: [
-        "If the filter and hose are clear and you hear nothing when the washer should drain, or only a hum, the pump has likely failed. On an LG front-load in Owings Mills, we opened the cabinet, reached the pump at the base and replaced it.",
+        "If you hear nothing when the washer should drain, or only a hum, and the filter and hose are clear, the pump has likely failed. It sits at the base of the washer and is replaced as a unit.",
       ],
     },
     {
@@ -588,25 +587,25 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "7. Too much detergent",
       paragraphs: [
-        "Too much soap, or regular detergent in a high-efficiency washer, makes suds that slow draining and can trigger an error. Use HE detergent in the amount on the label, and run a rinse cycle to clear the suds.",
+        "Too much soap, or regular detergent in a high-efficiency washer, makes suds that slow draining and can trigger a suds code (5D or Sud on Samsung, Sud on LG) instead of a drain code. Use HE detergent in the amount on the label, and run a rinse cycle to clear the suds.",
       ],
     },
     {
       heading: "Samsung washer not draining: 5E or 5C",
       paragraphs: [
-        "Samsung front-loaders show 5E or 5C when water drains too slowly. Check the drain filter first. On a Samsung FlexWash in Parkville, the filter was full of socks, tags and small items, and clearing it was the whole repair. If the filter is clear, the pump is next: on another Samsung front-loader in Parkville, the pump still ran but moved too little water, and the 5E appeared only with a full tub. A new drain pump fixed it.",
+        "A Samsung washer that shows 5E or 5C is not draining fast enough; older models may show SE or nd for the same fault. The cause is a clogged drain filter, a kinked hose or a weak or failed pump, and the filter is the most common. On a Samsung FlexWash in Parkville, the filter was packed with a sock, lint and clothing tags, and cleaning it was the whole repair. On another Samsung front-loader in Parkville, the pump still ran but was too weak to empty a full tub; a new drain pump fixed it.",
       ],
     },
     {
       heading: "LG washer not draining: OE",
       paragraphs: [
-        "LG washers show OE for a drain problem. On most LG front-loaders the drain filter sits behind a small door at the lower front; clean it first. When the filter and hose are clear and the OE comes back, the pump is next: on an LG in Owings Mills, the drain pump had failed, and a new one fixed it.",
+        "An LG washer that shows OE has not drained in time. Clean the drain filter and check the hose first; if OE comes back with both clear, the drain pump is next. On an LG front-load in Owings Mills, the pump had failed, so we opened the cabinet, reached the pump at the base and replaced it.",
       ],
     },
     {
       heading: "When to call us",
       paragraphs: [
-        "If the filter and hose are clear and the washer still will not drain, or the filter cannot be reached from the front, the pump or its control needs testing. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
+        "If the washer still will not drain after you clean the filter and check the hose, or the filter cannot be reached from the front, the pump or its control needs testing. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
       ],
     },
   ],
@@ -627,7 +626,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "Freezer cold but fridge not cooling: an airflow problem",
       paragraphs: [
         "In most refrigerators the cold is made in the freezer, and a fan pushes it into the fresh food side. When the freezer is still cold but the fridge warms up, that air is not getting through.",
-        "The two usual causes are a failed evaporator fan and a defrost problem that lets ice build up on the evaporator coil until it blocks the fan. We see both often. On an LG side-by-side in Owings Mills, the evaporator fan motor had failed. On a Samsung French-door in Westminster, ice had blocked the fan; a full defrost restored the airflow. A GE top-freezer, also in Westminster, needed both a defrost repair and a new fan motor.",
+        "The two usual causes are a failed evaporator fan and a defrost problem that lets ice build up on the evaporator coil until it blocks the fan. Sometimes it is both, and the fan motor is replaced along with the defrost repair. Fan and defrost repairs are usually quick to diagnose and worth doing.",
       ],
       list: [
         "Frost or ice on the back panel inside the freezer",
@@ -638,7 +637,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Both sections warm, but it is running",
       paragraphs: [
-        "If the refrigerator runs but neither side gets cold, look at the condenser. It gets rid of the heat taken out of the cabinet, and it needs a fan and clean coils to do that. On a GE refrigerator in Westminster, the condenser fan motor had failed, so we replaced it and cleaned the coil.",
+        "If the refrigerator runs but neither side gets cold, look at the condenser. It gets rid of the heat taken out of the cabinet, and it needs a fan and clean coils to do that. If that fan stops or the coils clog, the compressor overheats and shuts itself off, so the refrigerator warms up even though it seems to run.",
         "On many models the coils and fan are behind the kick plate at the bottom or on the back. If the coils are thick with dust or pet hair, cleaning them is the first step. If the fan near the compressor is not spinning while the refrigerator runs, it has likely failed.",
       ],
       tip: "Unplug the refrigerator before cleaning the coils or touching the fan. Use a coil brush and a vacuum, and clean them every 6 to 12 months.",
@@ -653,31 +652,25 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "Low refrigerant: a sealed-system problem",
       paragraphs: [
         "If the fans run, the coils are clean and it still struggles to stay cold, the sealed system may have lost refrigerant through a leak. This work requires EPA 608 certification.",
-        "Three of our recent jobs were exactly this. A GE Monogram built-in in Towson and a Viking French-door in Severna Park were low on refrigerant; we restored the charge and added a certified leak sealant. On a Sub-Zero in Towson, corrosion had caused a leak in the evaporator, so we replaced it with a genuine Sub-Zero coil.",
+        "A built-in Viking French-door in Severna Park was low on refrigerant, so we restored the charge and added a certified leak sealant. On a Sub-Zero in Towson, corrosion had caused a leak in the evaporator, so we replaced it with a genuine Sub-Zero coil.",
       ],
     },
     {
       heading: "Samsung refrigerator not cooling",
       paragraphs: [
-        "On some Samsung French-door models, frost can build up near the top of the evaporator coil until it blocks the evaporator fan. The freezer stays cold while the fresh food side warms up. On a Samsung in Westminster, we fully defrosted the evaporator and cleared the ice from the fan, and cooling came back with no parts replaced. If the ice returns, the defrost parts are tested next.",
+        "A Samsung French-door refrigerator with a cold freezer and a warm fresh food side most often has ice on an evaporator coil blocking its fan. Many Samsung French-door models have a separate evaporator and fan for the fresh food side (Samsung calls it Twin Cooling), so the ice forms behind the fresh food rear panel, and a fan that rattles or scrapes there is a typical sign. On a Samsung in Westminster, a full defrost cleared the fan and the cooling came back with no parts replaced. If the ice returns after a defrost, the defrost heater, sensor or control is tested next.",
       ],
     },
     {
       heading: "GE refrigerator not cooling",
       paragraphs: [
-        "Three recent GE jobs show how one symptom can have different causes. On a GE in Westminster, the condenser fan motor had failed, so the compressor overheated and shut off; we replaced the motor and cleaned the coil. On a GE top-freezer, also in Westminster, we repaired a defrost problem and replaced the evaporator fan motor. The GE Monogram in Towson was low on refrigerant. The symptoms overlap, so the cause is found by testing.",
+        "A GE refrigerator that stops cooling usually has a failed condenser fan motor, a defrost problem or a failed evaporator fan, and less often a refrigerant leak. Our recent GE jobs cover all of these. In Westminster, a failed condenser fan motor had let the compressor overheat; we replaced the motor and cleaned the coil. A GE top-freezer, also in Westminster, needed a defrost repair and a new evaporator fan motor. On the GE Monogram in Towson, refrigerant had leaked out; restoring the charge and adding a certified sealant brought the cooling back. The symptoms overlap, so we test before replacing anything.",
       ],
     },
     {
       heading: "LG refrigerator not cooling",
       paragraphs: [
-        "On an LG side-by-side in Owings Mills that stopped cooling, the evaporator fan motor had failed. That fan moves cold air from the evaporator into the fresh food side, so without it the refrigerator warmed up. We replaced the fan motor behind the freezer's rear panel. A silent fan when you open the freezer door and press the light switch is the sign to look for.",
-      ],
-    },
-    {
-      heading: "Whirlpool and Frigidaire refrigerators not cooling",
-      paragraphs: [
-        "Whirlpool and Frigidaire refrigerators fail in the same places as other brands: the evaporator fan, the defrost system, the condenser fan and the start relay. Go through the checks at the top of this guide first. If the freezer is cold and the fridge is warm, start with airflow and defrost; if both are warm, start with the condenser.",
+        "An LG side-by-side with a cold freezer and a warm fresh food side most often has a failed evaporator fan motor. The fan sits behind the freezer's rear panel and blows cold air through a duct into the fresh food side, so when it stops, only the fridge warms up. On an LG side-by-side in Owings Mills, that motor had failed, and a new one brought the cooling back. If both sections are warm on an LG with a linear compressor, the compressor or its control board needs testing with a meter.",
       ],
     },
     {
@@ -726,7 +719,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "4. Something stuck in the drain pump",
       paragraphs: [
-        "If the filter, disposal and hose are clear, the drain pump is next. A piece of glass, a fruit pit or a bone can block the pump so it hums but does not move water. Many dishwashers show a drain error code when this happens, for example E24 or E25 on Bosch.",
+        "If the filter, disposal and hose are clear, the drain pump is next. A piece of glass, a fruit pit or a bone can block the pump so it hums but does not move water. Many dishwashers show a drain error code when this happens; the Bosch and LG codes are covered below.",
         "On some models the pump can be reached under the filter; on others the dishwasher has to come out. If you are not comfortable taking it apart, this is a good point to call.",
       ],
     },
@@ -751,7 +744,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "LG dishwasher not draining: OE",
       paragraphs: [
-        "LG dishwashers show OE when water is left in the tub at the end of a cycle. Clean the filter, check the drain hose and the disposal, then run a drain cycle. If OE comes back with all three clear, the drain pump is next. A dishwasher that drains but leaves dishes dirty is a different problem: on an LG in Westminster, the circulation pump that feeds the spray arms had failed.",
+        "An LG dishwasher that shows OE has water left in the tub at the end of a cycle. On most LG models the filter is a two-part assembly: twist out the cylinder filter, lift out the flat mesh filter under it and rinse both. Then check the drain hose and the disposal and run a drain cycle. If OE comes back with all three clear, the drain pump is next, and that is a repair for a technician.",
       ],
     },
     {
@@ -929,7 +922,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "When to call a professional",
       paragraphs: [
-        "If you have cleaned the coils and checked the gaskets and the refrigerator still runs non-stop, the issue is likely electrical or in the sealed system. We are EPA 608 certified for sealed-system work and can diagnose the cause and give you a clear quote.",
+        "If you have cleaned the coils and checked the gaskets and the refrigerator still runs non-stop, the issue is likely electrical or in the sealed system. We find the cause and give you a clear quote before any work.",
       ],
     },
   ],

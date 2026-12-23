@@ -9,7 +9,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Reliable Refrigerator & Freezer Repair",
     intro: [
       "A warm refrigerator puts your food at risk within hours. We diagnose cooling, ice and water problems, explain what we find and give you a clear quote before any work begins. Some repairs are finished on the first visit; others need a part to be ordered, and we schedule a return visit to complete them.",
-      "We also perform refrigerator sealed-system repairs — refrigerant leaks, compressors, evaporators and condensers. We are EPA Section 608 certified, which is required for this work. We service freezers and built-in models too.",
+      "We also service freezers, built-in and counter-depth models, and the sealed system itself.",
     ],
     types: ["French-door", "Side-by-side", "Top & bottom freezer", "Built-in", "Counter-depth", "Wine & beverage"],
     problems: [
@@ -60,7 +60,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Gas, Electric & Dual-Fuel Ranges",
     intro: [
       "We repair gas, electric, induction and dual-fuel ranges, from burners and surface elements to the oven below, including igniters, bake and broil elements, sensors and control boards.",
-      "After any gas repair we check the connections for leaks before we leave. If you smell gas, leave the home and call your gas utility or 911 first.",
+      "Before you call, note whether the range is gas, electric or induction, and write down any error code on the display; it helps us bring the right part.",
     ],
     types: ["Gas range", "Electric range", "Induction range", "Dual fuel", "Slide-in", "Freestanding"],
     problems: [

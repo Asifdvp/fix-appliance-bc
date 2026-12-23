@@ -183,8 +183,6 @@ export const SERVICE_AREA_PAGE = {
     eyebrow: "Communities we serve",
     title: "Find Appliance Repair Near You",
     description: `Our ${SERVICE_TOWNS.length} main towns. The full list of communities we cover, county by county, follows below.`,
-    /** Same hours as `HOURS`, in the card's wording. */
-    hours: "Open 7 days · Mon–Sat 7AM–9PM · Sun 8AM–8PM",
   },
   coverage: {
     eyebrow: "Full coverage",
@@ -199,17 +197,10 @@ export const SERVICE_AREA_PAGE = {
   },
   cta: {
     title: "Don’t See Your Town?",
-    description:
-      "We often help customers just outside these areas. Call us with your address and we will tell you honestly whether we can schedule a visit.",
+    description: "We often help customers just outside these areas. Give us a call and we will check your address.",
   },
   faqTitle: "Service Area Questions",
 } as const;
-
-/** One line under the town name on the desktop card. */
-export const townNote = ({ name, home }: ServiceTown) =>
-  home
-    ? `Our home base. Appliance repair for homes in ${name}.`
-    : `Appliance repair for homes in ${name} and the surrounding neighborhoods.`;
 
 /** In-page anchor of a town card on the Service Area page (job pages link to it). */
 export const townAnchor = (name: string) => `town-${name.toLowerCase().replace(/\s+/g, "-")}`;

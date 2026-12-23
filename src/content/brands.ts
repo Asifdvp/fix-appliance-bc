@@ -140,7 +140,7 @@ const PROFILES: ProfileInput[] = [
     ],
     more: [
       "Viking ranges are built for high heat, and many Viking range problems are ignition related: igniters that crack or get wet, spark modules that keep clicking and oven igniters that weaken over time. These are good repairs that keep a pro-style range working for years.",
-      "Viking refrigerators and dishwashers are usually built in, so replacing them would mean changing the kitchen around them. Repairing in place is almost always the better value, including sealed-system work, which we handle under our EPA 608 certification. On a recent job in Severna Park, restoring the refrigerant charge brought a Viking French-door refrigerator back to temperature.",
+      "Viking refrigerators and dishwashers are usually built in, so replacing them would mean changing the kitchen around them. Repairing in place is almost always the better value, including sealed-system work, which we handle under our EPA 608 certification.",
     ],
     description:
       "Viking repair in Baltimore County: ranges that will not light, ovens that will not heat, refrigerators that stop cooling. Real local jobs, clear quote first.",
@@ -179,9 +179,9 @@ const PROFILES: ProfileInput[] = [
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Ranges",
     appliances: ["refrigerator", "icemaker", "washer", "dryer", "range"],
-    lead: "Samsung ice makers, refrigerators, front-load washers and ranges are frequent calls. We read the error code, find the cause and fix it.",
+    lead: "Samsung ice makers, refrigerators, front-load washers and ranges are frequent calls, repaired in your home with a clear quote first.",
     about:
-      "Samsung is one of the brands we repair most. Our recent Samsung jobs include an iced-up refrigerator in Westminster, an ice maker in Reisterstown, two washers that would not drain and a cracked glass cooktop in Parkville.",
+      "Samsung is one of the brands we repair most. Many Samsung appliances report a fault with a code on the display, so write the code down before you call; it tells us where to start.",
     issues: [
       {
         title: "Fresh food section getting warm",
@@ -208,7 +208,7 @@ const PROFILES: ProfileInput[] = [
     appliances: ["refrigerator", "washer", "dryer", "dishwasher"],
     lead: "LG refrigerators, washers, dryers and dishwashers repaired in your home, with a clear quote before any work begins.",
     about:
-      "Our recent LG jobs cover almost the whole line: two front-load washers that would not drain, a side-by-side refrigerator with a failed evaporator fan motor, a dishwasher circulation pump and a gas dryer full of lint.",
+      "LG makes nearly every kind of home appliance, and our recent LG jobs cover most of them: washers, a refrigerator, a dishwasher and a gas dryer.",
     issues: [
       {
         title: "Front-load washer not draining (OE)",
@@ -236,7 +236,7 @@ const PROFILES: ProfileInput[] = [
     appliances: ["refrigerator", "washer", "range", "cooktop", "dishwasher"],
     lead: "GE refrigerators, washers, ranges, cooktops and dishwashers repaired with upfront pricing.",
     about:
-      "GE Appliances also makes the Profile, Café and Monogram lines, and we repair all of them. Recent GE jobs include refrigerators in Westminster and Towson, a front-load washer leaking at the door in Owings Mills and a glass-top range in White Marsh.",
+      "GE Appliances also makes the Profile, Café and Monogram lines, and we repair all of them. GE is one of the brands we see most often, in refrigerators, front-load washers and glass-top ranges.",
     issues: [
       {
         title: "Refrigerator getting warm",
@@ -305,7 +305,6 @@ const PROFILES: ProfileInput[] = [
       },
     ],
     more: [
-      "Because KitchenAid is a Whirlpool brand, a KitchenAid dishwasher, refrigerator or range often shares its design with a Whirlpool or Maytag model. That helps in two ways: the failure patterns are well known, and the right genuine part is usually easy to find. We match the model number to the exact part before ordering.",
       "KitchenAid dishwashers are built in, so most repairs happen with the dishwasher pulled partly out of the cabinet. KitchenAid refrigerators and ranges are often in kitchens where replacing them would mean changing cabinetry or counters, which makes a repair the better value in most cases.",
     ],
     description:
@@ -321,7 +320,7 @@ const PROFILES: ProfileInput[] = [
     appliances: ["washer", "dryer", "oven", "refrigerator", "icemaker", "dishwasher"],
     lead: "Maytag washers, dryers, ovens and refrigerators are built to last, and the right part usually brings them back.",
     about:
-      "Maytag has been part of Whirlpool since 2006, so it shares many parts with Whirlpool models. Recent Maytag jobs: a failed bake element hidden under the oven floor in Pikesville, and an ice maker freezing up in Westminster that needed a new water inlet valve.",
+      "Maytag has been part of Whirlpool since 2006, so it shares many parts with Whirlpool models. Our recent Maytag jobs were an electric oven in Pikesville and an ice maker in Westminster.",
     issues: [
       {
         title: "Oven not heating",
@@ -347,8 +346,7 @@ const PROFILES: ProfileInput[] = [
     products: "Refrigerators · Ranges · Ice makers",
     appliances: ["refrigerator", "range", "icemaker"],
     lead: "Frigidaire refrigerators, ranges and ice makers repaired with an honest diagnosis and a written quote.",
-    about:
-      "Frigidaire is part of Electrolux and one of the most common refrigerator and range brands in homes. Parts are widely available, which helps keep repairs affordable.",
+    about: "Frigidaire is part of Electrolux and one of the most common refrigerator and range brands in homes.",
     issues: [
       {
         title: "Ice maker not making ice",
@@ -364,8 +362,8 @@ const PROFILES: ProfileInput[] = [
       },
     ],
     more: [
-      "Most Frigidaire problems are well understood: ice makers that stop, fresh food sections that warm up because of a fan or defrost problem, and ranges with a failed bake element or igniter. The parts are widely available, which helps keep these repairs affordable compared with a replacement.",
-      "Because Frigidaire is part of Electrolux, some Frigidaire and Electrolux models share parts and designs. We match the model and serial number to the exact genuine part before ordering, so the repair is done right the first time the part arrives.",
+      "Frigidaire parts are widely available, which keeps most repairs affordable compared with a replacement.",
+      "Some Frigidaire and Electrolux models share parts and designs, so we match the model and serial number to the exact genuine part before ordering, and the repair is done right the first time the part arrives.",
     ],
     description:
       "Frigidaire repair in Baltimore County: ice makers, refrigerators warm on the fresh food side, ranges and ovens that will not heat. Clear quote, OEM parts.",
@@ -392,10 +390,6 @@ const PROFILES: ProfileInput[] = [
         title: "Dryer runs but no heat",
         text: "A thermal fuse, thermal cutoff or heating element, often after lint build-up.",
       },
-    ],
-    more: [
-      "Amana appliances are usually simple, sturdy designs built on Whirlpool platforms. That keeps repairs straightforward: the parts that wear, such as fans, thermal fuses, lid switches and drive parts, are well known and widely available, so most Amana repairs cost far less than a replacement.",
-      "When an Amana refrigerator stops cooling, we check the condenser coils and fans and the defrost system first, because those are the common causes on everyday models. On washers and dryers, we test the lid lock, the drive parts and the heating circuit before ordering anything.",
     ],
     description:
       "Amana repair in Baltimore County: refrigerators that will not cool, top-load washers that will not spin, dryers with no heat. Whirlpool-family OEM parts.",
@@ -437,7 +431,7 @@ const PROFILES: ProfileInput[] = [
     headline: "InSinkErator Disposal Repair in Baltimore County",
     lead: "Jammed, humming or leaking InSinkErator disposals cleared, repaired or replaced, with a clear quote first. We work on every other disposal brand too.",
     about:
-      "InSinkErator invented the garbage disposal and has been part of Whirlpool since 2022. Some problems clear on the spot; a disposal that leaks from its own body usually needs replacing, and we tell you that honestly instead of patching it.",
+      "InSinkErator invented the garbage disposal and has been part of Whirlpool since 2022. Most of its models have a hex socket and a red reset button on the bottom, so many jams and power problems are cleared on the spot.",
     issues: [
       {
         title: "Humming but not grinding",
@@ -457,8 +451,7 @@ const PROFILES: ProfileInput[] = [
       },
     ],
     more: [
-      "Most InSinkErator problems fall into three groups: jams, power and leaks. A jam is the most common and is often cleared on the spot by turning the grinding plate from below with a hex key and pressing the reset button. A power problem can be the reset, the wall switch, the outlet under the sink or the breaker, and we check them in that order. Leaks depend on where the water comes from: the sink flange, the dishwasher hose and the drain connection can be repaired, while a leak from the body of the unit means the internal seal has failed.",
-      "When a disposal has seized with rust, keeps tripping its reset or leaks from the body, replacement is the honest answer. On a recent job in Cockeysville, corrosion had locked the grinding plate, and a new unit was the right fix. We install the new disposal, connect it to the drain and the dishwasher, remove the dishwasher knockout plug when needed and test everything for leaks before we leave.",
+      "On a recent job in Cockeysville, corrosion had locked the grinding plate of a disposal, and a new unit was the right fix. When we install one, we connect it to the drain and the dishwasher, remove the dishwasher knockout plug when needed and test everything for leaks before we leave.",
     ],
     description:
       "InSinkErator disposal repair in Baltimore County: humming, jammed, leaking or dead disposals cleared, repaired or replaced. Clear quote before any work.",

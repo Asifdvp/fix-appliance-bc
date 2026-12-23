@@ -118,9 +118,7 @@ export const COMMITMENTS = [
   "We inspect your appliance, identify the problem and explain our findings.",
   "You receive a clear repair quote before any work begins. You decide whether to proceed.",
   FEE_TERMS,
-  "If replacing makes more financial sense than repairing, we will tell you.",
   "We complete the approved repair with genuine OEM parts.",
-  `Open seven days a week: ${HOURS.long}. Online requests accepted 24/7.`,
 ];
 
 export const VETERANS_PROGRAM = {
@@ -158,7 +156,8 @@ export const ABOUT_FAQS: FaqItem[] = [
   },
   {
     question: "Will you tell me if a repair is not worth it?",
-    answer: "Yes. If replacing the appliance makes more financial sense than repairing it, we will tell you honestly.",
+    answer:
+      "Yes, after the diagnosis and before you pay for any repair. A common guide is the 50/50 rule: if the appliance is past half of its expected life and the repair costs more than half the price of a comparable new one, replacing it usually makes more sense.",
   },
   {
     question: "What are your hours?",

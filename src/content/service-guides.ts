@@ -25,12 +25,12 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Freezer Repair and Sealed-System Work",
       paragraphs: [
         "We repair freezers in side-by-side, French-door, top-freezer and bottom-freezer refrigerators,. A freezer that will not freeze, builds up frost or runs nonstop usually has a fan, defrost or sealed-system problem.",
-        "Sealed-system repairs, such as refrigerant leaks, evaporators and compressors, require EPA Section 608 certification, which we have. On a GE Monogram in Towson and a Viking in Severna Park, both refrigerators were low on refrigerant; we restored the charge and added a certified leak sealant.",
+        "Sealed-system work is the largest refrigerator repair. On a GE Monogram in Towson and a Viking in Severna Park, both refrigerators were low on refrigerant; we restored the charge and added a certified leak sealant.",
       ],
     },
     {
       heading: "Samsung, LG, Whirlpool, GE and Sub-Zero Refrigerator Repair",
-      paragraphs: ["We repair every major refrigerator brand. Recent jobs show what usually fails:"],
+      paragraphs: ["Recent jobs show what usually fails on the brands people ask about most:"],
       list: [
         "Samsung refrigerator repair: ice blocking the evaporator fan in a French-door model in Westminster",
         "LG refrigerator repair: a failed evaporator fan motor in a side-by-side in Owings Mills",
@@ -82,7 +82,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Dryer Repair Near You",
       paragraphs: [
         `If you are searching for dryer repair near me in ${TOWNS}, we can usually help. Our dryer repair service covers electric and gas dryers, ${HOURS.long}, with same-day appointments when the schedule allows.`,
-        `Most dryer calls are about heat: the drum turns, but clothes stay damp. We test the heating circuit or the gas system to find the failed part, and we check the airflow, because a blocked vent will make a new part fail too. ${FEE}`,
+        `Most dryer calls are about heat: the drum turns, but clothes stay damp. We test the heating circuit or the gas system to find the failed part. ${FEE}`,
       ],
     },
     {
@@ -96,7 +96,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       list: [
         "Whirlpool dryer repair: the brand in most of our recent dryer jobs; two in Towson needed new heating elements, and one in Reisterstown had a thermal cutoff bypassed in an earlier repair",
         "Samsung dryer repair: no heat from a blown thermal fuse or failed element, usually after a restricted vent",
-        "LG dryer repair: gas and electric models, including lint cleaning inside the cabinet",
+        "LG dryer repair: gas and electric models; d80, d90 and d95 codes mean the vent is restricted, and tE points to the temperature sensor",
         "Maytag dryer repair: a Whirlpool-family design, so parts and repairs are much the same as Whirlpool",
       ],
       paragraphs: ["We repair every major dryer brand. What we see most:"],
@@ -131,7 +131,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "What You Can Check First",
       paragraphs: [
-        "If water stays in the bottom, clean the filter under the lower spray arm and run the garbage disposal, since most dishwashers drain into it. If dishes come out wet, check the rinse aid. Both are worth doing before you book. If they do not, the pump, the heater or the control usually needs testing.",
+        "If dishes come out wet, check the rinse aid first: most dishwashers, and condensation-dry models such as Bosch in particular, need it to dry well. If they still come out wet with rinse aid, the heater or the control that powers it needs testing.",
       ],
     },
     {
@@ -183,7 +183,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Induction and Dual-Fuel Ranges",
       paragraphs: [
         "Induction ranges heat the pan with coils and electronics instead of a hot element, so diagnosis means testing boards, coils and sensors. On a premium induction range in Towson, the oven needed a new temperature sensor; we pulled the range out, removed the rear panel and replaced it.",
-        "Dual-fuel ranges combine gas burners with an electric oven, so they can have problems from both sides: ignition on top, elements and sensors below. We repair both, and we check every gas connection before we leave.",
+        "Dual-fuel ranges combine gas burners with an electric oven, so they can have problems from both sides: ignition on top, elements and sensors below. We repair both.",
       ],
     },
   ],
@@ -198,7 +198,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Gas Oven Repair",
       paragraphs: [
-        "In a gas oven, the igniter has to get hot enough before the gas valve opens. A weak igniter glows but does not get there, so the oven takes a long time to light or never does. It is one of the most common gas oven repairs we see. Gas valves and safety thermostats can fail too, and after any gas oven repair we check for leaks before we leave.",
+        "Gas oven repair is most often the igniter, one of the most common oven repairs we see. The gas valve and the safety thermostat can fail too. After any gas oven repair we check for leaks before we leave.",
       ],
     },
     {
@@ -221,7 +221,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Error Codes and Self-Clean Problems",
       paragraphs: [
         "An error code tells us which circuit the oven thinks has a problem, usually the temperature sensor, the door lock or the control. Write the code down before you call; it helps us bring the right part.",
-        "Some ovens stop working right after a self-clean cycle, because the very high heat can blow a thermal fuse or damage a control. A door that stays locked after self-cleaning usually has a failed lock motor or switch. Both are repairable.",
+        "Some ovens stop working right after a self-clean cycle, because the very high heat can blow a thermal fuse or damage a control. Both are repairable.",
       ],
     },
   ],
@@ -236,26 +236,26 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Gas Cooktop Repair",
       paragraphs: [
-        "On a gas cooktop, burners that click nonstop, click without lighting or light unevenly usually have a wet or dirty igniter, a worn igniter, a stuck switch or a spark module fault. Cleaning sometimes fixes it; otherwise we replace the part. After any gas repair we check for leaks before we leave.",
+        "On a gas cooktop, burners that click nonstop, click without lighting or light unevenly usually have a wet or dirty igniter, a worn igniter, a stuck switch or a spark module fault. Cleaning sometimes fixes it; otherwise we replace the part.",
       ],
     },
     {
       heading: "Electric Cooktop Repair and Glass Cooktop Repair",
       paragraphs: [
-        "On electric cooktops, a dead burner is usually a failed radiant element or the switch that controls it. On a GE glass-top range in White Marsh, we raised the glass and replaced a radiant element. A cracked glass cooktop can be replaced too, as we did on a Samsung in Parkville. Stop using a cracked glass top until it is replaced.",
+        "On electric cooktops, a dead burner is usually a failed radiant element or the switch that controls it. On a GE glass-top range in White Marsh, we raised the glass and replaced a radiant element. A cracked glass cooktop can be replaced too, as we did on a Samsung in Parkville.",
       ],
     },
     {
       heading: "Induction Cooktop Repair",
       paragraphs: [
-        "Induction cooktops use electronics instead of a hot element: coils, power boards and touch controls. When one zone stops working or the controls do not respond, we test the board and coil for that zone before ordering a part. Make sure your cookware is induction-compatible first; a magnet should stick to the bottom.",
+        "Induction cooktops use electronics instead of a hot element: coils, power boards and touch controls. Make sure your cookware is induction-compatible first; a magnet should stick to the bottom. If the display shows an error code, write it down before you call: it usually points to one zone or to the electronics overheating.",
       ],
     },
     {
       heading: "Is a Cooktop Worth Repairing?",
       paragraphs: [
         "Usually, yes. A single element, burner, switch or igniter is a straightforward repair, and the rest of the cooktop keeps working for years. A cracked glass top costs more, and on an older cooktop the price of the glass can come close to a new unit, so we quote it first and let you decide.",
-        "While you wait for the repair, use the burners that still work, and do not use a cracked glass top or a gas burner that will not stay lit.",
+        "While you wait for the repair, use the burners that still work, and do not use a gas burner that will not stay lit.",
       ],
     },
     {
@@ -275,7 +275,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Garbage Disposal Repair Near You",
       paragraphs: [
         `Need garbage disposal repair near me? We repair and replace disposals across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows. We work on every disposal brand, InSinkErator included.`,
-        `Jams and tripped resets are often fixed on the spot. A disposal that has seized with rust or leaks from its body needs replacing, and we tell you which one it is before any work. ${FEE}`,
+        `We tell you before any work whether a repair or a new unit makes more sense. ${FEE}`,
       ],
     },
     {
@@ -294,7 +294,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "InSinkErator Repair",
       paragraphs: [
-        "InSinkErator makes most of the disposals sold in the US. Humming without grinding means a jam; no sound means a tripped reset, the switch or the power; water under the sink can come from the connections, which can be fixed, or the body, which cannot. The same logic applies to every other brand.",
+        "InSinkErator makes most of the disposals sold in the US, and most of its models have the hex socket and the red reset button on the bottom, so the steps above apply. Many InSinkErator models also come with an in-home service warranty from the manufacturer, so check the model's warranty period before paying for a repair or a new unit.",
       ],
     },
     {
@@ -318,7 +318,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Ice Maker Repair Near You",
       paragraphs: [
-        `Looking for ice maker repair near me? We repair refrigerator ice makers across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows. We do not service freestanding, under-counter or commercial ice machines.`,
+        `Looking for ice maker repair near me? We repair refrigerator ice makers across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows.`,
         `Refrigerator ice maker repair starts with the water: supply, filter, inlet valve and fill tube. Then the ice maker itself. We find which part is responsible before replacing anything. ${FEE}`,
       ],
     },

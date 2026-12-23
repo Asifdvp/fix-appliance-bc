@@ -11,7 +11,7 @@ export const REPAIR_COST_PAGE = {
   description: `What appliance repair costs with Fix Appliance: a ${DIAGNOSTIC_FEE} service call credited toward the repair, and a written quote before any work begins.`,
   hero: {
     eyebrow: "Pricing",
-    lead: `Every repair starts with a ${DIAGNOSTIC_FEE} service call and diagnosis. We find the cause, then quote the repair in writing before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} is credited toward the repair; if you don't, it is the only charge.`,
+    lead: `Every repair starts with a ${DIAGNOSTIC_FEE} service call and diagnosis, and is quoted in writing before any work begins. Here is how our pricing works and what makes a repair cost more or less.`,
     trust: [`${DIAGNOSTIC_FEE} Service Call`, "Credited Toward the Repair", "Written Quote First", WARRANTY.title],
   },
   sections: [
@@ -59,11 +59,7 @@ export const REPAIR_COST_FAQS: FaqItem[] = [
   {
     question: "Do appliance repair technicians charge by the hour?",
     answer:
-      "Some do. We give you a written quote for the whole repair, parts and labor, before any work starts, so you know the total before you agree.",
-  },
-  {
-    question: "Can you tell me what a repair will cost before you see the appliance?",
-    answer: `We can tell you what usually causes a problem, but the repair is quoted after the diagnosis, once we know which part failed. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead.`,
+      "Some do, and then the total is only known once the job is finished. We quote the whole repair as one total, parts and labor included.",
   },
   {
     question: "What is the most expensive part to replace on a washing machine?",

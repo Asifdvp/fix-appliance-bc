@@ -31,7 +31,7 @@ export const STEPS: Step[] = [
   {
     label: "Step four",
     title: "Quality Repair & Warranty",
-    description: `We complete the approved repair with genuine OEM parts and back it with our warranty: ${WARRANTY.short}.`,
+    description: `We complete the approved repair with genuine OEM parts and back it with our parts and labor warranty.`,
     tag: WARRANTY.title,
     tone: "green",
     icon: ShieldCheckIcon,

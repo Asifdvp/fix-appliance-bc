@@ -128,7 +128,7 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
     guide: "refrigerator-not-cooling",
   },
   "samsung-range-glass-cooktop": {
-    why: "Glass-ceramic cooktops handle high heat, but a hard impact, a heavy pot dropped on an edge or a sudden temperature shock can crack them. Once there is a crack, heat and daily use can make it spread, and spills can run through to the elements and wiring underneath. That is why a cracked glass top should not be used. Replacing the glass restores the cooktop; the elements and controls underneath are usually fine and are tested once the new top is in place.",
+    why: "Glass-ceramic cooktops handle high heat, but a hard impact, a heavy pot dropped on an edge or a sudden temperature shock can crack them. Once there is a crack, heat and daily use can make it spread, and spills can run through to the elements and wiring underneath. Replacing the glass restores the cooktop; the elements and controls underneath are usually fine and are tested once the new top is in place.",
     signs: [
       "A visible crack or chip anywhere on the glass",
       "Spills seeping under the edge of the cooktop",
@@ -161,7 +161,7 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
     guide: "oven-not-heating",
   },
   "lg-washer-drain-pump": {
-    why: "The drain pump pushes water from the tub into the drain hose. Pumps can fail from age, from small objects that damage the impeller or from running dry against a blockage. When the pump stops completely, the washer cannot drain or spin and usually shows a drain error such as OE on LG. Since a clogged drain filter causes the same symptoms, the filter is always checked first. If it is clear and the pump is silent or only hums, the pump needs replacing.",
+    why: "The drain pump pushes water from the tub into the drain hose. Pumps can fail from age, from small objects that damage the impeller or from running dry against a blockage. When the pump stops completely, the washer cannot drain or spin and usually shows a drain error such as OE on LG. Since a clogged drain filter causes the same symptoms, the filter is always checked first.",
     signs: [
       "Water left in the drum at the end of a cycle",
       "An OE code on the display",
@@ -212,18 +212,18 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
       "Ice production that stops, then returns after a thaw, then stops again",
       "Icicles forming where the fill tube enters the freezer",
     ],
-    diy: "Switch the ice maker off and let the ice thaw, and check that the freezer is not set colder than about 0°F. If it keeps freezing up, the water inlet valve behind the rear panel usually needs replacing.",
+    diy: "Check that the freezer is not set colder than about 0°F. If the ice maker keeps freezing up after it thaws, the inlet valve needs testing.",
     guide: "ice-maker-not-working",
   },
   "samsung-flexwash-drain-filter-clog": {
-    why: "Socks, tags, coins and hair ties can slip past the door gasket of a front-load washer and travel with the water into the drain path. The drain filter is there to catch them before they reach the pump. As items build up, water drains more slowly until the washer stops with a drain error. Cleaning the filter fixes it, and because the filter protects the pump from damage, cleaning it every few months prevents a bigger repair later.",
+    why: "Socks, tags, coins and hair ties can slip past the door gasket of a front-load washer and travel with the water into the drain path. The drain filter is there to catch them before they reach the pump. As items build up, water drains more slowly until the washer stops with a drain error. Cleaning the filter fixes it, and because the filter protects the pump, a clean filter also prevents a bigger repair later.",
     signs: [
       "Water draining slower than usual",
       "A drain error code partway through the cycle",
       "Clothes coming out wetter than normal",
       "A rattling sound from the bottom front of the washer",
     ],
-    diy: "Unplug the washer, put a shallow pan and towels down and clean the drain filter. Do it every few months, and wash socks and small items in a mesh bag.",
+    diy: "Unplug the washer, put a shallow pan and towels down and clean the drain filter; doing it every few months keeps the drain clear.",
     guide: "washer-not-draining",
   },
   "lg-refrigerator-evaporator-fan-motor": {
@@ -256,7 +256,7 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
       "An oven error code that points to the sensor",
       "An oven thermometer reading far from the set temperature",
     ],
-    diy: "An oven thermometer on the middle rack tells you how far off the oven is. Replacing the sensor means pulling the range out and removing the rear panel with the power off, so it is best left to a technician.",
+    diy: "An oven thermometer on the middle rack tells you how far off the oven is. Replacing the sensor itself is best left to a technician.",
     guide: "oven-not-heating",
   },
   "ge-refrigerator-defrost-evaporator-fan": {
@@ -289,7 +289,7 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
       "A squealing sound when the drum should speed up",
       "Clothes soaking wet at the end of the cycle",
     ],
-    diy: "Balance the load and check that the door locks. If the motor runs but the drum stays still, the belt has likely slipped or broken, and replacing it means opening the cabinet.",
+    diy: "Balance the load and check that the door locks. A belt is replaced by opening the cabinet, so leave that to a technician.",
     guide: "washer-not-spinning",
   },
   "dryer-lint-buildup-cleaning": {

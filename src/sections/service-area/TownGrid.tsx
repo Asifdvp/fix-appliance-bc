@@ -1,6 +1,6 @@
 import { BOOK_HREF, ROUTES } from "@/constants";
-import { SERVICE_AREA_PAGE, SERVICE_TOWNS, townAnchor, townNote } from "@/content/service-area";
-import { townPageFor } from "@/content/town-pages";
+import { SERVICE_AREA_PAGE, SERVICE_TOWNS, townAnchor } from "@/content/service-area";
+import { townCardFacts, townPageFor } from "@/content/town-pages";
 import { ArrowRightIcon, MapPinIcon } from "@/shared/icons";
 import { Section, SectionHeader } from "@/shared/ui";
 
@@ -8,7 +8,8 @@ const COPY = SERVICE_AREA_PAGE.towns;
 
 /**
  * "Communities we serve": one card per town. A town with its own page links there; the others open the booking dialog.
- * Phones: two compact columns (pin band, name, county, ZIP). From `md`: the desktop card with ZIP band, note and hours.
+ * Phones: two compact columns (pin band, name, county, ZIP). From `md`: the desktop card with ZIP band, the town's
+ * distance from our base and, where we have them, its repairs on the site.
  */
 export default function TownGrid() {
   return (
@@ -30,6 +31,7 @@ export default function TownGrid() {
           const zips = `ZIP ${town.zips.join(" · ")}`;
           const id = townAnchor(town.name);
           const page = townPageFor(town.name);
+          const facts = townCardFacts(town);
           return (
             <li key={town.name} id={id} className="scroll-mt-24">
               <a
@@ -57,11 +59,13 @@ export default function TownGrid() {
                       {town.county}
                     </span>
                   </div>
-                  <p className="hidden text-[13px] leading-4.75 text-ink-500 md:block">{townNote(town)}</p>
+                  <p className="hidden text-[13px] leading-4.75 text-ink-500 md:block">{facts.note}</p>
                   <div className="mt-auto flex items-center justify-between gap-2 pt-1 md:pt-2">
                     <span className="text-[11px] font-semibold text-ink-600 md:hidden">{zips}</span>
-                    <span className="hidden text-[13px] font-semibold text-ink-600 md:block">{COPY.hours}</span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-hover">
+                    {facts.jobs && (
+                      <span className="hidden text-[13px] font-semibold text-ink-600 md:block">{facts.jobs}</span>
+                    )}
+                    <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold text-brand-hover">
                       <span className="hidden md:inline">{page ? "View" : "Book"}</span>
                       <ArrowRightIcon className="size-3.5 transition-transform duration-180 group-hover:translate-x-0.5 md:size-3.75" />
                     </span>

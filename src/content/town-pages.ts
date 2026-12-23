@@ -1,7 +1,5 @@
-import { DIAGNOSTIC_FEE, HOURS, WARRANTY } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { FaqItem, LatLng, ServiceTown, TownPage } from "@/types";
-import { brandLabel, getBrand } from "./brands";
 import { JOB_LOG } from "./jobs";
 import { HOME_TOWN, SERVICE_TOWNS } from "./service-area";
 
@@ -37,18 +35,12 @@ export const TOWN_PAGES: TownPage[] = [
           "Because our base is in Reisterstown, the communities around it are among the quickest for us to reach, including Glyndon, Owings Mills, Upperco, Hampstead and Finksburg. We repair refrigerators, washers, dryers, dishwashers, ranges, ovens, cooktops, garbage disposals and ice makers from every major brand, from Whirlpool, Samsung, LG and GE to Sub-Zero and Viking.",
         ],
       },
-      {
-        heading: "Booking Appliance Repair in Reisterstown",
-        paragraphs: [
-          `We cover Reisterstown ZIP code 21136 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
-        ],
-      },
     ],
   },
   {
     slug: "pikesville",
     town: "Pikesville",
-    lead: "We repair appliances in Pikesville homes in ZIP code 21208. Our recent Pikesville jobs were a Maytag electric oven with a failed bake element hidden under the oven floor and an Electrolux front-load washer whose drum would not spin.",
+    lead: "We repair appliances in Pikesville homes in ZIP code 21208. Our recent Pikesville jobs were a Maytag electric oven and an Electrolux front-load washer.",
     description:
       "Appliance repair in Pikesville, MD (21208): ovens, front-load washers and every major brand, with a clear quote before any work and genuine OEM parts.",
     sections: [
@@ -72,12 +64,6 @@ export const TOWN_PAGES: TownPage[] = [
           "We also work in the communities around Pikesville, including Owings Mills, Randallstown and Woodlawn. Whatever the brand, from Whirlpool, Samsung, LG and GE to Bosch and Sub-Zero, we diagnose first and quote the repair before any work starts.",
         ],
       },
-      {
-        heading: "Booking Appliance Repair in Pikesville",
-        paragraphs: [
-          `We cover Pikesville ZIP code 21208 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
-        ],
-      },
     ],
   },
   {
@@ -90,7 +76,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "What We Have Fixed in Cockeysville",
         paragraphs: [
-          "A garbage disposal in Cockeysville made noise when switched on but no longer ground anything. Corrosion inside had locked the grinding plate, so it made noise but could not grind. A disposal seized by rust is not worth repairing, so we installed a new one, covered by a one-year warranty.",
+          "A garbage disposal in Cockeysville made noise when switched on but no longer ground anything: corrosion inside had locked the grinding plate. A disposal seized by rust is not worth repairing, so we installed a new one, covered by a one-year warranty.",
           "An LG front-load washer on a pedestal had a blocked drain filter. We took off the front panel, pulled out the drain pump and filter housing, removed the blockage and cleaned both. No parts were needed.",
         ],
       },
@@ -107,26 +93,14 @@ export const TOWN_PAGES: TownPage[] = [
           "We also cover the towns around Cockeysville, including Timonium, Lutherville, Hunt Valley, Sparks and Phoenix. We repair refrigerators, washers, dryers, dishwashers, ovens and more from every major brand, and every repair starts with a diagnosis and a clear quote.",
         ],
       },
-      {
-        heading: "Booking Appliance Repair in Cockeysville",
-        paragraphs: [
-          `We cover Cockeysville ZIP code 21030 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
-        ],
-      },
     ],
   },
   {
     slug: "towson",
     town: "Towson",
-    faqs: [
-      {
-        question: "Do you repair high-end appliances in Towson?",
-        answer:
-          "Yes. In Towson we have repaired a built-in Sub-Zero that needed a new evaporator coil, a GE Monogram built-in that was low on refrigerant and a pro-style induction range.",
-      },
-    ],
     lead: "We drive in from Reisterstown and repair appliances in Towson homes across ZIP codes 21204 and 21286. Recent Towson jobs include two Whirlpool dryers, a Sub-Zero and a GE Monogram refrigerator, and an induction range.",
-    description: `Appliance repair in Towson, MD: refrigerators, washers, dryers, ovens and more. Real local jobs, genuine OEM parts, ${DIAGNOSTIC_FEE} diagnostic credited to the repair.`,
+    description:
+      "Appliance repair in Towson, MD: refrigerators, built-ins, dryers, ovens and more. Real local jobs, genuine OEM parts and a $79 diagnostic credited to the repair.",
     sections: [
       {
         heading: "What We Have Fixed in Towson",
@@ -141,12 +115,6 @@ export const TOWN_PAGES: TownPage[] = [
           "Sealed-system work on refrigerators requires EPA 608 certification, which we have, so refrigerator repair in Towson can be done in place, built-ins included, even when the refrigerator is low on refrigerant or leaking. For dryers, we test the heating circuit and check the airflow on every visit, because a blocked vent or lint inside the cabinet will make a new element fail too.",
         ],
       },
-      {
-        heading: "Booking Appliance Repair in Towson",
-        paragraphs: [
-          `We cover Towson ZIP codes 21204 and 21286 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
-        ],
-      },
     ],
   },
   {
@@ -159,21 +127,15 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "What We Have Fixed in Westminster",
         paragraphs: [
-          "Four of our five recent Westminster jobs were refrigerators or ice makers. A Samsung French-door was warm on the fresh food side because ice had blocked the evaporator fan; a full defrost restored the airflow. A GE refrigerator was warming up because its condenser fan motor had failed, so we replaced the motor and cleaned the coil. A GE top-freezer needed a defrost repair and a new evaporator fan motor. A Maytag ice maker kept freezing up until we replaced the water inlet valve behind the rear panel.",
-          "The fifth job was an LG dishwasher that was no longer washing dishes. We pulled it out, tipped it back to reach the base and replaced the circulation pump.",
+          "A Samsung French-door was warm on the fresh food side because ice had blocked the evaporator fan; a full defrost restored the airflow. A GE refrigerator was warming up because its condenser fan motor had failed, so we replaced the motor and cleaned the coil. A GE top-freezer needed a defrost repair and a new evaporator fan motor. A Maytag ice maker kept freezing up until we replaced the water inlet valve behind the rear panel.",
+          "An LG dishwasher was no longer washing dishes. We pulled it out, tipped it back to reach the base and replaced the circulation pump.",
         ],
       },
       {
         heading: "Refrigerator Repair in Westminster",
         paragraphs: [
-          "Most refrigerator problems we see in Westminster come down to airflow: a fan that stops, or a defrost problem that ices over the coil. Those are usually quick to diagnose and worth repairing. When the fans and coils check out and it still will not cool, we test the sealed system, which requires the EPA 608 certification we hold.",
-          "Ice makers that freeze up are another common Westminster call. A water inlet valve that does not shut off fully lets in extra water, which freezes in the fill tube or around the ice maker until it locks up. Replacing the valve stops it. Until then, switching the ice maker off keeps the problem from getting worse.",
-        ],
-      },
-      {
-        heading: "Booking Appliance Repair in Westminster",
-        paragraphs: [
-          `We cover Westminster ZIP codes 21157 and 21158 in Carroll County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
+          "Before you call, note which side is warm. A cold freezer with a warm fresh food side points to airflow: open the freezer, press the light switch and listen for the fan, and look for frost on the back panel. If both sides are warm, check that the coils at the bottom or back are clean and that the fan by the compressor runs. Fan and defrost repairs are usually worth doing; if they check out, we test the sealed system under our EPA 608 certification.",
+          "If an ice maker keeps freezing up, switch it off at the ice maker until it is checked. Thawing it brings the ice back only for a while, because the extra water that froze it is still getting in.",
         ],
       },
     ],
@@ -195,14 +157,8 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Washer and Refrigerator Repair in Owings Mills",
         paragraphs: [
-          "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most front-load problems involve one of them. For refrigerators, a warm fresh food side with a cold freezer usually points to the evaporator fan or the defrost system. Being next to our Reisterstown base makes Owings Mills one of the quickest places for us to reach.",
-          "Dishes coming out wet is not always a broken dishwasher. Check the rinse aid first. If dishes are still wet and there is no steam at the end of the cycle, the heater or the control that powers it needs testing, as on the Whirlpool we repaired here.",
-        ],
-      },
-      {
-        heading: "Booking Appliance Repair in Owings Mills",
-        paragraphs: [
-          `We cover Owings Mills ZIP code 21117 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
+          "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most front-load problems involve one of them. For refrigerators, a warm fresh food side with a cold freezer usually points to the evaporator fan or the defrost system.",
+          "Dishes coming out wet is not always a broken dishwasher. Check the rinse aid first. If dishes are still wet and there is no steam at the end of the cycle, the heater or the control that powers it needs testing.",
         ],
       },
     ],
@@ -217,8 +173,8 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "What We Have Fixed in Parkville",
         paragraphs: [
-          "All three of our recent Parkville jobs were Samsung appliances. A Samsung front-load washer drained more and more slowly and finally showed a 5E error; the pump was still running but too weak to empty a full tub, so we replaced it, working in a narrow laundry closet. A Samsung FlexWash had a drain filter packed with a sock, lint and clothing tags, and cleaning it was the whole repair.",
-          "The third job was a Samsung electric range with a cracked glass top. We replaced the glass and switched on every burner to confirm each one heats properly.",
+          "A Samsung front-load washer drained more and more slowly and finally showed a 5E error; the pump was still running but too weak to empty a full tub, so we replaced it, working in a narrow laundry closet. A Samsung FlexWash had a drain filter packed with a sock, lint and clothing tags, and cleaning it was the whole repair.",
+          "A Samsung electric range had a cracked glass top. We replaced the glass and switched on every burner to confirm each one heats properly.",
         ],
       },
       {
@@ -226,12 +182,6 @@ export const TOWN_PAGES: TownPage[] = [
         paragraphs: [
           "A Samsung washer with a 5E or 5C code has a drain problem: the filter, the hose or the pump. Clean the drain filter first; if the code comes back, the pump needs testing. A cracked glass cooktop should not be used until it is replaced, because spills can reach the elements and wiring underneath.",
           "We repair every other brand in Parkville too, from Whirlpool, GE and LG to Bosch and KitchenAid. Whatever the brand, we diagnose first, quote the repair before any work and use genuine OEM parts. If a part has to be ordered, we schedule a return visit to finish the job.",
-        ],
-      },
-      {
-        heading: "Booking Appliance Repair in Parkville",
-        paragraphs: [
-          `We cover Parkville ZIP code 21234 in Baltimore County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
         ],
       },
     ],
@@ -246,8 +196,8 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "What We Have Fixed in Severna Park",
         paragraphs: [
-          "Two of our recent Severna Park jobs were dryers full of lint. On an LG gas dryer, lint had collected around the burner and beneath the drum, out of sight inside the cabinet; we vacuumed it out and cleared the burner area. On another dryer, heavy lint had built up around the blower and motor and under the drum.",
-          "The third job was a built-in Viking French-door refrigerator that had stopped cooling. It was low on refrigerant, so we restored the charge and added a certified leak sealant, and the cooling came back.",
+          "On an LG gas dryer, lint had collected around the burner and beneath the drum, out of sight inside the cabinet; we vacuumed it out and cleared the burner area. On a second dryer, heavy lint had built up around the blower and motor and under the drum, and we cleaned the cabinet out.",
+          "A built-in Viking French-door refrigerator had stopped cooling. It was low on refrigerant, so we restored the charge and added a certified leak sealant, and the cooling came back.",
         ],
       },
       {
@@ -255,12 +205,6 @@ export const TOWN_PAGES: TownPage[] = [
         paragraphs: [
           "Lint that gets past the screen settles inside the cabinet, where it slows drying and can catch fire near a heater or gas burner. If drying times have crept up, have the inside of the dryer cleaned before something fails. For built-in refrigerators like Viking, we repair in place, including sealed-system work under our EPA 608 certification.",
           "A simple routine prevents most of the dryer problems we found here: clean the lint screen after every load, have the vent duct cleaned at least once a year, and have the inside of the dryer cleaned every year or two, more often with a large family.",
-        ],
-      },
-      {
-        heading: "Booking Appliance Repair in Severna Park",
-        paragraphs: [
-          `We cover Severna Park ZIP code 21146 in Anne Arundel County. Book online any time, or call us ${HOURS.long}. Same-day appointments are available when our schedule allows. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead, every repair uses genuine OEM parts, and our standard warranty is ${WARRANTY.short}.`,
         ],
       },
     ],
@@ -285,34 +229,28 @@ function milesBetween(a: LatLng, b: LatLng) {
   return Math.round(2 * 3958.8 * Math.asin(Math.sqrt(h)));
 }
 
-/** Names and proper adjectives keep their capital mid-sentence: "FlexWash washer", "French-door refrigerator". */
-const KEEPS_CAPITAL = /^(French\b|[A-Z][a-z]*[A-Z])/;
-
-/** A model written for a heading, as it reads mid-sentence: "Built-in dishwasher" → "built-in dishwasher". */
-const asPhrase = (model: string) =>
-  KEEPS_CAPITAL.test(model) ? model : model.charAt(0).toLowerCase() + model.slice(1);
-
-/** "Whirlpool electric dryer (2 jobs)", one entry per brand and appliance type, from the town's real jobs. */
-function townJobLabels(town: string) {
-  const counts = new Map<string, number>();
-  for (const { brand, appliance, model } of getTownJobs(town)) {
-    const profile = getBrand(brand);
-    const label = `${profile ? `${brandLabel(profile, appliance)} ` : ""}${asPhrase(model)}`;
-    counts.set(label, (counts.get(label) ?? 0) + 1);
-  }
-  return [...counts].map(([label, count]) => (count > 1 ? `${label} (${count} jobs)` : label));
+/** Desktop town card (Service Area page): what is true of this town only, so no two cards read the same. */
+export function townCardFacts({ name, position, home }: ServiceTown) {
+  const jobs = getTownJobs(name).length;
+  return {
+    note: home
+      ? "Our home base."
+      : `About ${milesBetween(HOME_TOWN.position, position)} miles from our base in ${HOME_TOWN.name}.`,
+    jobs: jobs ? `${jobs} ${jobs === 1 ? "repair" : "repairs"} on this site` : undefined,
+  };
 }
 
 /**
- * Town page FAQ (spec 024): only facts that differ by town (ZIP codes, distance from our base, the jobs done there)
- * plus any questions written for that town. Fee and warranty questions live on the home page.
+ * Town page FAQ (spec 024): only facts that differ by town (ZIP codes, distance from our base), plus any questions
+ * written for that town. The town's jobs are already on the page (job cards, "What We Have Fixed"), so no answer
+ * lists them again; fee and warranty questions live on the home page.
  */
 export function townFaqs(page: TownPage): FaqItem[] {
   const { name, zips, position, home } = getServiceTown(page.town);
   const zipText = zips.length > 1 ? `ZIP codes ${joinList(zips)} are` : `ZIP code ${zips[0]} is`;
-  // The home base has no distance to give, so it says what being the base means instead.
+  // The home base has no distance to give.
   const distance = home
-    ? `${name} is our home base, so it is the closest town we serve.`
+    ? "We are based here."
     : `${name} is about ${milesBetween(HOME_TOWN.position, position)} miles in a straight line from our base in ${HOME_TOWN.name}.`;
   return [
     {
@@ -322,10 +260,6 @@ export function townFaqs(page: TownPage): FaqItem[] {
     {
       question: `How quickly can you get to ${name}?`,
       answer: `${distance} We can often come the same day; otherwise we book the next open slot, 7 days a week.`,
-    },
-    {
-      question: `What appliance repairs have you done in ${name}?`,
-      answer: `Recent ${name} jobs: ${joinList(townJobLabels(name))}. Each repair is written up with photos on this page.`,
     },
     ...(page.faqs ?? []),
   ];

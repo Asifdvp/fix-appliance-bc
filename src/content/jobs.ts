@@ -214,11 +214,11 @@ const JOBS: JobSource[] = [
     problem:
       "When we opened this LG gas dryer for service, we found lint built up around the burner, in a spot that cannot be seen from outside the machine.",
     diagnosis:
-      "Lint collected around the gas burner and beneath the drum, out of sight inside the cabinet. Even if you clean the lint screen after every load, some lint can still get past it. Lint near the burner can ignite. A fire that starts inside the dryer can damage its wiring and other components, then spread beyond the appliance into the home.",
+      "Lint collected around the gas burner and beneath the drum, out of sight inside the cabinet. The lint screen does not catch all of it, so some always gets past. Lint near the burner can ignite. A fire that starts inside the dryer can damage its wiring and other components, then spread beyond the appliance into the home.",
     repair:
       "With the dryer opened up, we vacuumed the lint from beneath the drum and cleared it from around the burner. We finished with the burner area clear and the cabinet clean. No parts were replaced. Cleaning removes the lint that routine filter cleaning leaves behind.",
     parts: [],
-    tip: "Clean the lint screen after every load, but know it does not catch everything. Regular cleaning of the inside of the dryer helps reduce fire risk, because lint near a gas burner is a hazard that cannot be seen from outside.",
+    tip: "Have the inside of a gas dryer cleaned every year or two. Lint near the burner is a fire hazard that cannot be seen from outside.",
     photos: [
       ["2", "Before", "Lint collected around the gas burner"],
       ["1", "During", "Vacuuming lint from beneath the drum"],
@@ -238,7 +238,7 @@ const JOBS: JobSource[] = [
     summary:
       "A garbage disposal made noise when switched on but no longer ground food scraps. Corrosion inside blocked the grinding plate, so we installed a new unit.",
     problem:
-      "The disposal made noise when switched on, but it no longer ground up food scraps. Waste stayed in the sink instead of being cleared down the drain.",
+      "Waste stayed in the sink instead of going down the drain: the unit ran and made noise, but nothing was being ground.",
     diagnosis:
       "Corrosion inside the unit was keeping the grinding plate from turning freely. The plate does the work of breaking food into small pieces. When rust and buildup lock it up, the motor can still run and make noise, but nothing gets ground.",
     repair:
@@ -315,13 +315,13 @@ const JOBS: JobSource[] = [
     summary:
       "The glass cooktop on a Samsung electric range was cracked. We installed a new glass top and tested every burner to confirm each one heats properly.",
     problem:
-      "The glass cooktop on this Samsung electric range was cracked. A crack in the glass can let spills and moisture reach the parts underneath, which is why a cracked top is more than a cosmetic problem.",
+      "The range's glass top had cracked, which is more than a cosmetic problem: it should not be used until it is replaced.",
     diagnosis:
-      "A cracked glass top should not be used. Spills can reach the heating elements and wiring underneath, and a crack can spread with heat and daily use. Replacing the glass is the safe fix.",
+      "The glass itself was the damaged part, so replacing the glass top was the fix, with every burner tested once the new top was on.",
     repair:
       "We replaced the glass cooktop and installed the new glass top on the range. Once it was in place, we switched the burners on and tested them. All of the burners were heating on the new glass.",
     parts: ["Glass cooktop"],
-    tip: "Stop using a range as soon as you see a crack in the glass top. Spills can reach the elements and wiring underneath. If you can do it safely, switch the range off at the breaker until the glass is replaced.",
+    tip: "Lift pots instead of sliding them, and keep heavy items off the glass when the cooktop is not in use. An impact near an edge is a common way glass tops crack.",
     photos: [
       ["1", "Before", "Cracked glass cooktop"],
       ["2", "After", "New glass top installed and heating"],
@@ -392,12 +392,11 @@ const JOBS: JobSource[] = [
       "An LG front-load washer was not draining. We opened the cabinet to reach the drain pump at the base and replaced it with a new pump.",
     problem:
       "The LG front-load washer in the laundry room was not draining. A washer that will not drain usually cannot finish its cycle, and the clothes inside stay wet.",
-    diagnosis:
-      "The drain pump pushes water out of the washer and into the drain hose. When the pump stops working, the water has nowhere to go. A blocked drain filter can look the same, so it is worth checking on many washers. Here the pump itself had to be replaced.",
+    diagnosis: "The drain pump itself had failed, so the water had nowhere to go and the pump had to be replaced.",
     repair:
       "We opened up the washer to reach the drain pump, took out the old pump and fitted a new drain pump in its place.",
     parts: ["Drain pump"],
-    tip: "Before assuming the pump has failed, check the drain filter, which on many front-loaders sits behind a small door at the lower front. Standing water after a cycle, slow draining or a humming sound without draining are common warning signs.",
+    tip: "Standing water after a cycle, slow draining or a humming sound without draining are common warning signs. Booking a check early keeps the pump from straining against a blockage.",
     photos: [
       ["cover", "Before", "Front-load washer that would not drain"],
       ["1", "During", "Opening the washer to reach the drain pump"],
@@ -415,8 +414,7 @@ const JOBS: JobSource[] = [
     symptom: "Stopped cooling, low on refrigerant",
     summary:
       "A built-in Viking French-door refrigerator stopped cooling. We found it low on refrigerant, restored the charge and added sealant, and cooling came back.",
-    problem:
-      "The built-in French-door refrigerator stopped cooling. Food in both the fresh food and freezer sections was no longer being kept cold.",
+    problem: "Food in both the fresh food and freezer sections was no longer being kept cold.",
     diagnosis:
       "The system was low on refrigerant. Refrigerant is the fluid that picks up heat from inside the compartments and carries it away. With too little of it in the loop, the evaporator cannot absorb enough heat, and the inside warms up. We emptied the freezer, took off the evaporator panel and inspected the coil and fan.",
     repair:
@@ -442,9 +440,9 @@ const JOBS: JobSource[] = [
     symptom: "Dryer ran but gave no heat",
     summary:
       "A Whirlpool electric dryer was not heating. We tested the heating circuit and replaced the heating element with a genuine Whirlpool factory-certified part.",
-    problem: "The electric dryer was not heating, so clothes stayed wet no matter how long the cycle ran.",
+    problem: "Clothes stayed wet no matter how long the cycle ran.",
     diagnosis:
-      "We opened the dryer to reach the heater housing and tested the heating circuit with a multimeter. In an electric dryer, the heating element is a coil of wire that glows hot while air flows past it. When the element or its circuit can no longer carry current, the drum may still turn, but no heat is made. The test pointed us to the heating element.",
+      "We opened the dryer to reach the heater housing and tested the heating circuit with a multimeter. The test pointed to the heating element.",
     repair:
       "We removed the old heating element and installed a new one in its place. The new part came in a box labeled Whirlpool Corporation Factory Certified Parts. We use only OEM parts, never aftermarket, so the dryer is fixed with the part it was built for.",
     parts: ["Heating element"],
@@ -495,9 +493,9 @@ const JOBS: JobSource[] = [
     problem:
       "The ice maker in this Maytag refrigerator was freezing up. An ice maker relies on a steady, measured flow of water, so a freeze-up can point to a problem somewhere in the water supply.",
     diagnosis:
-      "We removed the ice maker assembly from its compartment for inspection. The repair came down to the water inlet valve behind the rear panel. On many models, a worn inlet valve can drip or fill poorly, and that extra water can freeze in the fill tube or around the ice maker.",
+      "We took the ice maker assembly out of its compartment to inspect it. The fix was not the ice maker but the water inlet valve that feeds it.",
     repair:
-      "We replaced the water inlet valve. The new valve went in behind the rear panel, and we made up the water line connections to it. The ice maker assembly, which we had taken out for inspection, then went back into its compartment.",
+      "We fitted a new water inlet valve behind the rear panel and made up the water line connections to it, then put the ice maker assembly back in its compartment.",
     parts: ["Water inlet valve"],
     tip: "If ice builds up around the ice maker, do not chip at it with a knife or other sharp tool. Switch the ice maker off and let it thaw first, because sharp tools can damage plastic parts and water lines.",
     photos: [
@@ -522,11 +520,11 @@ const JOBS: JobSource[] = [
     problem:
       "The drain filter on this Samsung FlexWash washer was clogged. FlexWash is a front-load washer with a small second washer mounted on top. A clog in the filter can slow or stop draining.",
     diagnosis:
-      "The filter was packed with a sock and lint, and more socks, clothing tags and small items came out of it. A blocked drain filter slows or stops draining, because water cannot pass through it. Small items can slip past the door seal and end up there.",
+      "The filter was packed with a sock and lint, and more socks, clothing tags and small items came out of it. A blocked drain filter slows or stops draining, because water cannot pass through it.",
     repair:
       "We cleared the filter, pulled out the socks, tags and small items, and cleaned it before putting it back. No parts were replaced, because the blockage was the whole problem.",
     parts: [],
-    tip: "Zip small items such as socks into mesh bags and check pockets before each load. Coins, tags and other bits can slip past the door seal and end up in the drain filter, so a quick look inside now and then helps.",
+    tip: "Zip socks and other small items into mesh bags, and check pockets before each load.",
     photos: [
       ["cover", "Before", "Samsung FlexWash washer"],
       ["1", "During", "Drain filter clogged with a sock and lint"],
@@ -546,11 +544,10 @@ const JOBS: JobSource[] = [
     summary:
       "An LG side-by-side refrigerator stopped cooling. We removed the freezer rear panel to reach the evaporator fan and replaced the evaporator fan motor.",
     problem:
-      "This LG side-by-side refrigerator had stopped cooling. When a fridge warms up, the compressor is not always the cause, so the first job is working out where the cold air is being lost.",
+      "When a fridge warms up, the compressor is not always the cause, so the first job was working out where the cold air was being lost.",
     diagnosis:
-      "The evaporator fan moves cold air from the evaporator coil through the freezer and into the fresh-food side. When the fan stops, a refrigerator can warm up even while the compressor keeps running. On this job, the evaporator fan motor was the part that needed replacing.",
-    repair:
-      "We removed the freezer rear panel to reach the evaporator fan, then replaced the evaporator fan motor. Once the new motor was in, we put the freezer back together with the rear panel secured in place.",
+      "The evaporator fan motor had failed, so cold air was no longer being moved from the freezer into the fresh food side.",
+    repair: "With the freezer's rear panel off, we fitted the new fan motor, then put the panel back and secured it.",
     parts: ["Evaporator fan motor"],
     tip: "A new buzzing or scraping noise from the freezer, or food that warms up while the fridge still seems to run, can point to a fan problem. Keep the vents inside free of packages so cold air can move.",
     photos: [
@@ -592,15 +589,14 @@ const JOBS: JobSource[] = [
     model: "Induction range",
     symptom: "Oven needed a new temperature sensor",
     summary:
-      "The oven on a premium induction electric range needed a new temperature sensor. We pulled the range out, removed the rear panel and replaced the sensor.",
+      "The oven on a premium induction electric range needed a new temperature sensor, which we replaced from the back of the range.",
     problem:
-      "The oven on this premium induction electric range needed a new temperature sensor. The range was installed in the kitchen, so the first step was getting safe access to the back of it.",
-    diagnosis:
-      "The oven temperature sensor tells the control how hot the oven is, so the control knows when to turn the heat on and off. When a sensor starts to fail, an oven can run at the wrong temperature or show an error code. On this range, the sensor was the part that needed replacing.",
+      "The problem was in the oven of this premium induction range, not the cooktop. The range was installed in the kitchen, so the first step was getting safe access to the back of it.",
+    diagnosis: "We traced the fault to the oven temperature sensor.",
     repair:
       "We pulled the range out and removed the rear panel to reach the sensor. Then we replaced the oven temperature sensor, refitted the panel and slid the range back into place. Afterward the range was back in use in the kitchen.",
     parts: ["Oven temperature sensor"],
-    tip: "If an oven bakes unevenly or runs hotter or cooler than the dial says, a sensor may be involved. An oven thermometer set on the middle rack can help you spot a pattern between the setting and the real heat.",
+    tip: "If an oven bakes unevenly or runs hotter or cooler than the dial says, a sensor may be involved. If the display shows an error code, write it down before you call.",
     photos: [
       ["cover", "Before", "Pro-style induction range in the kitchen"],
       ["2", "During", "Range pulled out with the rear panel off"],
@@ -619,11 +615,11 @@ const JOBS: JobSource[] = [
     summary:
       "A GE top-freezer refrigerator had a defrost problem. We repaired the defrost issue and also replaced the evaporator fan motor behind the freezer panel.",
     problem:
-      "This GE top-freezer refrigerator had a defrost problem in the freezer, where the evaporator coil sits behind the rear panel.",
+      "The trouble was in the freezer, where the evaporator coil and its defrost parts sit behind the rear panel.",
     diagnosis:
-      "We removed the rear evaporator cover in the freezer to reach the evaporator and the defrost components. When defrost fails, frost can cover the evaporator and block airflow. The evaporator fan moves cold air from the freezer into the fresh-food section, so a weak fan can leave that section warm. We worked on both the defrost system and the fan.",
+      "We removed the rear evaporator cover in the freezer to reach the evaporator and the defrost components. Both the defrost system and the evaporator fan needed work.",
     repair:
-      "We repaired the defrost issue. We also replaced the evaporator fan motor, which was an additional repair on this job. Fixing both parts of the system helps the cold air move through the refrigerator the way it was designed to.",
+      "With the cover off, we fixed the defrost fault and, as an additional repair, fitted a new evaporator fan motor, so cold air moves through the refrigerator the way it was designed to.",
     parts: ["Evaporator fan motor"],
     tip: "Frost that builds up on the back wall of the freezer can be a sign of a defrost problem. If the fresh-food section starts to warm while the freezer still feels cold, the airflow between them may be the cause.",
     photos: [
@@ -642,15 +638,15 @@ const JOBS: JobSource[] = [
     model: "Front-load washer with pedestal",
     symptom: "Blocked drain filter and pump housing",
     summary:
-      "A blocked drain filter was the problem on an LG front-load washer on a pedestal. We removed the blockage and cleaned the filter and the pump housing.",
+      "A blocked drain filter was the problem on an LG front-load washer on a pedestal. Reaching it meant taking off the front panel, and no parts were needed.",
     problem:
       "This LG front-load washer, which sits on a pedestal, had a blocked drain filter. A blockage in that spot can slow or stop draining and make the drain pump work harder.",
     diagnosis:
-      "Small items such as socks, coins and hair ties can get past the drum and collect in the drain filter. To reach the drain system, we took off the front panel. We then pulled the drain pump and filter housing out of the washer to get at the blockage.",
+      "To reach the drain system, we took off the front panel. We then pulled the drain pump and filter housing out of the washer to get at the blockage.",
     repair:
-      "We removed the blockage and cleaned both the drain filter and the pump housing. No parts were replaced on this job, because clearing and cleaning the drain system was the whole repair.",
+      "With the pump and filter housing out, we cleared the blockage and cleaned the filter and the housing. No parts were replaced on this job, because clearing and cleaning the drain system was the whole repair.",
     parts: [],
-    tip: "Most LG front-loaders have a drain filter behind a small access door at the lower front. Checking it every few months helps you catch coins, socks and hair ties before they build up into a blockage.",
+    tip: "Checking the drain filter every few months catches coins, socks and hair ties before they build up into a blockage.",
     photos: [
       ["cover", "Before", "LG front-load washer on its pedestal"],
       ["2", "During", "Front panel removed to reach the drain system"],
@@ -668,14 +664,13 @@ const JOBS: JobSource[] = [
     symptom: "Front-load washer drum won’t spin",
     summary:
       "The drum of an Electrolux front-load washer would not spin. We exposed the drum pulley, replaced the drive belt and set the washer back in place.",
-    problem:
-      "The drum on this Electrolux front-load washer would not spin. On many washers with this fault, the machine can still fill and drain, so the problem becomes obvious at the spin stage.",
+    problem: "The fault showed at the spin stage: the drum stayed still when it should have spun.",
     diagnosis:
-      "A drive belt links the motor to the drum pulley. When the belt slips or breaks, the motor can run while the drum stays still, even though the washer can still fill and drain. That is why the belt is one of the first things to check when a drum won’t spin.",
+      "A drive belt links the motor to the drum pulley, and on this washer the belt had failed, so the motor could no longer turn the drum.",
     repair:
       "We exposed the drum pulley and fitted a new drive belt around it. With the belt in place, we returned the washer to its spot and the job was done.",
     parts: ["Drive belt"],
-    tip: "A squeal or burning-rubber smell during a spin, or a washer that fills and drains but never spins, can point to belt wear. Avoid overloading the drum, since heavy loads put extra strain on the belt.",
+    tip: "A squeal or burning-rubber smell during a spin can point to belt wear. Avoid overloading the drum, since heavy loads put extra strain on the belt.",
     photos: [
       ["1", "During", "Drum pulley exposed for the new drive belt"],
       ["cover", "After", "Washer back in place after the belt replacement"],
@@ -692,13 +687,13 @@ const JOBS: JobSource[] = [
     summary:
       "We found heavy lint around the blower and motor and packed under the drum of a dryer, then vacuumed it out of the cabinet as routine dryer maintenance.",
     problem:
-      "This job is a reminder to maintain your dryer regularly. When we opened the cabinet, we found heavy lint around the blower and motor, and more lint packed beneath the drum.",
+      "This was routine dryer maintenance, and a reminder of why it matters: lint that builds up inside the cabinet is out of sight.",
     diagnosis:
-      "A lint screen catches most lint, but not all of it. The rest can slip past and settle around the blower, the motor and the drum. Lint inside the cabinet can slow airflow, which often shows up as longer drying times. It is also a fire risk, because it can pile up near hot parts.",
+      "When we opened the cabinet, heavy lint had built up around the blower and motor, and more was packed beneath the drum: the places the lint screen does not protect.",
     repair:
-      "We vacuumed the lint out of the cabinet, working around the blower and motor and beneath the drum. Nothing was replaced on this job. The work was a cleaning of the inside of the dryer.",
+      "We vacuumed all of it out of the cabinet. Nothing was replaced on this job; the work was a cleaning of the inside of the dryer.",
     parts: [],
-    tip: "Empty the lint screen after every load, and plan a deeper cleaning inside the cabinet on a regular schedule. Warning signs include longer drying times, clothes that come out hot but still damp, or a cabinet that feels hot to the touch.",
+    tip: "Signs that the inside needs cleaning include longer drying times, clothes that come out hot but still damp, or a cabinet that feels hot to the touch.",
     photos: [
       ["cover", "Before", "Heavy lint around the blower and motor"],
       ["2", "Before", "Lint packed beneath the drum"],

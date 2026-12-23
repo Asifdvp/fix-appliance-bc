@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_FEE, HOURS } from "@/constants";
+import { HOURS } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { ServiceGuideSection } from "@/types";
 import { TOWN_PAGES } from "./town-pages";
@@ -26,7 +26,7 @@ export const BRANDS_GUIDE: ServiceGuideSection[] = [
   {
     heading: "Genuine OEM Parts for Every Brand",
     paragraphs: [
-      `We use only genuine OEM parts from the appliance manufacturer, never aftermarket parts. We read the model and serial number first, so the part matches your exact appliance. The ${DIAGNOSTIC_FEE} service call is credited toward the repair if you go ahead with it.`,
+      `We use only genuine OEM parts from the appliance manufacturer, never aftermarket parts. We read the model and serial number first, so the part matches your exact appliance.`,
     ],
   },
 ];
