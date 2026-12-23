@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BLOG_POSTS.filter(({ slug }) => isWrittenPost(slug)).map(({ slug }) => ROUTES.post(slug)),
     ROUTES.about,
     ROUTES.warranty,
+    ROUTES.cost,
     ROUTES.contact,
     ROUTES.privacy,
     ROUTES.terms,

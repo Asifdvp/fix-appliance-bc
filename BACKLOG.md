@@ -19,6 +19,9 @@
 - [x] Reisterstown səhifəsi: baza şəhəri istisnası, 2 real iş (2026-12-23, `specs/029-reisterstown-page`)
 - [x] Pikesville, Cockeysville səhifələri: 20 əsas şəhərdə 2 real iş qaydası (2026-12-23, `specs/030-town-pages-two-jobs`)
 - [ ] White Marsh (1 iş): ikinci real işdən sonra səhifə açılır (`specs/030-town-pages-two-jobs`)
+- [x] `/appliance-repair-cost` bələdçisi: yalnız $79, qiymət aralığı yoxdur; necə qiymət verildiyi və real işlər (2026-12-23, `specs/032-repair-cost-guide`)
+- [x] Bloq: 9 yazıya KD ≤ 40 brend və simptom bölmələri, repair-or-replace 50/50 qaydası ilə (2026-12-23, `specs/033-blog-keyword-sections`)
+- [ ] Plandakı yeni bloq yazıları (təqvimə görə): Samsung 5E (2027-02-06), Samsung soyuducu (2027-02-20), cihazların ömrü (2027-03-13), Kenmore model nömrəsi (2027-03-27); LG soyuducu və LG qabyuyan brend × cihaz səhifələri
 - [x] `/warranty` səhifəsi: müştərinin 8 bəndi bir yerdə, FAQ ilə; footer-dəki zəmanət sətri ora link verir (2026-12-23, `specs/031-warranty-page`)
 - [x] `SITE_URL` = `https://fixappliancebc.com` (`NEXT_PUBLIC_SITE_URL` ilə dəyişir); canonical, `sitemap.ts`, `robots.ts`, OG/Twitter
 - [x] JSON-LD: site-wide LocalBusiness (`sameAs` = GBP + sosial), BreadcrumbList, Service, Article — Google Rich Results Test: etibarlı

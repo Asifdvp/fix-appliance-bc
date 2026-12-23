@@ -6,6 +6,7 @@ import { BRAND_PAGE_FAQS } from "./brand-faqs";
 import { BRAND_FAQS, CONTACT_FAQS, HOME_FAQS, JOB_FAQS, SERVICE_AREA_FAQS, SERVICES_FAQS } from "./faq";
 import { SERVICE_FAQS } from "./service-faqs";
 import { TOWN_PAGES, townFaqs } from "./town-pages";
+import { REPAIR_COST_FAQS } from "./repair-cost";
 import { WARRANTY_FAQS } from "./warranty";
 
 /**
@@ -23,6 +24,7 @@ export const PAGE_FAQS: Readonly<Record<string, readonly FaqItem[]>> = {
   ...Object.fromEntries(TOWN_PAGES.map((page) => [ROUTES.town(page.slug), townFaqs(page)])),
   [ROUTES.about]: ABOUT_FAQS,
   [ROUTES.warranty]: WARRANTY_FAQS,
+  [ROUTES.cost]: REPAIR_COST_FAQS,
   [ROUTES.contact]: CONTACT_FAQS,
 };
 

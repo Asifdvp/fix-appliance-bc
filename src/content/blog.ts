@@ -125,11 +125,12 @@ export const BLOG_POSTS: BlogPost[] = [
     author: BYLINE,
   },
   {
-    // Written 2026-12-13: decision guide with real jobs on both sides of the line.
+    // Written 2026-12-13; 2026-12-23 led with the 50/50 rule (the most asked PAA question) and washer and dishwasher
+    // sections ("is it worth repairing a washing machine" KD 29, "repair or replace dishwasher" KD 22).
     slug: "repair-or-replace",
-    title: "Repair or Replace? How to Decide on an Older Appliance",
+    title: "The 50/50 Rule: Should You Repair or Replace an Appliance?",
     excerpt:
-      "The questions we ask before recommending a repair or a new appliance, the rule of thumb most technicians use, and real jobs on both sides of the line.",
+      "What the 50/50 rule for appliances says and when it fits, the questions we ask before recommending a repair, and real jobs on both sides of the line.",
     category: "Homeowner Tips",
     appliance: { slug: "refrigerator", name: "Refrigerator" },
     date: "Dec 13, 2026",
@@ -190,7 +191,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
-      heading: "Electric ovens: a failed bake element",
+      heading: "Electric oven not heating: a failed bake element",
       paragraphs: [
         "If the broiler works but baking does not, the bake element is the first suspect. On older ovens you can see it on the oven floor; a burned-out element often has a visible break or blister.",
         "On many newer ovens the element is hidden under the oven floor, so a failed one looks like nothing at all. That was the case on a Maytag in Pikesville: we removed the oven floor, replaced the hidden element with a genuine OEM part and the oven heated normally again.",
@@ -257,6 +258,12 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       paragraphs: ["What we recommend to customers:"],
     },
     {
+      heading: "When a dryer takes two cycles to dry",
+      paragraphs: [
+        "A dryer that needs two cycles is usually short of airflow, not heat. Lint in the vent duct or inside the cabinet slows the air, so the moisture in the drum has nowhere to go. Clean the lint screen and the vent first. If it still takes two cycles with strong airflow at the outside hood, the dryer itself needs checking: on a Whirlpool in Towson that ran but would not dry, the heating element had burned out under lint packed inside the cabinet.",
+      ],
+    },
+    {
       heading: "The lint you cannot see",
       paragraphs: [
         "A clean lint screen does not mean a clean dryer. Some lint always gets past it and settles inside the cabinet: around the blower, the motor, the heater or burner and under the drum. On two recent service visits in Severna Park, we vacuumed heavy lint out of dryer cabinets, and on an LG gas dryer it had collected right around the burner.",
@@ -303,9 +310,9 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
-      heading: "A rule of thumb",
+      heading: "What is the 50/50 rule for appliances?",
       paragraphs: [
-        "Many technicians use the same rough rule: if the appliance is past the middle of its expected life and the repair costs more than half the price of a comparable new one, replacing it usually makes more sense. It is a starting point, not a law. A newer appliance with an expensive repair is often still worth fixing, and an old one with a cheap part can run for years.",
+        "The 50/50 rule says: if an appliance is past half of its expected life and the repair costs more than half the price of a comparable new one, replace it rather than repair it. It is a starting point, not a law. A newer appliance with an expensive repair is often still worth fixing, and an old one with a cheap part can run for years.",
       ],
     },
     {
@@ -319,6 +326,18 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "Often better to replace",
       paragraphs: [
         "Some failures are the end of the road. A garbage disposal that leaks from its body or has seized with rust is replaced, not repaired; that was the case on a disposal in Cockeysville. On an older standard refrigerator, a compressor or major sealed-system repair can approach the price of a new one. Repeated breakdowns on an old machine are another sign it is time.",
+      ],
+    },
+    {
+      heading: "Is it worth repairing a washing machine?",
+      paragraphs: [
+        "Usually, when the failure is a pump, belt, filter or door seal. Those are most of our washer jobs: a drain pump on an LG front-loader in Owings Mills, a belt on an Electrolux in Pikesville, a door seal on a GE in Owings Mills, and drain filters on LG and Samsung washers that needed no parts at all. What tips an older washer toward replacement is a failed drive motor or main control board, or worn drum bearings on a front-loader, which mean taking the tub apart.",
+      ],
+    },
+    {
+      heading: "Repair or replace a dishwasher?",
+      paragraphs: [
+        "A dishwasher that stops washing or drying usually has one failed part, and that is worth fixing. On an LG dishwasher in Westminster that left dishes dirty, the circulation pump had failed, and a new pump fixed it. On a Whirlpool in Owings Mills that stopped drying, the heater relay on the control board had failed, and a new board fixed it. Replacing makes more sense when an older dishwasher leaks from a rusted tub or several parts are failing at once.",
       ],
     },
     {
@@ -386,6 +405,12 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "6. Motor coupling, motor or control",
       paragraphs: [
         "On some older direct-drive top-loaders, a plastic coupling between the motor and the transmission wears out and the drum stops turning. On other washers, the motor or the control board that drives it can fail. These need testing with a meter, so this is the point to call.",
+      ],
+    },
+    {
+      heading: "Washer shaking violently during the spin",
+      paragraphs: [
+        "A washer that shakes hard or walks across the floor is usually off balance, and it often stops spinning to protect itself. Spread the load evenly, then check that the washer sits level with all four feet on the floor and the lock nuts tight. On a new front-loader, make sure the shipping bolts were taken out of the back. If it still shakes with a balanced load, the suspension springs or shock absorbers on a front-loader, or the suspension rods on a top-loader, are likely worn.",
       ],
     },
     {
@@ -489,15 +514,21 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
-      heading: "Gas dryers: igniter, flame sensor or gas valve",
+      heading: "Gas dryer not heating: igniter, flame sensor or gas valve",
       paragraphs: [
         "In a gas dryer, an igniter glows to light the burner, a flame sensor watches for the flame and coils on the gas valve open it. If the igniter does not glow, or glows and the burner never lights, one of these parts has usually failed. Gas work is a job for a trained technician.",
       ],
     },
     {
-      heading: "Samsung dryers",
+      heading: "Samsung dryer not heating",
       paragraphs: [
         "Samsung electric dryers that stop heating usually have the same causes as other brands: a blown thermal fuse, a failed heating element or a restricted vent. We check airflow first, because a vent problem will make the new part fail too.",
+      ],
+    },
+    {
+      heading: "Maytag dryer not heating",
+      paragraphs: [
+        "Maytag has been part of Whirlpool since 2006, and most Maytag dryers are built on the same designs as Whirlpool's. They use the same kind of heating element, thermal fuse and thermostats, so the Whirlpool repairs above apply: check the vent and the lint inside the cabinet, then test the fuse, the thermostats and the element. Never bypass a blown fuse to get the heat back.",
       ],
     },
     {
@@ -561,6 +592,18 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
+      heading: "Samsung washer not draining: 5E or 5C",
+      paragraphs: [
+        "Samsung front-loaders show 5E or 5C when water drains too slowly. Check the drain filter first. Two of our Samsung jobs in Parkville covered both common causes: on a FlexWash, the filter was full of socks, tags and small items, and clearing it was the whole repair; on another front-loader, the pump still ran but moved too little water, and the 5E appeared only with a full tub. A new drain pump fixed that one.",
+      ],
+    },
+    {
+      heading: "LG washer not draining: OE",
+      paragraphs: [
+        "LG washers show OE for a drain problem. On most LG front-loaders the drain filter sits behind a small door at the lower front, but on pedestal models it can be hard to reach; on one in Cockeysville we removed the front panel to clear it. When the filter and hose are clear and the OE comes back, the pump is next: on an LG in Owings Mills, the drain pump had failed, and a new one fixed it.",
+      ],
+    },
+    {
       heading: "When to call us",
       paragraphs: [
         "If the filter and hose are clear and the washer still will not drain, or the filter cannot be reached from the front, the pump or its control needs testing. We find the cause, give you a clear quote before any work, and use genuine OEM parts. The diagnostic fee is credited toward the repair if you go ahead with it.",
@@ -581,7 +624,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       tip: "Keep a cheap fridge thermometer on a middle shelf. It tells you the real temperature, which the dial does not.",
     },
     {
-      heading: "Freezer cold, fridge warm: an airflow problem",
+      heading: "Freezer cold but fridge not cooling: an airflow problem",
       paragraphs: [
         "In most refrigerators the cold is made in the freezer, and a fan pushes it into the fresh food side. When the freezer is still cold but the fridge warms up, that air is not getting through.",
         "The two usual causes are a failed evaporator fan and a defrost problem that lets ice build up on the evaporator coil until it blocks the fan. We see both often. On an LG side-by-side in Owings Mills, the evaporator fan motor had failed. On a Samsung French-door in Westminster, ice had blocked the fan; a full defrost restored the airflow. A GE top-freezer, also in Westminster, needed both a defrost repair and a new fan motor.",
@@ -611,6 +654,30 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       paragraphs: [
         "If the fans run, the coils are clean and it still struggles to stay cold, the sealed system may have lost refrigerant through a leak. This work requires EPA 608 certification.",
         "Three of our recent jobs were exactly this. A GE Monogram built-in in Towson and a Viking French-door in Severna Park were low on refrigerant; we restored the charge and added a certified leak sealant. On a Sub-Zero in Towson, corrosion had caused a leak in the evaporator, so we replaced it with a genuine Sub-Zero coil.",
+      ],
+    },
+    {
+      heading: "Samsung refrigerator not cooling",
+      paragraphs: [
+        "On some Samsung French-door models, frost can build up near the top of the evaporator coil until it blocks the evaporator fan. The freezer stays cold while the fresh food side warms up. On a Samsung in Westminster, we fully defrosted the evaporator and cleared the ice from the fan, and cooling came back with no parts replaced. If the ice returns, the defrost parts are tested next.",
+      ],
+    },
+    {
+      heading: "GE refrigerator not cooling",
+      paragraphs: [
+        "Three recent GE jobs each came down to a different part. On a GE in Westminster, the condenser fan motor had failed, so the compressor overheated and shut off; we replaced the motor and cleaned the coil. On a GE top-freezer, also in Westminster, a defrost failure had frosted over the evaporator; we repaired the defrost and replaced the evaporator fan motor. The GE Monogram in Towson was low on refrigerant. The symptoms overlap, so the part is found by testing.",
+      ],
+    },
+    {
+      heading: "LG refrigerator not cooling",
+      paragraphs: [
+        "On an LG side-by-side in Owings Mills that stopped cooling, the evaporator fan motor had failed, so cold air never moved from the evaporator into the fresh food side, even though the compressor kept running. We replaced the fan motor behind the freezer's rear panel. A silent fan when you open the freezer door and press the light switch is the sign to look for.",
+      ],
+    },
+    {
+      heading: "Whirlpool and Frigidaire refrigerators not cooling",
+      paragraphs: [
+        "Whirlpool and Frigidaire refrigerators fail in the same places as other brands: the evaporator fan, the defrost system, the condenser fan and the start relay. Go through the checks at the top of this guide first. If the freezer is cold and the fridge is warm, start with airflow and defrost; if both are warm, start with the condenser.",
       ],
     },
     {
@@ -676,6 +743,18 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
+      heading: "Bosch dishwasher not draining: E24 or E25",
+      paragraphs: [
+        "Bosch dishwashers show E24 when the water cannot drain, most often from a clogged filter or a kinked drain hose, and E25 when the drain pump is blocked or its cover is not seated. The pump cover sits under the filters at the bottom of the tub. With the power off, take out the filters, clean them, and look under the cover for glass or a pit before calling.",
+      ],
+    },
+    {
+      heading: "LG dishwasher not draining: OE",
+      paragraphs: [
+        "LG dishwashers show OE when water is left in the tub at the end of a cycle. Clean the filter, check the drain hose and the disposal, then run a drain cycle. If OE comes back with all three clear, the drain pump is next. A dishwasher that drains but leaves dishes dirty is a different problem: on an LG in Westminster, the circulation pump that feeds the spray arms had failed.",
+      ],
+    },
+    {
       heading: "What not to do",
       paragraphs: [
         "Do not pour chemical drain cleaner into the dishwasher or the disposal. It can damage seals and the pump, and it is dangerous for anyone who works on the drain afterward.",
@@ -714,7 +793,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
-      heading: "Humming but not grinding: it is jammed",
+      heading: "Garbage disposal humming but not grinding: it is jammed",
       paragraphs: [
         "A hum with no grinding means the motor is getting power but the grinding plate cannot turn. Something is wedged in it: a fruit pit, a bone, a bottle cap or a piece of glass.",
         "With the power off, look under the sink at the bottom center of the disposal. Most have a hex socket there. Put the hex key in and work it back and forth until it turns a full circle freely. Pull out whatever was jamming it with tongs, press the reset button, restore power and run cold water before you switch it on.",
@@ -741,7 +820,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       ],
     },
     {
-      heading: "Leaking under the sink",
+      heading: "Garbage disposal leaking: top, side or bottom",
       paragraphs: [
         "Where the water comes from tells you whether it can be fixed. Dry everything with a towel, run some water and watch.",
       ],

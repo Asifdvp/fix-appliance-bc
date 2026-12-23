@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ROUTES } from "@/constants";
+import { heroPhoto } from "@/content/jobs";
 import { WARRANTY_PAGE } from "@/content/warranty";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function WarrantyPage() {
   const { hero } = WARRANTY_PAGE;
+  const photo = heroPhoto();
   return (
     <>
       <PageHero
@@ -25,8 +27,8 @@ export default function WarrantyPage() {
         title={WARRANTY_PAGE.title}
         lead={hero.lead}
         trust={hero.trust}
-        image="/images/photos/hero-technician-washer.jpg"
-        imageAlt="Appliance repair in progress on a front-load washer"
+        image={photo.url}
+        imageAlt={photo.alt}
       />
       <GuideSections sections={WARRANTY_PAGE.sections} label="Warranty and service terms" />
       <CtaBanner
