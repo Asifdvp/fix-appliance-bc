@@ -165,14 +165,13 @@ export const AREA_EMBED_SRC = "https://maps.google.com/maps?ll=39.28,-76.6&z=9&t
 /** Service Area page (design: Service Area — desktop / mobile, 2026-11-30). */
 export const SERVICE_AREA_PAGE = {
   meta: {
-    /** The layout template appends " | Fix Appliance Baltimore County" (62 characters in all). */
-    title: "Appliance Repair Service Area",
+    title: "Appliance Repair Service Area in Maryland",
     description:
       "Appliance repair in Baltimore County, Baltimore City and nearby Carroll, Howard, Harford and Anne Arundel towns, from Reisterstown to Annapolis. Open 7 days.",
   },
   hero: {
     eyebrow: "Service area",
-    title: "Appliance Repair Across Baltimore County",
+    title: "Appliance Repair Across Baltimore County & Maryland",
     lead: "Based in Reisterstown, we repair home appliances across Baltimore County, Baltimore City and nearby parts of Carroll, Harford, Howard and Anne Arundel counties. Request an appointment online any time, or call us 7 AM – 9 PM Monday to Saturday and 8 AM – 8 PM on Sunday.",
     trust: ["Locally Owned & Operated", "Open 7 Days a Week", "Upfront Repair Quotes", WARRANTY.title],
     imageAlt: "Front-load washer being repaired in a customer’s home",

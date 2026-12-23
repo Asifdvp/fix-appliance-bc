@@ -13,7 +13,7 @@ import { pageMetadata } from "@/shared/lib/seo";
 // TODO(BACKLOG): canonical URL, OpenGraph and Service JSON-LD once the domain is known.
 export const metadata: Metadata = pageMetadata({
   title: "Appliance Repair Services in Baltimore County",
-  description: `Refrigerator, washer, dryer, dishwasher, range, oven, cooktop, disposal and ice maker repair across Baltimore County. ${WARRANTY.title}.`,
+  description: `Appliance repair services across Baltimore County for refrigerators, washers, dryers, dishwashers, stoves, ovens and more. ${WARRANTY.title}.`,
   path: ROUTES.services,
 });
 

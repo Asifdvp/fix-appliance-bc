@@ -160,6 +160,7 @@ export const serializeJsonLd = (data: JsonLdNode) => JSON.stringify(data).replac
 
 /** Short brand name appended to page titles, and the visible title length Google shows on desktop. */
 const BRAND_SUFFIX = "Fix Appliance";
+/** Google shows about 60 characters of a page title. */
 const TITLE_LIMIT = 60;
 
 /** Default Open Graph image (a real job photo, 1200×630). */

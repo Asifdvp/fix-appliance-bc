@@ -31,6 +31,7 @@ type ProfileInput = Omit<BrandProfile, "logo">;
 const PROFILES: ProfileInput[] = [
   {
     slug: "sub-zero",
+    headline: "Sub-Zero Refrigerator & Wolf Repair in Baltimore County",
     // Wolf merged in (2026-12-13): same company, searched together; /brands/wolf redirects here.
     name: "Sub-Zero & Wolf",
     tier: "built-in",
@@ -89,6 +90,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "bosch",
+    focus: "Dishwasher",
     name: "Bosch",
     tier: "built-in",
     products: "Dishwashers · Ranges · Cooktops · Washers",
@@ -145,11 +147,12 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "whirlpool",
+    focus: "Refrigerator",
     name: "Whirlpool",
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Dishwashers",
     appliances: ["refrigerator", "washer", "dryer", "dishwasher"],
-    lead: "Whirlpool dryers, refrigerators, washers and dishwashers are some of our most common calls. We find the cause, quote it and fix it.",
+    lead: "Whirlpool refrigerators, dryers, washers and dishwashers are some of our most common calls. We find the cause, quote it and fix it.",
     about:
       "Whirlpool also makes Maytag, KitchenAid and Amana, so many parts carry over between those brands. Most of our recent Whirlpool jobs were dryers that ran but made no heat, in Towson and Reisterstown.",
     issues: [
@@ -167,10 +170,11 @@ const PROFILES: ProfileInput[] = [
       },
     ],
     description:
-      "Whirlpool repair in Baltimore County: dryers that will not heat, refrigerators, washers and dishwashers. Real local jobs, genuine OEM parts and a clear quote.",
+      "Whirlpool refrigerator and appliance repair in Baltimore County: fridges, dryers that will not heat, washers and dishwashers. Real local jobs, OEM parts.",
   },
   {
     slug: "samsung",
+    focus: "Refrigerator Ice Maker",
     name: "Samsung",
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Ranges",
@@ -193,10 +197,11 @@ const PROFILES: ProfileInput[] = [
       },
     ],
     description:
-      "Samsung repair in Baltimore County: ice makers, refrigerators that warm up, washers with 5E drain errors, cracked glass cooktops. Real local jobs, OEM parts.",
+      "Samsung refrigerator ice maker repair in Baltimore County, plus fridges that warm up, washers with 5E drain errors and cracked glass cooktops. OEM parts.",
   },
   {
     slug: "lg",
+    focus: "Dryer",
     name: "LG",
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Dishwashers",
@@ -223,6 +228,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "ge",
+    focus: "Washer",
     name: "GE",
     tier: "everyday",
     products: "Refrigerators · Washers · Ranges · Dishwashers",
@@ -276,6 +282,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "kitchenaid",
+    focus: "Dishwasher",
     name: "KitchenAid",
     tier: "everyday",
     products: "Dishwashers · Refrigerators · Ranges",
@@ -306,6 +313,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "maytag",
+    focus: "Washer",
     name: "Maytag",
     tier: "everyday",
     products: "Washers · Dryers · Ovens · Refrigerators",
@@ -333,6 +341,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "frigidaire",
+    focus: "Refrigerator",
     name: "Frigidaire",
     tier: "everyday",
     products: "Refrigerators · Ranges · Ice makers",
@@ -393,6 +402,7 @@ const PROFILES: ProfileInput[] = [
   },
   {
     slug: "kenmore",
+    focus: "Refrigerator",
     // Added 2026-12-13: the owner repairs Kenmore; US demand e.g. "kenmore washer repair" 14.8K/mo (SearchAtlas).
     name: "Kenmore",
     tier: "everyday",
@@ -424,7 +434,7 @@ const PROFILES: ProfileInput[] = [
     tier: "everyday",
     products: "Garbage disposals",
     appliances: ["disposal"],
-    seoTitle: "InSinkErator Disposal Repair in Baltimore County",
+    headline: "InSinkErator Disposal Repair in Baltimore County",
     lead: "Jammed, humming or leaking InSinkErator disposals cleared, repaired or replaced, with a clear quote first. We work on every other disposal brand too.",
     about:
       "InSinkErator invented the garbage disposal and has been part of Whirlpool since 2022. Some problems clear on the spot; a disposal that leaks from its own body usually needs replacing, and we tell you that honestly instead of patching it.",
@@ -461,6 +471,22 @@ export const BRAND_PROFILES: BrandProfile[] = PROFILES.map((p) => ({ ...p, logo:
 export const getBrand = (slug?: string) => (slug ? BRAND_PROFILES.find((b) => b.slug === slug) : undefined);
 
 export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand === slug);
+
+const AREA = "in Baltimore County";
+
+/** H1 of a brand page: the primary keyword first, then the brand as a whole. */
+export function brandHeading(brand: BrandProfile): string {
+  if (brand.headline) return brand.headline;
+  return brand.focus
+    ? `${brand.name} ${brand.focus} & Appliance Repair ${AREA}`
+    : `${brand.name} Appliance Repair ${AREA}`;
+}
+
+/** Page title: the primary keyword as people type it ("Maytag Washer Repair in Baltimore County"). */
+export function brandTitle(brand: BrandProfile): string {
+  if (brand.headline || !brand.focus) return brandHeading(brand);
+  return `${brand.name} ${brand.focus} Repair ${AREA}`;
+}
 
 /** Brand name for one appliance line ("Wolf" for a range on the Sub-Zero & Wolf page). */
 export const brandLabel = (brand: BrandProfile, appliance: string) => brand.applianceBrand?.[appliance] ?? brand.name;

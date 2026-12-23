@@ -55,8 +55,14 @@ export type BrandProfile = {
   more?: string[];
   /** Meta description, 110–158 characters. */
   description: string;
-  /** Title when the default "{name} Appliance Repair in Baltimore County" does not fit the brand. */
-  seoTitle?: string;
+  /**
+   * The appliance in the page's primary keyword (SEO plan, 2026-12-23), e.g. "Washer" for "maytag washer repair".
+   * The title is that keyword ("Maytag Washer Repair in Baltimore County", `brandTitle`); the H1 widens it to the
+   * whole brand ("Maytag Washer & Appliance Repair in Baltimore County", `brandHeading`).
+   */
+  focus?: string;
+  /** Title and H1 when the `brandHeading` pattern does not fit the brand (combined or single-product brands). */
+  headline?: string;
   /** Per-appliance brand name on a combined page, e.g. Wolf for ranges on "Sub-Zero & Wolf". */
   applianceBrand?: Partial<Record<string, string>>;
   logo?: Brand;

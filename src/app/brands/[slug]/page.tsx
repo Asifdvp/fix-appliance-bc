@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BOOK_HREF, CONTACT, PARTS, ROUTES, WARRANTY } from "@/constants";
-import { BRAND_PROFILES, getBrand, getBrandJobs } from "@/content/brands";
+import { BRAND_PROFILES, brandHeading, brandTitle, getBrand, getBrandJobs } from "@/content/brands";
 import BrandAbout from "@/sections/brand/BrandAbout";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
   const brand = getBrand((await params).slug);
   if (!brand) return {};
   return pageMetadata({
-    title: brand.seoTitle ?? `${brand.name} Appliance Repair in Baltimore County`,
+    title: brandTitle(brand),
     description: brand.description,
     path: ROUTES.brand(brand.slug),
   });
@@ -41,9 +41,9 @@ export default async function BrandPage({ params }: BrandPageProps) {
     <>
       <PageHero
         crumbs={[{ label: "Home", href: ROUTES.home }, { label: "Brands", href: ROUTES.brands }, { label: brand.name }]}
-        eyebrow={`${brand.name} appliance repair`}
+        eyebrow={brand.products}
         size="base"
-        title={`${brand.name} Repair in Baltimore County`}
+        title={brandHeading(brand)}
         lead={brand.lead}
         trust={[`Experienced With ${brand.name}`, PARTS.title, "Upfront Written Quote", WARRANTY.title]}
         image={cover?.cover ?? "/images/photos/hero-technician-washer.jpg"}

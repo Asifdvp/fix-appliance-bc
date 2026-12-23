@@ -56,8 +56,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     ],
   },
   range: {
-    name: "Range",
-    aboutTitle: "Gas & Electric Range Repair",
+    name: "Stove & Range",
+    aboutTitle: "Gas, Electric & Dual-Fuel Ranges",
     intro: [
       "We repair gas, electric, induction and dual-fuel ranges, from burners and surface elements to the oven below, including igniters, bake and broil elements, sensors and control boards.",
       "After any gas repair we check the connections for leaks before we leave. If you smell gas, leave the home and call your gas utility or 911 first.",
@@ -124,8 +124,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     ],
   },
   cooktop: {
-    name: "Cooktop & Stove",
-    aboutTitle: "Cooktop & Stove Repair",
+    name: "Cooktop",
+    aboutTitle: "Glass, Induction & Gas Cooktops",
     intro: [
       "We repair ceramic glass, induction and gas cooktops, including surface elements, burners, spark modules, touch controls and infinite switches.",
       "After any gas repair we check the connections for leaks before we leave.",
@@ -164,7 +164,15 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
  * Titles lead with the main keyword and stay short because the layout template appends " | Fix Appliance".
  * Descriptions open with the homeowner's problem and name one concrete offer (the service call fee policy).
  */
-export const SERVICE_SEO: Record<string, { title: string; description: string; serviceType: string }> = {
+/**
+ * Title, description and schema type per service page. The title and H1 lead with the plan's primary keyword
+ * (SEO plan, "Açar söz strategiyası", 2026-12-23); `heading` replaces the default H1 "{name} Repair in Baltimore
+ * County" where that keyword needs other words.
+ */
+export const SERVICE_SEO: Record<
+  string,
+  { title: string; heading?: string; description: string; serviceType: string }
+> = {
   refrigerator: {
     title: "Refrigerator Repair in Baltimore County, MD",
     description: `Fridge not cooling, leaking or icing up? Refrigerator and freezer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
@@ -186,7 +194,8 @@ export const SERVICE_SEO: Record<string, { title: string; description: string; s
     serviceType: "Dishwasher repair",
   },
   range: {
-    title: "Stove & Range Repair in Baltimore County",
+    title: "Gas Stove Repair in Baltimore County, MD",
+    heading: "Gas & Electric Stove Repair in Baltimore County",
     description: `Gas burner won't light or electric element out? Gas and electric stove repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Stove repair",
   },
@@ -196,8 +205,9 @@ export const SERVICE_SEO: Record<string, { title: string; description: string; s
     serviceType: "Oven repair",
   },
   cooktop: {
-    title: "Cooktop Repair in Baltimore County, MD",
-    description: `Glass, gas or induction cooktop not heating? Cooktop repair across Baltimore County for all major brands. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    title: "Gas Cooktop Repair in Baltimore County, MD",
+    heading: "Gas, Electric & Induction Cooktop Repair in Baltimore County",
+    description: `Gas burner clicking or glass top not heating? Gas, electric and induction cooktop repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
     serviceType: "Cooktop repair",
   },
   disposal: {
@@ -206,8 +216,9 @@ export const SERVICE_SEO: Record<string, { title: string; description: string; s
     serviceType: "Garbage disposal repair",
   },
   icemaker: {
-    title: "Ice Maker Repair in Baltimore County, MD",
-    description: `Ice maker not making ice or freezing up? Refrigerator and built-in ice maker repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
+    title: "Refrigerator Ice Maker Repair in Baltimore County",
+    heading: "Refrigerator Ice Maker Repair in Baltimore County",
+    description: `Refrigerator ice maker not making ice or freezing up? Built-in ice maker repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Ice maker repair",
   },
 };

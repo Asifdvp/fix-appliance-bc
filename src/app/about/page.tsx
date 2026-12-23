@@ -15,9 +15,10 @@ import { pageMetadata } from "@/shared/lib/seo";
 
 // TODO(BACKLOG): canonical URL, OpenGraph and Organization JSON-LD once the domain is known.
 export const metadata: Metadata = pageMetadata({
-  title: "About Us — Locally Owned Appliance Repair",
+  // The brand is already in the title, so the usual " | Fix Appliance" suffix would repeat it.
+  absoluteTitle: "About Fix Appliance Baltimore County | Reisterstown, MD",
   description:
-    "A locally owned appliance repair company in Reisterstown, MD, built on honest diagnosis, upfront quotes and personal service. EPA 608 certified.",
+    "Fix Appliance Baltimore County is a locally owned appliance repair company in Reisterstown, MD: honest diagnosis, upfront quotes, EPA 608 certified.",
   path: ROUTES.about,
 });
 

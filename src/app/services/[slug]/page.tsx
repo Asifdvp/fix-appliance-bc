@@ -65,7 +65,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         ]}
         rating
         size="sm"
-        title={`${detail.name} Repair in Baltimore County`}
+        title={seo?.heading ?? `${detail.name} Repair in Baltimore County`}
         trust={TRUST}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Appliance repair in progress on a front-load washer"
