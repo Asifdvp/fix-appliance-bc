@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ROUTES, WARRANTY } from "@/constants";
-import { FAQS } from "@/content/faq";
 import BookCta from "@/sections/services/BookCta";
 import ServiceGrid from "@/sections/services/ServiceGrid";
 import WhyChooseUs from "@/sections/services/WhyChooseUs";
@@ -34,7 +33,7 @@ export default function ServicesPage() {
       <BrandStrip />
       <WhyChooseUs />
       <Reviews tone="subtle" />
-      <Faq items={FAQS} />
+      <Faq path={ROUTES.services} />
       <BookCta />
       <RevealOnScroll />
     </>

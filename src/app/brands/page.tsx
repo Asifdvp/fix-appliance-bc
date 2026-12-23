@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ROUTES, WARRANTY } from "@/constants";
-import { BRAND_FAQS } from "@/content/faq";
 import BrandGrid from "@/sections/brands/BrandGrid";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
@@ -38,7 +37,7 @@ export default function BrandsPage() {
         title="Don’t See Your Brand?"
         description="We work on most residential kitchen and laundry brands, including older and discontinued models. Tell us the brand and model number and we will confirm before we come out."
       />
-      <Faq items={BRAND_FAQS} title="Brand Repair Questions" />
+      <Faq path={ROUTES.brands} title="Brand Repair Questions" />
       <RevealOnScroll />
     </>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ROUTES, WARRANTY } from "@/constants";
 import { SERVICE_DETAILS, SERVICE_SEO } from "@/content/service-details";
-import { SERVICE_FAQS, SERVICE_GUIDES } from "@/content/service-guides";
+import { SERVICE_GUIDES } from "@/content/service-guides";
 import { SERVICES } from "@/content/services";
 import ServiceGuides from "@/sections/service-detail/ServiceGuides";
 import ServiceJobs from "@/sections/service-detail/ServiceJobs";
@@ -75,7 +75,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
       <GuideSections sections={SERVICE_GUIDES[service.slug]} label={`${detail.name} repair details`} />
       <ServiceJobs slug={service.slug} name={detail.name} />
       <ServiceGuides slug={service.slug} name={detail.name} />
-      <Faq items={[...detail.faqs, ...(SERVICE_FAQS[service.slug] ?? [])]} title={`${detail.name} Repair FAQ`} />
+      <Faq path={ROUTES.service(service.slug)} title={`${detail.name} Repair FAQ`} />
       <RevealOnScroll />
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PARTS, ROUTES, WARRANTY } from "@/constants";
-import { getServiceTown, getTownJobs, getTownPage, TOWN_PAGES, townFaqs } from "@/content/town-pages";
+import { getServiceTown, getTownJobs, getTownPage, TOWN_PAGES } from "@/content/town-pages";
 import { CtaBanner } from "@/sections/shared/CtaBanner";
 import Faq from "@/sections/shared/Faq";
 import { GuideSections } from "@/sections/shared/GuideSections";
@@ -81,7 +81,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
         title={`Need an Appliance Repair in ${page.town}?`}
         description="Same-day appointments when our schedule allows. A clear quote before any work begins."
       />
-      <Faq items={townFaqs(town)} title={`Appliance Repair in ${page.town}: Questions`} />
+      <Faq path={ROUTES.town(page.slug)} title={`Appliance Repair in ${page.town}: Questions`} />
       <RevealOnScroll />
     </>
   );

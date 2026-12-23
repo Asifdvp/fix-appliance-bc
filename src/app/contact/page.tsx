@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CONTACT, HOURS, ROUTES, WARRANTY } from "@/constants";
-import { CONTACT_FAQS } from "@/content/faq";
 import ContactChannels from "@/sections/contact/ContactChannels";
 import { FeedbackForm } from "@/sections/contact/FeedbackForm";
 import Faq from "@/sections/shared/Faq";
@@ -36,7 +35,7 @@ export default function ContactPage() {
         </div>
       </section>
       <ServiceArea />
-      <Faq items={CONTACT_FAQS} />
+      <Faq path={ROUTES.contact} />
       <RevealOnScroll />
     </>
   );

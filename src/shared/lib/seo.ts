@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, CONTACT, SAME_AS, SERVICE_COUNTIES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/constants";
 import { SERVICE_TOWNS } from "@/content/service-area";
 import { SERVICES } from "@/content/services";
+import type { FaqItem } from "@/types";
 
 /** Stable id of the business node, so page-level schema can point at it instead of repeating it. */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
@@ -81,6 +82,22 @@ export function breadcrumbJsonLd(crumbs: BreadcrumbItem[]): JsonLdNode {
       position: index + 1,
       name: label,
       ...(href ? { item: absoluteUrl(href) } : {}),
+    })),
+  };
+}
+
+/**
+ * FAQPage from the visible FAQ (spec 024). Google limits FAQ rich results to a few sites, but the markup still tells
+ * answer engines which text answers which question.
+ */
+export function faqPageJsonLd(items: readonly FaqItem[]): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
 }

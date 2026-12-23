@@ -1,5 +1,7 @@
 import { DIAGNOSTIC_FEE, HOURS, WARRANTY } from "@/constants";
-import type { FaqItem, ServiceTown, TownPage } from "@/types";
+import { joinList } from "@/shared/lib/utils";
+import type { FaqItem, LatLng, ServiceTown, TownPage } from "@/types";
+import { brandLabel, getBrand } from "./brands";
 import { JOB_LOG } from "./jobs";
 import { SERVICE_TOWNS } from "./service-area";
 
@@ -11,6 +13,13 @@ export const TOWN_PAGES: TownPage[] = [
   {
     slug: "towson",
     town: "Towson",
+    faqs: [
+      {
+        question: "Do you repair high-end appliances in Towson?",
+        answer:
+          "Yes. In Towson we have repaired a built-in Sub-Zero that needed a new evaporator coil, a GE Monogram built-in that was low on refrigerant and a pro-style induction range.",
+      },
+    ],
     lead: "We drive in from Reisterstown and repair appliances in Towson homes across ZIP codes 21204 and 21286. Recent Towson jobs include two Whirlpool dryers, a Sub-Zero and a GE Monogram refrigerator, and an induction range.",
     description: `Appliance repair in Towson, MD: refrigerators, washers, dryers, ovens and more. Real local jobs, genuine OEM parts, ${DIAGNOSTIC_FEE} diagnostic credited to the repair.`,
     sections: [
@@ -162,19 +171,48 @@ export const getTownJobs = (town: string) => JOB_LOG.filter((job) => job.town ==
 
 export const getServiceTown = (town: string) => SERVICE_TOWNS.find((t) => t.name === town) as ServiceTown;
 
-export const townFaqs = ({ name, zips }: ServiceTown): FaqItem[] => [
-  {
-    question: `Do you cover all of ${name}?`,
-    answer: `We cover ${name} ZIP ${zips.length > 1 ? "codes" : "code"} ${zips.join(" and ")}. If you are just outside ${zips.length > 1 ? "them" : "it"}, call us with your address and we will tell you honestly whether we can schedule a visit.`,
-  },
-  {
-    question: `What does a service visit in ${name} cost?`,
-    answer: `The service call and diagnostic fee is ${DIAGNOSTIC_FEE}, the same as everywhere we work. If you approve the repair, the fee is fully credited toward it. You get a clear quote before any work begins.`,
-  },
-  {
-    question: `Can you come out the same day in ${name}?`,
-    answer:
-      "Often, yes. Same-day appointments are available when our schedule allows. Some repairs need a part ordered, which can mean a second visit.",
-  },
-  { question: "What warranty do you give?", answer: WARRANTY.terms },
-];
+/** Straight-line miles between two town centres (haversine), rounded. */
+function milesBetween(a: LatLng, b: LatLng) {
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const h =
+    Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
+    Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+  return Math.round(2 * 3958.8 * Math.asin(Math.sqrt(h)));
+}
+
+/** "Whirlpool electric dryer (2 jobs)", one entry per brand and appliance type, from the town's real jobs. */
+function townJobLabels(town: string) {
+  const counts = new Map<string, number>();
+  for (const { brand, appliance, model } of getTownJobs(town)) {
+    const profile = getBrand(brand);
+    const label = `${profile ? `${brandLabel(profile, appliance)} ` : ""}${model.toLowerCase()}`;
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return [...counts].map(([label, count]) => (count > 1 ? `${label} (${count} jobs)` : label));
+}
+
+const HOME_BASE = SERVICE_TOWNS.find((town) => town.home) ?? SERVICE_TOWNS[0];
+
+/**
+ * Town page FAQ (spec 024): only facts that differ by town (ZIP codes, distance from our base, the jobs done there)
+ * plus any questions written for that town. Fee, warranty and same-day policy live on the home page.
+ */
+export function townFaqs(page: TownPage): FaqItem[] {
+  const { name, zips, position } = getServiceTown(page.town);
+  const zipText = zips.length > 1 ? `ZIP codes ${joinList(zips)} are` : `ZIP code ${zips[0]} is`;
+  return [
+    {
+      question: `Do you cover all of ${name}?`,
+      answer: `Yes. ${zipText} in our regular service area. If you are just outside it, call us with your address and we will tell you honestly whether we can schedule a visit.`,
+    },
+    {
+      question: `How quickly can you get to ${name}?`,
+      answer: `${name} is about ${milesBetween(HOME_BASE.position, position)} miles in a straight line from our base in ${HOME_BASE.name}. We can often come the same day; otherwise we book the next open slot, 7 days a week.`,
+    },
+    {
+      question: `What appliance repairs have you done in ${name}?`,
+      answer: `Recent ${name} jobs: ${joinList(townJobLabels(name))}. Each repair is written up with photos on this page.`,
+    },
+    ...(page.faqs ?? []),
+  ];
+}

@@ -1,7 +1,6 @@
 import { CONTACT, DIAGNOSTIC_FEE, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
-import { AREA_ANSWER } from "./faq";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
 // differ: EPA 608 certified, $79 fully credited to an approved repair. Warranty (180 days / 1 year) and genuine OEM
@@ -142,23 +141,16 @@ export const LOYALTY_PROGRAM = {
   href: CONTACT.phoneHref,
 };
 
+/** About page: who we are. Warranty, price and coverage questions live on their own pages (spec 024). */
 export const ABOUT_FAQS: FaqItem[] = [
   {
     question: "Are you a local company?",
-    answer: `Yes. ${SITE_NAME} is a locally owned, owner-operated residential appliance repair business.`,
+    answer: `Yes. ${SITE_NAME} is a locally owned, owner-operated residential appliance repair business based in ${CONTACT.town}.`,
   },
   {
     question: "What certifications do you hold?",
     answer:
-      "We are EPA Section 608 certified (Type I and Type II), the certification required to handle refrigerant, including refrigerator sealed-system repairs.",
-  },
-  {
-    question: "What does your warranty cover?",
-    answer: WARRANTY.terms,
-  },
-  {
-    question: "Will I know the price before the repair starts?",
-    answer: `Yes. We diagnose the problem first and give you a clear repair quote. No work begins until you approve it. Our service call and diagnostic fee is ${DIAGNOSTIC_FEE}. If you approve the repair, it is fully credited toward the total repair cost — it is not an extra charge on top of your quote.`,
+      "We are EPA Section 608 certified (Type I and Type II), the certification required to handle refrigerant, including refrigerator sealed-system repairs. We are also licensed and insured.",
   },
   {
     question: "Will you tell me if a repair is not worth it?",
@@ -166,11 +158,6 @@ export const ABOUT_FAQS: FaqItem[] = [
   },
   {
     question: "What are your hours?",
-    answer:
-      "We work seven days a week: 7:00 AM to 9:00 PM Monday through Saturday, and 8:00 AM to 8:00 PM on Sunday. You can submit an appointment request online at any time.",
-  },
-  {
-    question: "Which areas do you serve?",
-    answer: AREA_ANSWER,
+    answer: `We work seven days a week: ${HOURS.long}. You can submit an appointment request online at any time.`,
   },
 ];

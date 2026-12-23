@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ROUTES } from "@/constants";
-import { ABOUT_FAQS, ABOUT_HERO } from "@/content/about";
+import { ABOUT_HERO } from "@/content/about";
 import AboutStats from "@/sections/about/AboutStats";
 import Certifications from "@/sections/about/Certifications";
 import Programs from "@/sections/about/Programs";
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <Warranty />
       <Programs />
       <Reviews variant="compact" />
-      <Faq items={ABOUT_FAQS} />
+      <Faq path={ROUTES.about} />
       <RevealOnScroll />
     </>
   );

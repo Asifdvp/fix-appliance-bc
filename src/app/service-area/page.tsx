@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ROUTES } from "@/constants";
-import { SERVICE_AREA_FAQS } from "@/content/faq";
 import { SERVICE_AREA_PAGE } from "@/content/service-area";
 import CoverageList from "@/sections/service-area/CoverageList";
 import TownGrid from "@/sections/service-area/TownGrid";
@@ -37,7 +36,7 @@ export default function ServiceAreaPage() {
       <GuideSections sections={AREA_GUIDE} label="How we cover the area" />
       <ServiceLinks id="area-services-title" {...services} />
       <CtaBanner id="area-cta-title" title={cta.title} description={cta.description} />
-      <Faq items={SERVICE_AREA_FAQS} title={faqTitle} />
+      <Faq path={ROUTES.area} title={faqTitle} />
       <RevealOnScroll />
     </>
   );

@@ -10,7 +10,6 @@ import RecentJobs from "@/sections/home/RecentJobs";
 import Reviews from "@/sections/shared/Reviews";
 import ServiceArea from "@/sections/shared/ServiceArea";
 import Services from "@/sections/home/Services";
-import { FAQS, HOME_FAQS } from "@/content/faq";
 import { RevealOnScroll } from "@/shared/components/RevealOnScroll";
 import { DIAGNOSTIC_FEE, ROUTES } from "@/constants";
 import { pageMetadata } from "@/shared/lib/seo";
@@ -34,7 +33,7 @@ export default function HomePage() {
       <Reviews />
       <ServiceArea />
       <Guides />
-      <Faq items={[...HOME_FAQS, ...FAQS]} />
+      <Faq path={ROUTES.home} />
       <RevealOnScroll />
     </>
   );

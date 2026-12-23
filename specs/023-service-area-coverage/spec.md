@@ -23,5 +23,5 @@ serves lets searchers from those places find a page that names them (Baltimore C
 
 ## Out of scope
 
-New town pages: a place gets one only with real jobs there (spec 020 rule; Reisterstown is spec 024). No invented
+New town pages: a place gets one only with real jobs there (spec 020 rule; Reisterstown gets its own spec). No invented
 local facts. No county pages (county-name searches are 10–40 a month).

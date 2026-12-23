@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ROUTES, WARRANTY } from "@/constants";
 import { pageMetadata } from "@/shared/lib/seo";
-import { JOB_FAQS } from "@/content/faq";
 import JobGrid from "@/sections/jobs/JobGrid";
 import Faq from "@/sections/shared/Faq";
 import Reviews from "@/sections/shared/Reviews";
@@ -28,7 +27,7 @@ export default function JobsPage() {
       />
       <JobGrid />
       <Reviews />
-      <Faq items={JOB_FAQS} />
+      <Faq path={ROUTES.jobs} />
       <RevealOnScroll />
     </>
   );

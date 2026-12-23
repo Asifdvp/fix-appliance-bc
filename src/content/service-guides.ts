@@ -1,5 +1,5 @@
 import { DIAGNOSTIC_FEE, HOURS } from "@/constants";
-import type { FaqItem, ServiceGuideSection } from "@/types";
+import type { ServiceGuideSection } from "@/types";
 
 /**
  * Long-form copy for each service page (2026-12-13). Written against the per-page keyword map
@@ -351,116 +351,6 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
         "Ice is not clumped in the bin",
       ],
       paragraphs: ["Before booking a repair, check these:"],
-    },
-  ],
-};
-
-/** Questions people actually search, added to each service page's FAQ. */
-export const SERVICE_FAQS: Record<string, FaqItem[]> = {
-  refrigerator: [
-    {
-      question: "Do you repair Samsung, LG and Whirlpool refrigerators?",
-      answer:
-        "Yes. We repair every major brand, including Samsung, LG, Whirlpool, GE, Frigidaire, KitchenAid, Maytag and Kenmore, and built-in brands like Sub-Zero, Thermador and Viking.",
-    },
-    {
-      question: "My freezer works but the fridge is warm. What is wrong?",
-      answer:
-        "Usually an airflow problem: a failed evaporator fan or ice blocking it after a defrost failure. Keep the doors closed and call us; it is a common repair.",
-    },
-  ],
-  washer: [
-    {
-      question: "Do you repair front-load and top-load washers?",
-      answer:
-        "Yes, both, including high-efficiency and stackable models from Whirlpool, Maytag, Samsung, LG, GE, Electrolux and Kenmore.",
-    },
-    {
-      question: "My washer shows a drain error. Can I fix it myself?",
-      answer:
-        "Often, yes. On a front-loader, unplug it and clean the drain filter behind the small door at the bottom front. If the error comes back, the pump or the hose needs checking.",
-    },
-  ],
-  dryer: [
-    {
-      question: "Do you repair gas dryers?",
-      answer:
-        "Yes. We repair gas and electric dryers, including igniters, flame sensors, gas valve coils, heating elements and thermal fuses.",
-    },
-    {
-      question: "Why does my dryer take two cycles to dry?",
-      answer:
-        "Usually restricted airflow: a clogged vent or lint packed inside the cabinet. Sometimes it is a heater starting to fail. We check both.",
-    },
-  ],
-  dishwasher: [
-    {
-      question: "Do you repair Bosch dishwashers?",
-      answer:
-        "Yes. We repair Bosch dishwashers, including E15, E24 and E25 errors, leaks and drying problems, plus GE, Whirlpool, LG, Samsung, KitchenAid and other brands.",
-    },
-    {
-      question: "Why is there water in the bottom of my dishwasher?",
-      answer:
-        "A clogged filter, a full garbage disposal, a kinked drain hose or a blocked drain pump. Clean the filter and run the disposal first.",
-    },
-  ],
-  range: [
-    {
-      question: "Do you repair gas stoves?",
-      answer:
-        "Yes. We repair gas, electric, induction and dual-fuel ranges and check every gas connection for leaks after the repair.",
-    },
-    {
-      question: "One burner on my electric stove stopped working. Is it worth fixing?",
-      answer:
-        "Usually, yes. It is most often a single surface element or its switch, and replacing one is a common repair.",
-    },
-  ],
-  oven: [
-    {
-      question: "Do you repair wall ovens?",
-      answer: "Yes. We repair single, double and built-in wall ovens, as well as the ovens in gas and electric ranges.",
-    },
-    {
-      question: "My gas oven takes a long time to light. Why?",
-      answer:
-        "A weak igniter is the most common cause. It glows but not hot enough to open the gas valve quickly. Replacing the igniter fixes it.",
-    },
-  ],
-  cooktop: [
-    {
-      question: "Can you replace a cracked glass cooktop?",
-      answer:
-        "Yes, on most models. Stop using it until it is replaced, since a crack can let spills reach the parts underneath.",
-    },
-    {
-      question: "Do you repair induction cooktops?",
-      answer:
-        "Yes. We test the coil, power board and controls for the zone that stopped working before ordering a part.",
-    },
-  ],
-  disposal: [
-    {
-      question: "Do you install garbage disposals?",
-      answer:
-        "Yes. We replace failed disposals and install new ones, including the drain and dishwasher connections, and test for leaks.",
-    },
-    {
-      question: "Do you repair InSinkErator disposals?",
-      answer: "Yes, and every other disposal brand.",
-    },
-  ],
-  icemaker: [
-    {
-      question: "Do you repair Samsung and Whirlpool ice makers?",
-      answer:
-        "Yes. We repair refrigerator ice makers from Samsung, Whirlpool, LG, GE, Maytag, KitchenAid, Frigidaire and other brands.",
-    },
-    {
-      question: "My ice maker is frozen solid. What causes that?",
-      answer:
-        "Usually a water inlet valve that lets in too much water, or a freezer set too cold. On Samsung door ice makers, ice can also build up in the compartment.",
     },
   ],
 };

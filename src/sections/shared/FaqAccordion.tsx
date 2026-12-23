@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
 
 /** Numbered single-open accordion; the first item starts open (design: FAQ). */
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
   const [open, setOpen] = useState(0);
   const baseId = useId();
 

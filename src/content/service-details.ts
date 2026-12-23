@@ -1,12 +1,7 @@
-import { DIAGNOSTIC_FEE, WARRANTY } from "@/constants";
-import type { FaqItem, ServiceDetail } from "@/types";
+import { DIAGNOSTIC_FEE } from "@/constants";
+import type { ServiceDetail } from "@/types";
 
 // Content from the Service Detail design export. Guide cards come from written blog posts (`getWrittenPosts`).
-
-const WARRANTY_FAQ: FaqItem = {
-  question: "Is the repair covered by a warranty?",
-  answer: WARRANTY.terms,
-};
 
 export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   refrigerator: {
@@ -25,23 +20,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Sealed-system problems", description: "Refrigerant leaks, a failed compressor or a blocked system." },
       { title: "Constantly running", description: "Dirty coils, failing thermostat or door seal gaps." },
     ],
-    faqs: [
-      {
-        question: "How quickly can you repair my refrigerator?",
-        answer:
-          "Same-day appointments are available when our schedule allows. Some repairs are completed on the first visit; if a part has to be ordered, we schedule a return visit to finish the job.",
-      },
-      {
-        question: "Do you repair built-in and high-end refrigerators?",
-        answer: "Yes. We service built-in and premium brands, including Sub-Zero and Thermador.",
-      },
-      {
-        question: "Can you fix sealed-system problems?",
-        answer:
-          "Yes. We perform refrigerator sealed-system repairs, including refrigerant leaks, compressor, evaporator and condenser work. We are EPA Section 608 certified (Type I and Type II), which is required to handle refrigerant.",
-      },
-      WARRANTY_FAQ,
-    ],
   },
   washer: {
     name: "Washer",
@@ -58,22 +36,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Error codes", description: "Sensor, control board and communication faults." },
       { title: "Shaking or loud noise", description: "Worn bearings, shocks or suspension springs." },
       { title: "Door won't unlock", description: "Faulty door lock assembly or control signal." },
-    ],
-    faqs: [
-      {
-        question: "Do you repair both top-load and front-load washers?",
-        answer: "Yes. We repair top-load, front-load, high-efficiency and stackable units.",
-      },
-      {
-        question: "My washer shows an error code. Can you fix it?",
-        answer: "Yes. We diagnose the fault behind the code and give you an upfront quote before any work begins.",
-      },
-      {
-        question: "Is it worth repairing an older washer?",
-        answer:
-          "Often, yes. We will tell you honestly whether the repair makes sense for the age and condition of your machine.",
-      },
-      WARRANTY_FAQ,
     ],
   },
   dryer: {
@@ -92,21 +54,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Shuts off early", description: "Overheating from blocked vents or bad sensors." },
       { title: "Burning smell", description: "Lint build-up near the heater. Stop using and call." },
     ],
-    faqs: [
-      {
-        question: "Do you repair gas dryers?",
-        answer: "Yes. We repair both electric and natural gas dryers, including igniters, valves and flame sensors.",
-      },
-      {
-        question: "Why does my dryer take two cycles to dry?",
-        answer: "The most common cause is a restricted vent. We check airflow as part of the diagnosis.",
-      },
-      {
-        question: "Is a burning smell dangerous?",
-        answer: "It can be. Stop using the dryer, unplug it and call us to inspect it.",
-      },
-      WARRANTY_FAQ,
-    ],
   },
   range: {
     name: "Range",
@@ -123,22 +70,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Burner won’t light", description: "Clogged burner ports or a worn igniter." },
       { title: "Surface element not heating", description: "Failed element, switch or wiring." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
-    ],
-    faqs: [
-      {
-        question: "Do you repair gas ranges?",
-        answer: "Yes. We repair gas, electric, induction and dual-fuel ranges.",
-      },
-      {
-        question: "What should I do if I smell gas near my range?",
-        answer:
-          "Leave the home right away and call your gas utility or 911 from outside. Do not use switches or appliances. Once the utility has made it safe, we can repair the range.",
-      },
-      {
-        question: "Can you recalibrate my oven temperature?",
-        answer: "Yes. We test the actual temperature and replace or recalibrate sensors as needed.",
-      },
-      WARRANTY_FAQ,
     ],
   },
   oven: {
@@ -157,22 +88,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Temperature is off", description: "Sensor drift or calibration issues." },
       { title: "Error codes on display", description: "Control board and sensor faults." },
     ],
-    faqs: [
-      {
-        question: "Do you repair wall ovens?",
-        answer: "Yes. We repair single, double and built-in wall ovens, both electric and gas.",
-      },
-      {
-        question: "My oven door is locked after self-clean. What should I do?",
-        answer:
-          "Let it cool fully and try again. If it stays locked, the lock motor or switch likely needs replacement.",
-      },
-      {
-        question: "Can you recalibrate my oven temperature?",
-        answer: "Yes. We test the actual temperature and replace or recalibrate sensors as needed.",
-      },
-      WARRANTY_FAQ,
-    ],
   },
   dishwasher: {
     name: "Dishwasher",
@@ -189,21 +104,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Won't start", description: "Door latch, control board or power issue." },
       { title: "Not filling with water", description: "Faulty inlet valve or float switch." },
       { title: "Not drying", description: "Failed heating element or vent fan." },
-    ],
-    faqs: [
-      {
-        question: "Why is there water in the bottom of my dishwasher?",
-        answer: "Usually a clogged filter or drain pump. We clear or replace the part on the same visit when possible.",
-      },
-      {
-        question: "Do you repair panel-ready dishwashers?",
-        answer: "Yes. We service built-in, panel-ready and drawer dishwashers from all major brands.",
-      },
-      {
-        question: "Can a leaking dishwasher damage my floors?",
-        answer: "Yes. Turn off the water supply and call us so we can stop the leak quickly.",
-      },
-      WARRANTY_FAQ,
     ],
   },
   disposal: {
@@ -222,21 +122,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Loud grinding noise", description: "Loose parts or damaged impellers." },
       { title: "Bad odors", description: "Food build-up in the grinding chamber." },
     ],
-    faqs: [
-      {
-        question: "My disposal hums but doesn’t spin. What’s wrong?",
-        answer: "The flywheel is usually jammed. Turn off the power and call us to clear it safely.",
-      },
-      {
-        question: "Do you install new disposals?",
-        answer: "Yes. We can replace your unit and connect it to your existing plumbing.",
-      },
-      {
-        question: "Why is my disposal leaking?",
-        answer: "Most leaks come from worn seals or loose connections, which we can repair on the spot.",
-      },
-      WARRANTY_FAQ,
-    ],
   },
   cooktop: {
     name: "Cooktop & Stove",
@@ -254,21 +139,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Element stays on high", description: "Stuck infinite switch or relay." },
       { title: "Pan not detected", description: "Induction sensor or cookware issue." },
     ],
-    faqs: [
-      {
-        question: "Do you repair induction cooktops?",
-        answer: "Yes. We diagnose and repair induction boards, sensors and touch controls.",
-      },
-      {
-        question: "Can you replace a cracked glass top?",
-        answer: "Yes. We can source and install replacement glass for most models.",
-      },
-      {
-        question: "Why won’t my gas burner light?",
-        answer: "Usually clogged burner ports or a failed igniter, both of which we repair on site.",
-      },
-      WARRANTY_FAQ,
-    ],
   },
   icemaker: {
     name: "Ice Maker",
@@ -285,22 +155,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       { title: "Small or hollow cubes", description: "Low water flow or a clogged filter." },
       { title: "Ice tastes bad", description: "Old filter or scale build-up." },
       { title: "Fill tube freezes", description: "Low water pressure or a failing inlet valve." },
-    ],
-    faqs: [
-      {
-        question: "Do you repair standalone ice machines?",
-        answer:
-          "No. We only repair ice makers built into refrigerators, not freestanding, under-counter or commercial units.",
-      },
-      {
-        question: "How often should I change the refrigerator water filter?",
-        answer: "Most manufacturers recommend every 6 months. A clogged filter can slow ice production.",
-      },
-      {
-        question: "Can you fix the ice maker inside my refrigerator?",
-        answer: "Yes. Ice makers built into refrigerators are the only kind we service.",
-      },
-      WARRANTY_FAQ,
     ],
   },
 };

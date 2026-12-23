@@ -202,6 +202,8 @@ export type TownPage = {
   description: string;
   /** Long-form copy from the real jobs in this town (spec 020, expanded 2026-12-13). */
   sections: ServiceGuideSection[];
+  /** Questions only this town gets, after the generated ones (spec 024). */
+  faqs?: FaqItem[];
 };
 
 export type ServiceProblem = { title: string; description: string };
@@ -213,7 +215,6 @@ export type ServiceDetail = {
   intro: [string, string];
   types: string[];
   problems: ServiceProblem[];
-  faqs: FaqItem[];
 };
 
 /** One block of long-form copy on a service page (`src/content/service-guides.ts`). */
