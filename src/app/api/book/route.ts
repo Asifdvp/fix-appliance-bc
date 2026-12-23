@@ -1,0 +1,60 @@
+import { BOOKING_PHOTOS } from "@/constants";
+import { BOOKING_APPLIANCES, BOOKING_TIMES } from "@/content/booking";
+import { deliver, fail, isBot, isRateLimited, ok, textField } from "@/shared/lib/formEndpoint";
+import { telegramMessage } from "@/shared/lib/telegram";
+
+/** Booking requests from the booking dialog: the form fields plus up to 5 photos, sent to Telegram (spec 026). */
+export async function POST(request: Request) {
+  if (isRateLimited(request)) return fail("Too many requests.", 429);
+
+  const data = await request.formData().catch(() => null);
+  if (!data) return fail("Expected form data.", 400);
+  if (isBot(data)) return ok();
+
+  const appliance = textField(data, "appliance", 60);
+  const name = textField(data, "name", 100);
+  const phone = textField(data, "phone", 40);
+  const zip = textField(data, "zip", 5);
+  if (!BOOKING_APPLIANCES.includes(appliance) || !name || !isPhoneNumber(phone) || !/^\d{5}$/.test(zip)) {
+    return fail("Appliance, name, phone and ZIP code are required.", 400);
+  }
+
+  const time = textField(data, "time", 60);
+  const page = textField(data, "page", 200);
+  const { photos, rejected } = acceptedPhotos(data.getAll("photos"));
+
+  return deliver(
+    telegramMessage("New booking request", [
+      ["Appliance", appliance],
+      ["Name", name],
+      ["Phone", phone],
+      ["Email", textField(data, "email", 120)],
+      ["ZIP", zip],
+      ["Brand", textField(data, "brand", 60)],
+      ["Preferred time", BOOKING_TIMES.includes(time) ? time : ""],
+      ["Problem", textField(data, "issue", 1000)],
+      ["Photos", photoSummary(photos.length, rejected)],
+      ["Sent from", page.startsWith("/") ? page : ""],
+    ]),
+    photos,
+  );
+}
+
+/** Ten or more digits: a US number with its area code, in any format. */
+const isPhoneNumber = (value: string) => value.replace(/\D/g, "").length >= 10;
+
+/** Images within the size limit, at most `BOOKING_PHOTOS.max`. Anything else is counted, not forwarded. */
+function acceptedPhotos(entries: FormDataEntryValue[]) {
+  const files = entries.filter((entry): entry is File => entry instanceof File && entry.size > 0);
+  const photos = files
+    .filter((file) => file.type.startsWith("image/") && file.size <= BOOKING_PHOTOS.maxBytes)
+    .slice(0, BOOKING_PHOTOS.max);
+  return { photos, rejected: files.length - photos.length };
+}
+
+function photoSummary(attached: number, rejected: number) {
+  const parts: string[] = [];
+  if (attached) parts.push(`${attached} attached below`);
+  if (rejected) parts.push(`${rejected} not accepted (not an image, too large or over the limit)`);
+  return parts.join("; ");
+}

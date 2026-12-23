@@ -132,7 +132,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] $79: təsdiqlənən təmirdə tam çıxılır, əlavə ödəniş deyil — "Free diagnostics with repair"
 - [x] Sealed-system təmiri soyuducu səhifəsində, kartda və FAQ-da açıq yazıldı
 - [ ] Blog kateqoriya filtri (cihaz növünə görə) — müştəri təklifi, istəyə bağlı
-- [ ] Foto-lar üçün müştəriyə Telegram/email ünvanı verilməli
+- [x] Fotolar booking formunda yüklənir (5-ə qədər, brauzerdə kiçildilir) və sorğu ilə Telegram-a gedir (spec 026)
 ### Növbəti (dizayn / material / qərar)
 - [ ] Xidmət kartlarında şəkil böyüdülməsi (yuxarıdakı Home dizayn yeniləməsinə bax)
 - [x] Xidmət kartlarında nişan yerinin götürülməsi (2026-11-05)
@@ -147,9 +147,9 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Sosial şəbəkə linkləri — yeni footer dizaynında sosial sıra yoxdur, `SOCIAL_LINKS` silindi (real profillər olsa geri əlavə oluna bilər)
 - [x] Domen: `SITE_URL` = `https://fixappliancebc.com` (2026-12-12)
 - [x] Google rəylər səhifəsi — `REVIEWS_HREF` = GBP linki (2026-12-13)
-- [ ] Contact səhifəsindəki rəy (feedback) formu — `src/sections/contact/submitFeedback.ts` stub-dır, heç yerə göndərmir (booking ilə eyni backend-ə qoşulacaq)
-- [ ] Booking formu — `src/shared/components/booking/submitBooking.ts` hələ sorğunu heç yerə göndərmir.
-      Telegram üçün yeni bot token + chat ID lazımdır (`/api/book` route yazılacaq).
+- [x] Contact səhifəsindəki rəy (feedback) formu → `/api/feedback` → Telegram (spec 026)
+- [x] Booking formu → `/api/book` → Telegram: mesaj + fotolar reply kimi; honeypot, IP üzrə limit (10 dəq-də 5), server yoxlaması (spec 026)
+- [ ] **Deploy:** hosting-də `TELEGRAM_BOT_TOKEN` və `TELEGRAM_CHAT_ID` (`.env.example`-da təlimat). Onlarsız production-da forma xəta göstərir və sorğu server log-una yazılır
       Qeyd: `.env.local`-da köhnə Margus açarları qalıb (SerpApi, Telegram) — yeniləri ilə əvəz edilməlidir.
 - [ ] "Watch (1 min)" videosu — video faylı və ya linki yoxdur (indi About şəklinə scroll edir)
 - [x] ZIP yoxlaması — yeni dizaynda kart silindi (2026-11-30); ZIP yalnız booking formunda soruşulur

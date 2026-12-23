@@ -2,11 +2,12 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
-import { BOOK_HREF } from "@/constants";
+import { BOOK_HREF, FORM_ENDPOINTS } from "@/constants";
 import { FEEDBACK_TOPICS, RATING_LABELS } from "@/content/contact";
 import { CircleCheckIcon, SendIcon, StarIcon } from "@/shared/icons";
+import { Honeypot } from "@/shared/components/Honeypot";
+import { postForm } from "@/shared/lib/postForm";
 import { cn } from "@/shared/lib/utils";
-import { submitFeedback } from "./submitFeedback";
 
 const FIELD =
   "w-full rounded-field bg-surface-subtle px-4 py-3.25 text-[15px] leading-5.5 text-ink shadow-ring transition-all duration-180 outline-none placeholder:text-ink-500 focus:bg-surface focus:shadow-focus aria-invalid:shadow-[inset_0_0_0_1.5px_var(--color-emergency)] aria-invalid:focus:shadow-[inset_0_0_0_1.5px_var(--color-emergency),0_0_0_4px_rgba(225,29,72,0.15)]";
@@ -49,16 +50,7 @@ export function FeedbackForm() {
     }
 
     setStatus("sending");
-    const result = await submitFeedback({
-      topic: value("topic"),
-      rating,
-      name: value("name"),
-      contact: value("contact"),
-      date: value("date") || undefined,
-      invoice: value("invoice") || undefined,
-      message: value("message"),
-      callback: data.get("callback") === "on",
-    });
+    const result = await postForm(FORM_ENDPOINTS.feedback, data);
     setStatus(result.ok ? "sent" : "error");
     if (result.ok) requestAnimationFrame(() => doneRef.current?.focus());
   }
@@ -239,6 +231,7 @@ export function FeedbackForm() {
             <input type="checkbox" name="callback" defaultChecked className="size-4.5 cursor-pointer accent-brand" />
             Please contact me about this
           </label>
+          <Honeypot />
 
           {status === "error" && (
             <p

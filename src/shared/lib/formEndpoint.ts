@@ -1,0 +1,71 @@
+import { HONEYPOT_FIELD } from "@/constants";
+import type { SubmitResult } from "@/types";
+import { isTelegramConfigured, sendMessage, sendPhotos } from "./telegram";
+
+/**
+ * What the form endpoints (/api/book, /api/feedback) share (spec 026): reading fields, spam and rate checks, and
+ * delivery to Telegram. A request is never lost silently: without a bot it fails in production and is logged in
+ * development, so the forms can still be tried locally.
+ */
+
+export const ok = () => Response.json({ ok: true } satisfies SubmitResult);
+
+export const fail = (error: string, status: number) =>
+  Response.json({ ok: false, error } satisfies SubmitResult, { status });
+
+/** A trimmed text field, cut to `max` characters; "" when it is missing. */
+export function textField(data: FormData, name: string, max = 200): string {
+  const value = data.get(name);
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+/** True when a bot filled the hidden field. Such requests get a normal answer and are dropped. */
+export const isBot = (data: FormData) => textField(data, HONEYPOT_FIELD) !== "";
+
+const WINDOW_MS = 10 * 60_000;
+const REQUESTS_PER_WINDOW = 5;
+const recent = new Map<string, { count: number; resetAt: number }>();
+
+/**
+ * At most 5 requests per visitor IP in 10 minutes. The count lives in this server process, which stops a script
+ * flooding the owner's chat; it is not meant to stop a distributed attack.
+ */
+export function isRateLimited(request: Request, now = Date.now()): boolean {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "?";
+  const entry = recent.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    if (recent.size > 10_000) recent.clear();
+    recent.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > REQUESTS_PER_WINDOW;
+}
+
+/** Sends the message, then the photos as a reply to it. Photos that fail do not undo the request. */
+export async function deliver(html: string, photos: readonly File[] = []): Promise<Response> {
+  if (!isTelegramConfigured()) {
+    if (process.env.NODE_ENV === "production") {
+      console.error("[forms] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set: a form request could not be sent.");
+      return fail("Online requests are unavailable right now.", 503);
+    }
+    console.info(`[forms] Telegram is not configured; this request was not sent:\n${html}\n(${photos.length} photos)`);
+    return ok();
+  }
+
+  let messageId: number;
+  try {
+    messageId = await sendMessage(html);
+  } catch (error) {
+    console.error("[forms] The request could not be sent to Telegram.", error);
+    return fail("The request could not be sent.", 502);
+  }
+
+  try {
+    await sendPhotos(photos, messageId);
+  } catch (error) {
+    // The message already says how many photos were attached, so the owner knows to ask for them.
+    console.error("[forms] The photos could not be sent to Telegram.", error);
+  }
+  return ok();
+}

@@ -118,6 +118,21 @@ export const ROUTES = {
 
 export const BOOK_HREF = "#book";
 
+/** The site's form endpoints (spec 026). Both deliver to the owner's Telegram chat. */
+export const FORM_ENDPOINTS = { booking: "/api/book", feedback: "/api/feedback" } as const;
+
+/** A field people never see; a form that arrives with it filled was sent by a bot (spec 026). */
+export const HONEYPOT_FIELD = "leave_empty";
+
+/** Photos a customer can attach to a booking request (spec 026). They are resized in the browser before upload. */
+export const BOOKING_PHOTOS = {
+  max: 5,
+  /** Longest side after resizing, in pixels: enough to read a model sticker or an error code. */
+  maxSide: 1600,
+  /** Largest photo the server forwards, in bytes (Telegram accepts up to 10 MB per photo). */
+  maxBytes: 8 * 1024 * 1024,
+} as const;
+
 export const NAV_LINKS: NavLink[] = [
   { label: "Brands", href: ROUTES.brands },
   { label: "Service Area", href: ROUTES.area },

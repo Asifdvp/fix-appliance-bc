@@ -1,4 +1,4 @@
-import { CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
+import { BOOKING_PHOTOS, CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
 import { JOB_LOG } from "./jobs";
@@ -163,5 +163,9 @@ export const CONTACT_FAQS: FaqItem[] = [
     question: "What information should I have ready?",
     answer:
       "The appliance brand, model number (usually on a sticker inside the door or on the back) and a short description of the problem.",
+  },
+  {
+    question: "Can I send photos of the problem before the visit?",
+    answer: `Yes. The online request form takes up to ${BOOKING_PHOTOS.max} photos: the problem, an error code on the display or the model sticker. They help us prepare before we arrive.`,
   },
 ];

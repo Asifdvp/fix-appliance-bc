@@ -239,4 +239,7 @@ export type BlogSection = {
 
 export type LegalSection = { heading: string; paragraphs: string[]; list?: string[] };
 
+/** What the form endpoints (`FORM_ENDPOINTS`) answer. */
+export type SubmitResult = { ok: true } | { ok: false; error: string };
+
 export type LegalDocument = { title: string; updated: string; intro: string; sections: LegalSection[] };

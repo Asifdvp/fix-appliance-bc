@@ -161,6 +161,12 @@ export const MailIcon = stroke(
     <path d="m4 7 8 6 8-6" />
   </>,
 );
+export const CameraIcon = stroke(
+  <>
+    <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-9Z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </>,
+);
 export const SendIcon = stroke(<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" />);
 export const BoltIcon = stroke(<path d="M13.5 2.5L5 13.8h5.5L9.8 21.5 18.5 10h-5.5l.5-7.5Z" />);
 

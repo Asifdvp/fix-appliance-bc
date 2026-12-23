@@ -3,16 +3,15 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from "react";
 import { CONTACT, FEE_POLICY, RATING, SITE_NAME, WARRANTY } from "@/constants";
-import { SERVICES } from "@/content/services";
+import { BOOKING_APPLIANCES as APPLIANCES, BOOKING_TIMES as TIMES } from "@/content/booking";
+import { Honeypot } from "@/shared/components/Honeypot";
 import { ArrowRightIcon, CheckIcon, CloseIcon, PhoneIcon } from "@/shared/icons";
 import { lockScroll } from "@/shared/lib/scrollLock";
 import { cn } from "@/shared/lib/utils";
 import { Stars } from "@/shared/ui";
 import type { BookingPrefill } from "./BookingProvider";
+import { PhotoPicker } from "./PhotoPicker";
 import { submitBooking } from "./submitBooking";
-
-const APPLIANCES = [...SERVICES.map((s) => s.bookingLabel), "Other"];
-const TIMES = ["As soon as possible", "Morning (before 12 PM)", "Afternoon (12 – 4 PM)", "Evening (after 4 PM)"];
 const PROMISES = [
   "Clear quote before any work begins",
   FEE_POLICY,
@@ -38,6 +37,8 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
     prefill.appliance && APPLIANCES.includes(prefill.appliance) ? prefill.appliance : APPLIANCES[0],
   );
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [preparingPhotos, setPreparingPhotos] = useState(false);
   const sentHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -72,19 +73,8 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const text = (key: string) => String(data.get(key) ?? "").trim();
     setStatus("sending");
-    const result = await submitBooking({
-      appliance,
-      name: text("name"),
-      phone: text("phone"),
-      email: text("email") || undefined,
-      zip: text("zip"),
-      brand: text("brand") || undefined,
-      time: text("time"),
-      issue: text("issue") || undefined,
-    });
+    const result = await submitBooking(new FormData(e.currentTarget), { appliance, photos });
     setStatus(result.ok ? "sent" : "error");
   };
 
@@ -252,6 +242,8 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
                       type="tel"
                       autoComplete="tel"
                       placeholder="(443) 555-0123"
+                      pattern="\D*(\d\D*){10,}"
+                      title="Phone number with area code"
                       required
                       className={FIELD}
                     />
@@ -306,10 +298,14 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
                   <textarea
                     name="issue"
                     rows={3}
+                    maxLength={1000}
                     placeholder="What is it doing (or not doing)? Any error codes?"
                     className={cn(FIELD, "resize-y")}
                   />
                 </label>
+
+                <PhotoPicker onChange={setPhotos} onBusyChange={setPreparingPhotos} />
+                <Honeypot />
 
                 {status === "error" && (
                   <p role="alert" className="text-sm font-semibold text-emergency">
@@ -321,10 +317,10 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
                   <p className="text-[13px] leading-4.75 text-ink-500">No payment needed now.</p>
                   <button
                     type="submit"
-                    disabled={status === "sending"}
+                    disabled={status === "sending" || preparingPhotos}
                     className="flex shrink-0 items-center gap-2 rounded-full bg-brand px-6.5 py-3.5 text-[15px] font-bold text-white shadow-cta transition-all duration-180 hover:-translate-y-px hover:bg-brand-hover disabled:opacity-70 max-sm:w-full max-sm:justify-center"
                   >
-                    {status === "sending" ? "Sending…" : "Send Request"}
+                    {status === "sending" ? "Sending…" : preparingPhotos ? "Preparing photos…" : "Send Request"}
                     <ArrowRightIcon className="size-3.75" />
                   </button>
                 </div>
