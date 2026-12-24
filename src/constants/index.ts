@@ -1,4 +1,4 @@
-import type { NavLink } from "@/types";
+import type { GoogleRating, NavLink } from "@/types";
 
 export const SITE_NAME = "Fix Appliance Baltimore County";
 /** Two-line wordmark beside the logo (footer). */
@@ -95,13 +95,16 @@ export const FEE_TERMS = `Our service call and diagnostic fee is ${DIAGNOSTIC_FE
 export const GAS_LEAK_NOTICE =
   "Smell gas? Leave the home right away and call your gas utility or 911 from outside. Do not use light switches, phones or appliances near the leak.";
 
-/** Google Business Profile figures, confirmed by the client (2026-10-30). */
-export const RATING = {
+/**
+ * Google rating checked by hand on the Business Profile (2026-12-23). Pages show the live figures from
+ * `getGoogleRating` (SerpApi, refreshed daily); these are the fallback when SERPAPI_API_KEY is not set or the
+ * request fails, so update them now and then.
+ */
+export const RATING: GoogleRating = {
   value: "5.0",
-  // Google Business Profile, checked 2026-12-23. Update when it changes.
   count: "192",
   source: "Google Reviews",
-} as const;
+};
 
 /** Final routes of the site; inner pages are built in later features. */
 export const ROUTES = {
@@ -161,11 +164,14 @@ export const MOBILE_NAV_LINKS: NavLink[] = [
   ...NAV_LINKS,
 ];
 
-/** TODO(BACKLOG): Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
-export const REVIEWS_HREF = "https://maps.google.com/maps?cid=10201028121961268188";
+/** Google Business Profile CID (customer id) from the verified profile (2026-12-12). */
+export const GOOGLE_PLACE_CID = "10201028121961268188";
 
-/** Google Business Profile on Google Maps (CID from the verified profile, 2026-12-12). */
-export const GOOGLE_PROFILE_HREF = "https://maps.google.com/maps?cid=10201028121961268188";
+/** Google Business Profile reviews URL. While empty, "View All Reviews" links are hidden. */
+export const REVIEWS_HREF = `https://maps.google.com/maps?cid=${GOOGLE_PLACE_CID}`;
+
+/** Google Business Profile on Google Maps. */
+export const GOOGLE_PROFILE_HREF = `https://maps.google.com/maps?cid=${GOOGLE_PLACE_CID}`;
 
 /**
  * Official profiles of the business, used as `sameAs` in the LocalBusiness JSON-LD.

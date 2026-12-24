@@ -242,6 +242,9 @@ export type BlogSection = {
 
 export type LegalSection = { heading: string; paragraphs: string[]; list?: string[] };
 
+/** Google rating as the site shows it: value "5.0", count "192" (`getGoogleRating`, fallback `RATING`). */
+export type GoogleRating = { value: string; count: string; source: string };
+
 /** What the form endpoints (`FORM_ENDPOINTS`) answer. */
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 

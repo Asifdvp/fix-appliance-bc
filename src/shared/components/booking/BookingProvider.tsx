@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import type { GoogleRating } from "@/types";
 import { BookingDialog } from "./BookingDialog";
 
 export type BookingPrefill = {
@@ -12,7 +13,7 @@ export type BookingPrefill = {
  * so server components can keep using plain links (progressive enhancement: without JS the link jumps
  * to the service-area card, which carries the phone number).
  */
-export function BookingProvider({ children }: { children: ReactNode }) {
+export function BookingProvider({ children, rating }: { children: ReactNode; rating: GoogleRating }) {
   const [open, setOpen] = useState(false);
   const [prefill, setPrefill] = useState<BookingPrefill>({});
   // Bumped on every open so the dialog remounts its form with fresh state.
@@ -39,7 +40,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
-      <BookingDialog key={session} open={open} prefill={prefill} onClose={() => setOpen(false)} />
+      <BookingDialog key={session} open={open} rating={rating} prefill={prefill} onClose={() => setOpen(false)} />
     </>
   );
 }

@@ -1,6 +1,6 @@
-import { CONTACT, FEE_TERMS, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { CONTACT, FEE_TERMS, HOURS, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
-import type { FaqItem, IconComponent } from "@/types";
+import type { FaqItem, GoogleRating, IconComponent } from "@/types";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
 // differ: EPA 608 certified, $79 fully credited to an approved repair. Warranty (180 days / 1 year) and genuine OEM
@@ -25,8 +25,9 @@ export const ABOUT_HERO = {
 
 export type Stat = { value: string; label: string; note: string };
 
-export const ABOUT_STATS: Stat[] = [
-  { value: RATING.value, label: "Google rating", note: `From ${RATING.count} Google reviews` },
+/** The stat band; the rating comes from `getGoogleRating`, so it is passed in. */
+export const aboutStats = (rating: GoogleRating): Stat[] => [
+  { value: rating.value, label: "Google rating", note: `From ${rating.count} Google reviews` },
   { value: "7 days", label: "Open every day", note: HOURS.short },
   { value: "180 days", label: "Warranty", note: "1 year on selected repairs" },
   { value: "24/7", label: "Online requests", note: "Book anytime, we confirm in business hours" },

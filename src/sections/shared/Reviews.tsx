@@ -1,5 +1,6 @@
-import { RATING, REVIEWS_HREF } from "@/constants";
+import { REVIEWS_HREF } from "@/constants";
 import { REVIEWS } from "@/content/reviews";
+import { getGoogleRating } from "@/shared/lib/google-rating";
 import { cn, initials } from "@/shared/lib/utils";
 import { Section, SectionHeader, Stars, TextLink } from "@/shared/ui";
 import { ReviewsCarousel } from "./ReviewsCarousel";
@@ -13,8 +14,9 @@ type ReviewsProps = {
   variant?: "full" | "compact";
 };
 
-export default function Reviews({ tone = "surface", variant = "full" }: ReviewsProps) {
+export default async function Reviews({ tone = "surface", variant = "full" }: ReviewsProps) {
   const compact = variant === "compact";
+  const rating = await getGoogleRating();
   return (
     <Section
       id="reviews"
@@ -40,12 +42,12 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
         {compact ? (
           <div className="flex items-center gap-4 rounded-panel bg-surface-subtle px-5 py-4.5 shadow-ring lg:hidden">
             <p className="text-[34px] font-extrabold text-ink">
-              {RATING.value}
+              {rating.value}
               <span className="sr-only"> out of 5 stars</span>
             </p>
             <div className="flex flex-col gap-0.5">
               <Stars size="size-4" />
-              <p className="text-[13px] text-ink-500">{RATING.count} Google reviews</p>
+              <p className="text-[13px] text-ink-500">{rating.count} Google reviews</p>
             </div>
           </div>
         ) : (
@@ -57,12 +59,12 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
             )}
           >
             <p className="text-[34px] leading-none font-extrabold text-ink lg:text-[44px] lg:leading-12 lg:tracking-[-1.5px]">
-              {RATING.value}
+              {rating.value}
               <span className="sr-only"> out of 5 stars</span>
             </p>
             <Stars size="size-4.5" />
-            <p className="text-sm text-ink-500 lg:text-[13px]">Based on {RATING.count} Google reviews</p>
-            <p className="text-sm font-bold text-ink-800 lg:text-[13px]">{RATING.source}</p>
+            <p className="text-sm text-ink-500 lg:text-[13px]">Based on {rating.count} Google reviews</p>
+            <p className="text-sm font-bold text-ink-800 lg:text-[13px]">{rating.source}</p>
           </div>
         )}
 
@@ -75,7 +77,7 @@ export default function Reviews({ tone = "surface", variant = "full" }: ReviewsP
             )}
           >
             <p className="text-lg leading-6.5 font-extrabold text-ink lg:text-xl lg:leading-7">
-              {RATING.count} customers have reviewed us on Google, with an average of {RATING.value} stars.
+              {rating.count} customers have reviewed us on Google, with an average of {rating.value} stars.
             </p>
             <p className="text-sm leading-5.5 text-ink-500 lg:text-[15px]">
               Read what homeowners across Baltimore County say about their repairs, in their own words.

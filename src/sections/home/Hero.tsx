@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { BOOK_HREF, RATING } from "@/constants";
+import { BOOK_HREF } from "@/constants";
 import { TRUST_POINTS } from "@/content/perks";
 import { CheckIcon, PlayIcon } from "@/shared/icons";
+import { getGoogleRating } from "@/shared/lib/google-rating";
 import { Button, CheckItem, Stars, buttonClasses } from "@/shared/ui";
 
-export default function Hero() {
+export default async function Hero() {
+  const rating = await getGoogleRating();
   return (
     <section
       aria-labelledby="hero-title"
@@ -15,11 +17,11 @@ export default function Hero() {
           <div className="flex items-end justify-between gap-2.5 text-[13px] leading-4 font-semibold sm:items-center sm:justify-start sm:gap-2 sm:font-bold">
             <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2">
               <Stars size="size-3 sm:size-3.25" />
-              <span className="text-ink-700">{RATING.value} Star Rated Local Service</span>
+              <span className="text-ink-700">{rating.value} Star Rated Local Service</span>
             </div>
             <span className="hidden size-1.25 rounded-full bg-ink-400 sm:block" aria-hidden="true" />
             <a href="#reviews" className="font-bold">
-              {RATING.count} Google Reviews
+              {rating.count} Google Reviews
             </a>
           </div>
 

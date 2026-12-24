@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent } from "react";
-import { CONTACT, FEE_POLICY, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { CONTACT, FEE_POLICY, SITE_NAME, WARRANTY } from "@/constants";
 import { BOOKING_APPLIANCES as APPLIANCES, BOOKING_TIMES as TIMES } from "@/content/booking";
 import { Honeypot } from "@/shared/components/Honeypot";
 import { ArrowRightIcon, CheckIcon, CloseIcon, PhoneIcon } from "@/shared/icons";
 import { lockScroll } from "@/shared/lib/scrollLock";
 import { cn } from "@/shared/lib/utils";
 import { Stars } from "@/shared/ui";
+import type { GoogleRating } from "@/types";
 import type { BookingPrefill } from "./BookingProvider";
 import { PhotoPicker } from "./PhotoPicker";
 import { submitBooking } from "./submitBooking";
@@ -26,11 +27,12 @@ const LABEL_TEXT = "text-[13px] font-bold text-ink-700";
 
 type BookingDialogProps = {
   open: boolean;
+  rating: GoogleRating;
   prefill: BookingPrefill;
   onClose: () => void;
 };
 
-export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
+export function BookingDialog({ open, rating, prefill, onClose }: BookingDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [appliance, setAppliance] = useState(
@@ -124,10 +126,10 @@ export function BookingDialog({ open, prefill, onClose }: BookingDialogProps) {
               ))}
             </ul>
             <div className="relative mt-auto hidden items-center gap-2.5 border-t border-white/16 pt-5 sm:flex">
-              <span className="text-[28px] leading-8 font-extrabold text-white">{RATING.value}</span>
+              <span className="text-[28px] leading-8 font-extrabold text-white">{rating.value}</span>
               <span className="flex flex-col gap-0.5">
                 <Stars />
-                <span className="text-[13px] text-ink-300">{RATING.count} Google reviews</span>
+                <span className="text-[13px] text-ink-300">{rating.count} Google reviews</span>
               </span>
             </div>
             <a

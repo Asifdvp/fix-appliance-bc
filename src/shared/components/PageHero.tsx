@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { RATING } from "@/constants";
 import { CheckIcon, ChevronRightIcon } from "@/shared/icons";
 import { cn } from "@/shared/lib/utils";
 import { JsonLd } from "@/shared/components/JsonLd";
+import { getGoogleRating } from "@/shared/lib/google-rating";
 import { breadcrumbJsonLd } from "@/shared/lib/seo";
 import { SmartLink, Stars } from "@/shared/ui";
 
@@ -38,7 +38,7 @@ const MIN_HEIGHT = { sm: "lg:min-h-90", base: "" /* sm:min-h-100 */, md: "lg:min
  * Opener of every inner page (design: PageHero): dark photo banner with breadcrumb, eyebrow, the page `h1`,
  * lead paragraph and a trust row. Phones use a vertical scrim; desktop keeps the subject visible on the right.
  */
-export function PageHero({
+export async function PageHero({
   crumbs,
   eyebrow,
   rating,
@@ -51,6 +51,7 @@ export function PageHero({
   imageAlt,
   actions,
 }: PageHeroProps) {
+  const google = await getGoogleRating();
   return (
     <section
       aria-labelledby="page-title"
@@ -106,21 +107,21 @@ export function PageHero({
                 {/* Phones: compact eyebrow-style line (mobile export) */}
                 <p className="text-[13px] font-bold tracking-[0.6px] text-brand-300 uppercase sm:hidden">
                   <span aria-hidden="true">★★★★★ </span>
-                  {RATING.value} ·{" "}
+                  {google.value} ·{" "}
                   <SmartLink href={reviewsHref} className="text-brand-300 hover:text-white">
-                    {RATING.count} Google Reviews
+                    {google.count} Google Reviews
                   </SmartLink>
                 </p>
                 {/* Tablet & desktop: stars + text + underlined review link */}
                 <p className="hidden items-center gap-2 text-[13px] font-bold text-white sm:flex">
                   <Stars size="size-3.25" />
-                  <span>{RATING.value} Star Rated</span>
+                  <span>{google.value} Star Rated</span>
                   <span aria-hidden="true" className="size-1.25 rounded-full bg-ink-400" />
                   <SmartLink
                     href={reviewsHref}
                     className="text-white underline underline-offset-3 hover:text-brand-200"
                   >
-                    {RATING.count} Google Reviews
+                    {google.count} Google Reviews
                   </SmartLink>
                 </p>
               </>

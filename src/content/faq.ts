@@ -1,4 +1,4 @@
-import { BOOKING_PHOTOS, CONTACT, FEE_TERMS, HOURS, RATING, WARRANTY } from "@/constants";
+import { BOOKING_PHOTOS, CONTACT, FEE_TERMS, HOURS, WARRANTY } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
 import type { FaqItem } from "@/types";
 import { JOB_LOG } from "./jobs";
@@ -63,7 +63,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "Who has the best appliance repair service in Baltimore County?",
-    answer: `Judge any company on what you can check: certification, clear pricing, warranty and reviews. We are EPA 608 certified, we publish photos of real jobs, and we hold a ${RATING.value}-star rating from ${RATING.count} ${RATING.source}.`,
+    answer: `Judge any company on what you can check: certification, clear pricing, warranty and reviews. We are EPA 608 certified, we publish photos of real jobs, and every one of our Google reviews is public, so you can read them before you call.`,
   },
 ];
 
