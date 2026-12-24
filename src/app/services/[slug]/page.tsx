@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ROUTES, WARRANTY } from "@/constants";
+import { REVIEWS_HREF, ROUTES, WARRANTY } from "@/constants";
 import { getServiceJobs, heroPhoto, jobPhoto } from "@/content/jobs";
 import { SERVICE_DETAILS, SERVICE_SEO } from "@/content/service-details";
 import { SERVICE_GUIDES } from "@/content/service-guides";
@@ -72,6 +72,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
           { label: `${detail.name} Repair` },
         ]}
         rating
+        // This page has no Reviews section, so the rating links to the reviews on Google.
+        reviewsHref={REVIEWS_HREF}
         size="sm"
         title={seo?.heading ?? `${detail.name} Repair in Baltimore County`}
         trust={TRUST}

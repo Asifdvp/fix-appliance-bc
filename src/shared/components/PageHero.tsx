@@ -6,7 +6,7 @@ import { CheckIcon, ChevronRightIcon } from "@/shared/icons";
 import { cn } from "@/shared/lib/utils";
 import { JsonLd } from "@/shared/components/JsonLd";
 import { breadcrumbJsonLd } from "@/shared/lib/seo";
-import { Stars } from "@/shared/ui";
+import { SmartLink, Stars } from "@/shared/ui";
 
 export type Crumb = { label: string; href?: string };
 
@@ -16,6 +16,11 @@ type PageHeroProps = {
   eyebrow?: string;
   /** Show the Google rating row in place of the eyebrow (design: Services hero). */
   rating?: boolean;
+  /**
+   * Where the rating row's review link goes. Defaults to the page's own Reviews section (`#reviews`);
+   * pages without that section pass the Google profile URL instead.
+   */
+  reviewsHref?: string;
   /** Desktop banner height: sm 360px (Service Detail), base 400px (Brands), md 420px (Services), lg 440px (default). */
   size?: "sm" | "base" | "md" | "lg";
   title: string;
@@ -37,6 +42,7 @@ export function PageHero({
   crumbs,
   eyebrow,
   rating,
+  reviewsHref = "#reviews",
   size = "lg",
   title,
   lead,
@@ -101,18 +107,21 @@ export function PageHero({
                 <p className="text-[13px] font-bold tracking-[0.6px] text-brand-300 uppercase sm:hidden">
                   <span aria-hidden="true">★★★★★ </span>
                   {RATING.value} ·{" "}
-                  <a href="#reviews" className="text-brand-300 hover:text-white">
+                  <SmartLink href={reviewsHref} className="text-brand-300 hover:text-white">
                     {RATING.count} Google Reviews
-                  </a>
+                  </SmartLink>
                 </p>
                 {/* Tablet & desktop: stars + text + underlined review link */}
                 <p className="hidden items-center gap-2 text-[13px] font-bold text-white sm:flex">
                   <Stars size="size-3.25" />
                   <span>{RATING.value} Star Rated</span>
                   <span aria-hidden="true" className="size-1.25 rounded-full bg-ink-400" />
-                  <a href="#reviews" className="text-white underline underline-offset-3 hover:text-brand-200">
+                  <SmartLink
+                    href={reviewsHref}
+                    className="text-white underline underline-offset-3 hover:text-brand-200"
+                  >
                     {RATING.count} Google Reviews
-                  </a>
+                  </SmartLink>
                 </p>
               </>
             ) : (
