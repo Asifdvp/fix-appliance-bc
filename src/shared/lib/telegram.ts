@@ -35,7 +35,13 @@ async function callBot<T>(method: string, body: FormData | Record<string, unknow
     body: isForm ? body : JSON.stringify({ chat_id: bot.chatId, ...body }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  const answer = (await response.json()) as { ok: boolean; result: T; description?: string };
+  // A firewall or proxy in between answers with its own HTML page instead of Telegram's JSON.
+  const answer = (await response.json().catch(() => null)) as { ok: boolean; result: T; description?: string } | null;
+  if (!answer) {
+    throw new Error(
+      `Telegram ${method} failed: HTTP ${response.status} was not an answer from Telegram (blocked by a firewall or proxy?)`,
+    );
+  }
   // The description is Telegram's own error text; the URL with the token is never part of the error.
   if (!answer.ok) throw new Error(`Telegram ${method} failed: ${answer.description ?? response.status}`);
   return answer.result;
