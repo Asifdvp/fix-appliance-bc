@@ -102,7 +102,9 @@ export default function PostHero({ post }: { post: BlogPost }) {
               <span className="text-xs text-ink-300">{post.author.role}</span>
             </p>
             <p className="flex flex-col items-end text-xs text-ink-300">
-              <time dateTime={isoDate(post.date)}>{post.date}</time>
+              <span>
+                Published <time dateTime={isoDate(post.date)}>{post.date}</time>
+              </span>
               <span>{post.readTime}</span>
             </p>
           </div>
@@ -114,7 +116,9 @@ export default function PostHero({ post }: { post: BlogPost }) {
               <span className="text-[13px] font-medium text-white/75">{post.author.role}</span>
             </p>
             <span aria-hidden="true" className="h-8 w-px bg-white/20" />
-            <time dateTime={isoDate(post.date)}>{post.date}</time>
+            <span>
+              Published <time dateTime={isoDate(post.date)}>{post.date}</time>
+            </span>
             <span aria-hidden="true" className="h-8 w-px bg-white/20" />
             <span>{post.readTime}</span>
           </div>

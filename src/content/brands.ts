@@ -67,7 +67,7 @@ const PROFILES: ProfileInput[] = [
     name: "Thermador",
     tier: "built-in",
     products: "Ranges · Wall ovens · Cooktops · Refrigerators",
-    appliances: ["range", "oven", "cooktop", "refrigerator"],
+    appliances: ["range", "oven", "cooktop", "refrigerator", "dishwasher"],
     lead: "From Star burners to wall ovens and column refrigerators, we repair Thermador appliances in your kitchen.",
     about:
       "Most Thermador appliances are built in, and their parts are specific to the model, so we read the model and serial number first and order the exact part.",
@@ -173,7 +173,7 @@ const PROFILES: ProfileInput[] = [
     name: "Samsung",
     tier: "everyday",
     products: "Refrigerators · Washers · Dryers · Ranges",
-    appliances: ["refrigerator", "icemaker", "washer", "dryer", "range"],
+    appliances: ["refrigerator", "icemaker", "washer", "dryer", "range", "dishwasher"],
     lead: "We repair Samsung ice makers, refrigerators, front-load washers, dryers and ranges in your home.",
     about:
       "Samsung is one of the brands we repair most. Many Samsung appliances report a fault with a code on the display, so write the code down before you call; it tells us where to start.",

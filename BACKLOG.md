@@ -38,6 +38,7 @@
 - [x] "Licensed & Insured": lisenziya var, qalır (RTH, 2026-12-13)
 - [x] 27 işin şəhərləri sahibdən gəldi (2026-12-13)
 - [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
+- [ ] **Açılışdan əvvəl: bloq tarixləri.** Yazılarda indi 17 noyabr – 22 dekabr 2026 tarixləri var (sahibin istəyi, 2026-12-24), sayt isə hələ yayımda deyil. Google-a görə görünən tarix və `datePublished` səhifənin real yayım və ya yenilənmə günü olmalıdır, gələcək tarix olmaz. Açılış günü hər yazının `date`-i açılış gününə (və ya ondan sonrakı real yayım gününə) çəkilir; sonra yeni yazılar real günü ilə, hər 1–2 həftədən bir
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
 - [x] Müştərinin rəyi (2026-12-23), zəmanət və şərtlər (spec 025): 180 gün / 1 il, hissə və iş əhatə olunur, əlaqəsiz sonrakı nasazlıqlar, tıxanmadan sonra təkrar tıxanma və sui-istifadə əhatə olunmur, müraciətə 3 iş günü ərzində baxılır, müddət invoysda yazılır, müştərinin gətirdiyi hissə taxılmır, $79 təsdiqdə çıxılır, imtinada yalnız $79 ödənilir — `WARRANTY`, `PARTS`, `FEE_TERMS` (constants) → Terms, About, Home FAQ
@@ -193,7 +194,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Şablon yazılar yenidən yazıldı və ya silindi — 11 tam məqalə (2026-12-13)
 - [x] Ölü bələdçi linkləri silindi; 0 ölü link (2026-12-13)
 - [ ] Bloq örtük şəkilləri 440×240 / 512×286-dır — məqalə hero-sunda (1280px) bulanıq görünür; ən azı 1600px genişlikdə orijinallar lazımdır
-- [ ] Müəlliflər (Michael Carter, James Whitaker, Daniel Brooks) About komandası ilə birlikdə təsdiqlənməlidir
+- [x] ~~Müəlliflər (Michael Carter, James Whitaker, Daniel Brooks)~~: saytda yoxdur, yazılar "Fix Appliance" adı ilə (`BYLINE`); Fred-in adı və təcrübəsi gələndə müəllif bloku ona keçə bilər
 
 ## Brands — məzmun (`src/content/brands.ts`, `brand-problems.ts`, `jobs.ts`)
 - [x] 15 loqo var, yalnız InSinkErator yoxdur (2026-12-13). Köhnə qeyd: loqo yalnız 6 brend üçün var (GE, Bosch, Electrolux, Amana, Whirlpool, Sub-Zero); Thermador, Wolf, Viking, Miele, Samsung, LG, KitchenAid, Maytag, Frigidaire, InSinkErator yazı (wordmark) kimi görünür — rəsmi loqolar (icazə ilə) lazımdır
