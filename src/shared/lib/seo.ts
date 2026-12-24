@@ -131,19 +131,30 @@ export function serviceJsonLd({
   };
 }
 
-/** A written article (blog post). `image` is a site path. */
+/** "Dec 13, 2026" (the date shown on a post) as an ISO date, read as a calendar day with no time zone shift. */
+export function isoDate(shown: string): string {
+  const date = new Date(`${shown} 12:00 UTC`);
+  if (Number.isNaN(date.getTime())) throw new Error(`Unreadable post date: ${shown}`);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * A written article (blog post). `image` is a site path and `date` the publication date shown on the post.
+ * The byline is the business itself, so the author is the site's one business node rather than a second, differently
+ * named organization.
+ */
 export function articleJsonLd({
   headline,
   description,
   path,
   image,
-  authorName,
+  date,
 }: {
   headline: string;
   description: string;
   path: string;
   image: string;
-  authorName: string;
+  date: string;
 }): JsonLdNode {
   return {
     "@context": "https://schema.org",
@@ -151,8 +162,9 @@ export function articleJsonLd({
     headline,
     description,
     image: absoluteUrl(image),
+    datePublished: isoDate(date),
     mainEntityOfPage: absoluteUrl(path),
-    author: { "@type": "Organization", name: authorName, url: absoluteUrl("/") },
+    author: { "@id": BUSINESS_ID },
     publisher: { "@id": BUSINESS_ID },
   };
 }

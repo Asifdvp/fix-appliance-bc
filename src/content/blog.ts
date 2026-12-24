@@ -55,10 +55,11 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle: "Refrigerator Running Constantly? 6 Common Causes",
     title: "Why Is My Refrigerator Running Constantly? 6 Common Causes & Solutions",
     excerpt:
-      "Dirty condenser coils, worn door gaskets, a low thermostat setting, defrost or fan failures and low refrigerant: how each one keeps the compressor running, and what you can safely check yourself.",
+      "Dirty coils, worn gaskets, a low thermostat setting, defrost or fan failures, low refrigerant: how each keeps the compressor running and what to check yourself.",
     category: "Troubleshooting",
     appliance: { slug: "refrigerator", name: "Refrigerator" },
-    date: "Mar 04, 2026",
+    // Rewritten with the other guides on 2026-12-13; "Mar 04, 2026" was the design template's sample date.
+    date: "Dec 13, 2026",
     readTime: "4 min read",
     cover: "/images/blog/fridge-running-constantly.jpg",
     coverAlt: "Testing refrigerator condenser coils",
@@ -85,7 +86,7 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle: "How Often Should You Clean Your Dryer Vent?",
     title: "How Often Should You Clean Your Dryer Vent (and the Inside of the Dryer)?",
     excerpt:
-      "Clean the lint screen after every load, the vent duct at least once a year and the inside of the dryer every year or two. Why it matters, the warning signs and the lint we find inside dryers.",
+      "Lint screen after every load, vent duct at least once a year, the inside of the dryer every year or two: why it matters and the warning signs to watch for.",
     category: "Maintenance",
     appliance: { slug: "dryer", name: "Dryer" },
     date: "Dec 13, 2026",
@@ -934,14 +935,39 @@ export function getPostBody(post: BlogPost): BlogSection[] {
   return CUSTOM_BODIES[post.slug] ?? [];
 }
 
-/** Same appliance first, then same category, then newest — three posts (design rule). */
-export function getRelatedPosts(post: BlogPost, count = 3): BlogPost[] {
-  const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
-  const sameAppliance = (p: BlogPost) => !!post.appliance && p.appliance?.slug === post.appliance.slug;
-  const ranked = [
-    ...others.filter(sameAppliance),
-    ...others.filter((p) => !sameAppliance(p) && p.category === post.category),
-    ...others,
-  ];
-  return ranked.filter((p, i) => ranked.indexOf(p) === i).slice(0, count);
+/** Appliances whose guides lead into each other: a dishwasher drains through the disposal, ice makers sit in fridges. */
+const APPLIANCE_GROUPS = [
+  ["washer", "dryer"],
+  ["refrigerator", "icemaker"],
+  ["oven", "range", "cooktop"],
+  ["dishwasher", "disposal"],
+];
+const groupOf = (slug?: string) => APPLIANCE_GROUPS.find((group) => slug && group.includes(slug));
+
+const RELATED_COUNT = 3;
+
+/**
+ * Three related posts for every post, worked out once: same appliance first, then the related appliance, then the
+ * posts that have been linked least so far (ties go to the next posts in the list). Filling the last slots this way
+ * spreads related links over every guide instead of sending them all to the first few (2026-12-24).
+ */
+const RELATED_POSTS = (() => {
+  const inbound = new Map(BLOG_POSTS.map((p) => [p.slug, 0]));
+  const related = new Map<string, BlogPost[]>();
+  BLOG_POSTS.forEach((post, at) => {
+    const others = [...BLOG_POSTS.slice(at + 1), ...BLOG_POSTS.slice(0, at)];
+    const group = groupOf(post.appliance?.slug);
+    const sameAppliance = (p: BlogPost) => !!post.appliance && p.appliance?.slug === post.appliance.slug;
+    const sameGroup = (p: BlogPost) => !!group && !!p.appliance && group.includes(p.appliance.slug);
+    const leastLinked = [...others].sort((a, b) => (inbound.get(a.slug) ?? 0) - (inbound.get(b.slug) ?? 0));
+    const ranked = [...others.filter(sameAppliance), ...others.filter(sameGroup), ...leastLinked];
+    const picks = ranked.filter((p, i) => ranked.indexOf(p) === i).slice(0, RELATED_COUNT);
+    picks.forEach((p) => inbound.set(p.slug, (inbound.get(p.slug) ?? 0) + 1));
+    related.set(post.slug, picks);
+  });
+  return related;
+})();
+
+export function getRelatedPosts(post: BlogPost): BlogPost[] {
+  return RELATED_POSTS.get(post.slug) ?? BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, RELATED_COUNT);
 }

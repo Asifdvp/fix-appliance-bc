@@ -6,7 +6,7 @@ import { initials } from "@/shared/lib/utils";
 import { Badge, type BadgeTone } from "@/shared/ui";
 import type { BlogPost } from "@/types";
 import { JsonLd } from "@/shared/components/JsonLd";
-import { breadcrumbJsonLd } from "@/shared/lib/seo";
+import { breadcrumbJsonLd, isoDate } from "@/shared/lib/seo";
 
 export const CATEGORY_TONE: Record<string, BadgeTone> = {
   Maintenance: "brand",
@@ -102,7 +102,7 @@ export default function PostHero({ post }: { post: BlogPost }) {
               <span className="text-xs text-ink-300">{post.author.role}</span>
             </p>
             <p className="flex flex-col items-end text-xs text-ink-300">
-              <time>{post.date}</time>
+              <time dateTime={isoDate(post.date)}>{post.date}</time>
               <span>{post.readTime}</span>
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function PostHero({ post }: { post: BlogPost }) {
               <span className="text-[13px] font-medium text-white/75">{post.author.role}</span>
             </p>
             <span aria-hidden="true" className="h-8 w-px bg-white/20" />
-            <time>{post.date}</time>
+            <time dateTime={isoDate(post.date)}>{post.date}</time>
             <span aria-hidden="true" className="h-8 w-px bg-white/20" />
             <span>{post.readTime}</span>
           </div>

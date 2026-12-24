@@ -49,7 +49,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
             description: post.excerpt,
             path: ROUTES.post(post.slug),
             image: post.cover,
-            authorName: post.author.name,
+            date: post.date,
           })}
         />
       )}
