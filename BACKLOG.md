@@ -71,8 +71,8 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Bir kart: mətn + şəhərlər solda, Google xəritə sağda (mobildə yuxarıda); ZIP yoxlama kartı silindi
 - [x] Xəritə: `@vis.gl/react-google-maps` — hər şəhərə marker, Reisterstown-a böyük pin; skript yalnız bölməyə yaxınlaşanda yüklənir
 - [x] Header-də "Service Area" linki (`lg`–`xl` arası telefon düyməsi gizlənir, nömrə top bar-da qalır)
-- [ ] **Google Maps API açarı:** `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (+ `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID`) — addımlar `.env.example`-da. Açar olmayanda şəhər pinləri **görünmür**, açarsız Google embed görünür
-- [ ] **Qərar (sonra danışılacaq):** Google-da qalmaq (açar, ayda 10,000 yüklənmə pulsuz, gündəlik limit) və ya Margus kimi Leaflet + OpenStreetMap (açarsız pinlər, amma Google xəritəsi deyil — müştəri Google istəyib). Hər iki halda: siyahıdan şəhərə basanda xəritə ora yaxınlaşsın (`flyTo`); Google-da `reuseMaps`
+- [x] ~~**Google Maps API açarı**~~ və ~~**Google/Leaflet qərarı**~~ — 2026-12-24: hələlik pulsuz variant seçildi (istifadəçi qərarı). Xəritə Leaflet + OpenStreetMap-dir: açar və kart lazım deyil, 20 şəhərə nöqtə, Reisterstown-a böyük pin, siyahıdan şəhərə basanda xəritə ora uçur və şəhərin kartı açılır (səhifəsi olan şəhərdə səhifəyə link). `@vis.gl/react-google-maps` və `NEXT_PUBLIC_GOOGLE_MAPS_*` silindi. Google xəritəsinə qayıtmaq lazım olsa: Maps JavaScript API açarı + Map ID, ayda 10,000 yüklənmə pulsuz, billing hesabı (kart) tələb olunur
+- [ ] OpenStreetMap kafel siyasəti: kiçik sayt üçün pulsuzdur, amma zəmanət (SLA) yoxdur və kredit yazısı xəritədə görünməlidir (görünür). Trafik çox artsa, pulsuz limitli kafel provayderinə keçmək (MapTiler, Stadia) — kodda yalnız `TILES` dəyişir
 - [ ] **Google Business Profile linki** → `GOOGLE_PROFILE_HREF`; hələlik çip Google Maps-də biznes adını axtarır. Profil ünvan göstərirmi, yoxsa yalnız xidmət ərazisi?
 - [x] **Service Area səhifəsi:** export gəldi, quruldu (`specs/017`); "View Full Service Area" geri qaytarıldı
 - [ ] Export-dakı nümunə şəhərlər (Randallstown, Catonsville, Lutherville-Timonium) götürülmədi — müştərinin siyahısı qaldı
@@ -218,5 +218,5 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 ## Deploy
 - [x] `deploy.yml`: server yolu `/var/www/fix-appliance`, pm2 adı `fix-appliance`
 - [ ] Server və GitHub secrets yeni layihə üçün qurulmalıdır
-- [ ] GitHub secrets: `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` (`deploy.yml` build addımı oxuyur; build zamanı səhifəyə yazılır)
+- [ ] GitHub secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SERPAPI_API_KEY` (`deploy.yml`: SerpApi açarı həm build-ə, həm serverin `.env.local`-ına gedir). Google Maps secrets artıq lazım deyil (2026-12-24)
 - [x] Next.js 16.4.6-ya yeniləndi, `npm audit` 0 (2026-12-12)

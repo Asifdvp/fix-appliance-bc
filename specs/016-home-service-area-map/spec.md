@@ -1,6 +1,7 @@
 # Feature Specification: Home Service Area with Google Map
 
-**Feature Branch**: `016-home-service-area-map` | **Created**: 2026-11-30 | **Status**: Implemented (Maps key pending)
+**Feature Branch**: `016-home-service-area-map` | **Created**: 2026-11-30 | **Status**: Implemented; map changed to
+Leaflet + OpenStreetMap on 2026-12-24 (see the change below)
 
 ## Context
 The designer delivered `fix-appliance/Home — desktop (updated)-html (1)/` (with `Header.dc.html`, `Footer.dc.html`) and
@@ -44,7 +45,29 @@ The designer delivered `fix-appliance/Home — desktop (updated)-html (1)/` (wit
 ## Requirements
 - **FR-001** Towns, coordinates, intro and embed URL live in `src/content/service-area.ts`; links in `src/constants`.
 - **FR-002** One new token `--shadow-chip`, also in `tokens.json`.
-- **FR-003** New dependency `@vis.gl/react-google-maps` (justified in the plan).
+- **FR-003** ~~New dependency `@vis.gl/react-google-maps`~~ replaced by `leaflet` + `react-leaflet` on 2026-12-24
+  (justified in the plan).
 
 ## Out of Scope
 The Service Area page (waiting for its export), the Google Business Profile link and the Maps API key (BACKLOG).
+
+## Change 2026-12-24: free OpenStreetMap map with town selection
+The Google map never went live: it needs a Maps JavaScript API key, a Map ID and a billing account (card), so the site
+only ever showed the keyless embed, with no towns on it. The site owner's team chose a free map for now, like the
+Margus site's (decision in chat, 2026-12-24). The chip still opens the business in Google Maps.
+
+- Map: Leaflet + OpenStreetMap tiles, no key. A dot on each of the 20 main towns and the larger pin on Reisterstown,
+  framed to fit them all; the OpenStreetMap credit stays visible (tile policy).
+- Town list: picking a town flies the map there and opens its card (county, distance from the base, published jobs,
+  then a link to the town page, or "Book a repair" for a town without one). A click on a marker selects the town in
+  the list. "Show all towns" returns to the whole area.
+- A town with its own page stays a real link in the list (crawlable; opens in a new tab with a modifier key); a plain
+  click shows it on the map. Towns without a page are toggle buttons.
+
+**Acceptance (replaces 2 and 3)**
+2. **Given** the section far from the viewport, **Then** neither Leaflet nor any tile is requested.
+3. **Given** the section near the viewport, **Then** the map shows every main town, with the larger pin on
+   Reisterstown, and no street address.
+7. **Given** a town picked in the list, **Then** the map flies to it (or jumps, with reduced motion), its card opens,
+   the town is marked selected, and on phones the map scrolls back into view.
+8. **Given** a touch screen, **Then** one finger keeps scrolling the page; the map zooms with a pinch or its buttons.

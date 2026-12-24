@@ -181,6 +181,19 @@ export type ServiceTown = {
   home?: true;
 };
 
+/**
+ * A main town as the service area map shows it. Built on the server from the town data, so the map's client code gets
+ * only what it draws, not the job log behind the facts.
+ */
+export type MapTown = Pick<ServiceTown, "name" | "county" | "position" | "home"> & {
+  /** "About 9 miles from our base in Reisterstown." or "Our home base." */
+  note: string;
+  /** "3 repairs on this site", when the town has published jobs. */
+  jobs?: string;
+  /** The town's own page, when it has one. */
+  href?: string;
+};
+
 /** Baltimore City is an independent city (a county equivalent in Maryland), so it is grouped beside the counties. */
 export type ServiceRegion = County | "Baltimore City";
 

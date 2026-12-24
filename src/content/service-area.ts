@@ -149,21 +149,25 @@ export const isMainTown = (place: string) => SERVICE_TOWNS.some((town) => town.n
 /** Home / Contact section beside the map. */
 export const AREA_COPY = {
   intro:
-    "We repair home appliances in the communities below and the towns around them. Not sure if we cover your address? Give us a call.",
+    "We repair home appliances in the communities below and the towns around them; select one to find it on the map. Not sure if we cover your address? Give us a call.",
   /** Last item of the town list. */
   nearby: "And nearby areas",
   /** Map chip: the town only, never an address. */
   base: `Based in ${CONTACT.town}`,
   baseLinkHint: "open in Google Maps (new tab)",
-  mapTitle: "Map of our service area around Baltimore County, Maryland",
+  map: {
+    label: "Map of our service area around Baltimore County, Maryland",
+    showAll: "Show all towns",
+    /** Map card of a town with its own page. */
+    townLink: (town: string) => `See our ${town} repairs`,
+    /** Map card of a town without a page. */
+    book: "Book a repair",
+    /** Screen readers: a town link in the list shows the town on the map instead of opening its page. */
+    linkHint: "Shows the town on the map, with a link to its page.",
+    /** Read out when a town is selected. */
+    shown: (town: string, county: string) => `${town}, ${county}, shown on the map.`,
+  },
 } as const;
-
-/**
- * Keyless Google embed, used until a Maps JavaScript API key and Map ID are configured (or if the key is rejected).
- * Centred between the towns instead of the design's "Baltimore County" query, which adds a large place card.
- * Zoom 9 keeps the whole area in view, from Westminster to Aberdeen and Annapolis.
- */
-export const AREA_EMBED_SRC = "https://maps.google.com/maps?ll=39.28,-76.6&z=9&t=m&output=embed";
 
 /** Service Area page (design: Service Area — desktop / mobile, 2026-11-30). */
 export const SERVICE_AREA_PAGE = {

@@ -1,5 +1,6 @@
+import { ROUTES } from "@/constants";
 import { joinList } from "@/shared/lib/utils";
-import type { FaqItem, LatLng, ServiceTown, TownPage } from "@/types";
+import type { FaqItem, LatLng, MapTown, ServiceTown, TownPage } from "@/types";
 import { JOB_LOG } from "./jobs";
 import { HOME_TOWN, SERVICE_TOWNS } from "./service-area";
 
@@ -238,6 +239,19 @@ export function townCardFacts({ name, position, home }: ServiceTown) {
     jobs: jobs ? `${jobs} ${jobs === 1 ? "repair" : "repairs"} on this site` : undefined,
   };
 }
+
+/** The 20 main towns for the service area map, with the same facts as the town cards and a link to each town page. */
+export const MAP_TOWNS: MapTown[] = SERVICE_TOWNS.map((town) => {
+  const page = townPageFor(town.name);
+  return {
+    name: town.name,
+    county: town.county,
+    position: town.position,
+    home: town.home,
+    ...townCardFacts(town),
+    href: page && ROUTES.town(page.slug),
+  };
+});
 
 /**
  * Town page FAQ (spec 024): only facts that differ by town (ZIP codes, distance from our base), plus any questions

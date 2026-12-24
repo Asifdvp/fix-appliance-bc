@@ -14,4 +14,6 @@
 ## Open
 - [ ] T009 Maps JavaScript API key + Map ID in the deploy environment (user)
 - [ ] T010 Google Business Profile link → `GOOGLE_PROFILE_HREF`; confirm whether the profile shows an address (client)
+- [x] ~~T009~~ No longer needed: the map moved to Leaflet + OpenStreetMap (2026-12-24)
+- [x] T012 Leaflet map with town selection, fly-to and town cards; Google map, embed and keys removed (2026-12-24)
 - [x] T011 Service Area page export → `/service-area`, then restore "View Full Service Area" and point `ROUTES.area` at it (`specs/017`)
