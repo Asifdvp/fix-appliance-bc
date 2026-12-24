@@ -96,13 +96,13 @@ export const GAS_LEAK_NOTICE =
   "Smell gas? Leave the home right away and call your gas utility or 911 from outside. Do not use light switches, phones or appliances near the leak.";
 
 /**
- * Google rating checked by hand on the Business Profile (2026-12-23). Pages show the live figures from
+ * Google rating as last checked (SerpApi, 2026-12-24). Pages show the live figures from
  * `getGoogleRating` (SerpApi, refreshed daily); these are the fallback when SERPAPI_API_KEY is not set or the
  * request fails, so update them now and then.
  */
 export const RATING: GoogleRating = {
   value: "5.0",
-  count: "192",
+  count: "193",
   source: "Google Reviews",
 };
 
