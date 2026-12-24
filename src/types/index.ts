@@ -68,14 +68,12 @@ export type BrandProfile = {
   logo?: Brand;
 };
 
-/** Brand-page view of an appliance: labels and the headline issue shown on its appliance card. */
+/** Labels of an appliance line on brand-page cards and job badges. */
 export type ApplianceProblems = {
   /** Plural label, e.g. "Ovens & Ranges" */
   label: string;
   /** Singular badge label, e.g. "Oven & Range" */
   singular: string;
-  issue: string;
-  issueDetail: string;
 };
 
 export type JobPhotoTag = "Before" | "During" | "After" | "Old Part" | "New Part";
@@ -216,7 +214,13 @@ export type ServiceDetail = {
 };
 
 /** One block of long-form copy on a service page (`src/content/service-guides.ts`). */
-export type ServiceGuideSection = { heading: string; paragraphs: string[]; list?: string[] };
+export type ServiceGuideSection = {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  /** A follow-up link under the block, to the page that explains its topic in full (e.g. pricing, warranty). */
+  link?: { href: string; label: string };
+};
 
 export type BlogAuthor = Technician;
 

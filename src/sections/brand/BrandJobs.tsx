@@ -31,7 +31,8 @@ export default function BrandJobs({ brand, jobs, related = false }: BrandJobsPro
         title={related ? "Recent Repairs on the Same Appliances" : `Recent ${brand.name} Repair Jobs`}
         description={
           related
-            ? `We have not published a ${brand.name} job yet. These are recent repairs on the same kinds of appliances.`
+            ? // No article before the name: "a Amana", "a Electrolux" and "a InSinkErator" all read wrong.
+              `No ${brand.name} job is published here yet. These are recent repairs on the same kinds of appliances.`
             : "Real repairs we finished in local homes."
         }
         action={<TextLink href={ROUTES.jobs}>View All Recent Jobs</TextLink>}

@@ -8,7 +8,11 @@ import { ArrowRightIcon } from "@/shared/icons";
 import { Section, SectionHeader } from "@/shared/ui";
 import type { BrandProfile } from "@/types";
 
-/** "What we fix": one card per appliance line, linking to its service page. Row cards on phones, tiles on desktop. */
+/**
+ * "What we fix": one card per appliance line, linking to its service page. Row cards on phones, tiles on desktop.
+ * The cards carry no generic problem line: those lines read the same on every brand page and repeated the brand's own
+ * problems in the section below (2026-12-24). The service page each card links to holds the full problem list.
+ */
 export default function BrandAppliances({ brand }: { brand: BrandProfile }) {
   return (
     <Section
@@ -47,10 +51,6 @@ export default function BrandAppliances({ brand }: { brand: BrandProfile }) {
                 <span className="flex flex-1 flex-col gap-0.75 lg:gap-2.5">
                   <span className="text-base font-extrabold lg:text-lg lg:leading-6">
                     {brandLabel(brand, slug)} {app.label}
-                  </span>
-                  <span className="text-[13px] leading-4.5 text-ink-500">
-                    <b className="font-bold text-ink-700 lg:font-normal lg:text-ink-500">{app.issue}:</b>{" "}
-                    {app.issueDetail}
                   </span>
                   <span className="mt-0.5 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-hover lg:mt-auto lg:pt-1.5 lg:text-sm">
                     See {app.label} Repair

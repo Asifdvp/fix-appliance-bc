@@ -707,11 +707,17 @@ const STOCK_PHOTO = {
 export const heroPhoto = (job?: JobLogEntry) => (job ? jobPhoto(job) : STOCK_PHOTO);
 
 /** Same appliance first, then same brand, then the rest (curated order breaks ties). */
+/**
+ * Same appliance and brand first. Ties go to the jobs that follow this one in the log, so related links spread over
+ * every job instead of always pointing at the first few.
+ */
 export function getRelatedJobs(job: JobLogEntry, count = 3) {
+  const at = JOB_LOG.findIndex((other) => other.slug === job.slug);
+  const distance = (other: JobLogEntry) => (JOB_LOG.indexOf(other) - at + JOB_LOG.length) % JOB_LOG.length;
   const score = (other: JobLogEntry) =>
     (other.appliance === job.appliance ? 2 : 0) + (job.brand && other.brand === job.brand ? 1 : 0);
   return JOB_LOG.filter((other) => other.slug !== job.slug)
-    .sort((a, b) => score(b) - score(a))
+    .sort((a, b) => score(b) - score(a) || distance(a) - distance(b))
     .slice(0, count);
 }
 

@@ -443,9 +443,14 @@ export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand 
 export function getBrandPageJobs(brand: BrandProfile, count = 4) {
   const own = getBrandJobs(brand.slug);
   if (own.length) return { jobs: own, related: false };
-  const rank = (job: JobLogEntry) => brand.appliances.indexOf(job.appliance);
-  const related = JOB_LOG.filter((job) => rank(job) >= 0).sort((a, b) => rank(a) - rank(b));
-  return { jobs: related.slice(0, count), related: true };
+  // One job per appliance line in turn (fridge, washer, dryer, fridge…), so the stand-ins cover what the brand page
+  // talks about instead of filling every slot with the first appliance.
+  const byAppliance = brand.appliances.map((appliance) => JOB_LOG.filter((job) => job.appliance === appliance));
+  const related: JobLogEntry[] = [];
+  for (let round = 0; related.length < count && byAppliance.some((jobs) => jobs.length > round); round++) {
+    for (const jobs of byAppliance) if (jobs[round] && related.length < count) related.push(jobs[round]);
+  }
+  return { jobs: related, related: true };
 }
 
 const AREA = "in Baltimore County";
