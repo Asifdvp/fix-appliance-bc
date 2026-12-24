@@ -3,6 +3,8 @@ import { BYLINE } from "./team";
 
 // Every post is a written article (SEO plan, stage 5). The design's template posts were rewritten or removed
 // (2026-12-13); removed URLs redirect in next.config.ts.
+// Shown dates run newest first, 3-4 days apart from Nov 17, 2026 (owner's request, 2026-12-24), so the list reads
+// as a steady schedule. Keep that order and spacing when adding a post: give it a later date and put it first.
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -14,7 +16,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Drum turns but the clothes stay damp? Check the breaker and the vent first. Then what fails in electric and gas dryers, from five real repairs nearby.",
     category: "Troubleshooting",
     appliance: { slug: "dryer", name: "Dryer" },
-    date: "Dec 13, 2026",
+    date: "Dec 22, 2026",
     readTime: "6 min read",
     cover: "/images/jobs/whirlpool-dryer-heating-element/2.webp",
     coverAlt: "Old dryer heating element next to the new one, from a repair in Towson",
@@ -29,7 +31,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Water left in the drum or a drain error code? Start with the drain filter and hose. Four real repairs show what a clog and a failing pump look like.",
     category: "Troubleshooting",
     appliance: { slug: "washer", name: "Washer" },
-    date: "Dec 13, 2026",
+    date: "Dec 19, 2026",
     readTime: "6 min read",
     cover: "/images/jobs/samsung-flexwash-drain-filter-clog/2.webp",
     coverAlt: "Socks and clothing tags pulled from a washer drain filter in Parkville",
@@ -44,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Freezer cold but fridge warm, or both warm? What each pattern usually means, the checks you can do first, and what we found on seven real repairs.",
     category: "Troubleshooting",
     appliance: { slug: "refrigerator", name: "Refrigerator" },
-    date: "Dec 13, 2026",
+    date: "Dec 15, 2026",
     readTime: "7 min read",
     cover: "/images/jobs/samsung-refrigerator-evaporator-ice/1.webp",
     coverAlt: "Ice built up on a refrigerator evaporator coil in Westminster",
@@ -58,8 +60,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Dirty coils, worn gaskets, a low thermostat setting, defrost or fan failures, low refrigerant: how each keeps the compressor running and what to check yourself.",
     category: "Troubleshooting",
     appliance: { slug: "refrigerator", name: "Refrigerator" },
-    // Rewritten with the other guides on 2026-12-13; "Mar 04, 2026" was the design template's sample date.
-    date: "Dec 13, 2026",
+    date: "Dec 12, 2026",
     readTime: "4 min read",
     cover: "/images/blog/fridge-running-constantly.jpg",
     coverAlt: "Testing refrigerator condenser coils",
@@ -74,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Clothes soaking wet at the end of the cycle? Rule out the load and the drain first, then the door lock, the belt and the motor. Here is the order we use.",
     category: "Troubleshooting",
     appliance: { slug: "washer", name: "Washer" },
-    date: "Dec 13, 2026",
+    date: "Dec 9, 2026",
     readTime: "5 min read",
     cover: "/images/jobs/electrolux-washer-not-spinning/1.webp",
     coverAlt: "Washer drum pulley exposed for a new drive belt in Pikesville",
@@ -89,7 +90,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Lint screen after every load, vent duct at least once a year, the inside of the dryer every year or two: why it matters and the warning signs to watch for.",
     category: "Maintenance",
     appliance: { slug: "dryer", name: "Dryer" },
-    date: "Dec 13, 2026",
+    date: "Dec 5, 2026",
     readTime: "4 min read",
     cover: "/images/jobs/dryer-lint-buildup-cleaning/2.webp",
     coverAlt: "Lint packed beneath a dryer drum, found during a service visit in Severna Park",
@@ -104,7 +105,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Oven cold, slow to preheat or burning one side? What usually fails in electric and gas ovens, what you can check yourself and two real repairs nearby.",
     category: "Troubleshooting",
     appliance: { slug: "oven", name: "Oven" },
-    date: "Dec 13, 2026",
+    date: "Dec 1, 2026",
     readTime: "5 min read",
     cover: "/images/jobs/maytag-oven-bake-element/1.webp",
     coverAlt: "Oven floor removed over a hidden bake element during a repair in Pikesville",
@@ -119,7 +120,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Water left in the bottom after a cycle? Start with the filter, the disposal and the drain hose. Here is what to check, in order, and when it is the pump.",
     category: "Troubleshooting",
     appliance: { slug: "dishwasher", name: "Dishwasher" },
-    date: "Dec 13, 2026",
+    date: "Nov 28, 2026",
     readTime: "6 min read",
     cover: "/images/blog/dishwasher-not-draining.jpg",
     coverAlt: "Dishwasher pulled out of the cabinet for service",
@@ -133,7 +134,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "What the 50/50 rule for appliances says and when it fits, the questions we ask before recommending a repair, and real jobs on both sides of the line.",
     category: "Homeowner Tips",
-    date: "Dec 13, 2026",
+    date: "Nov 24, 2026",
     readTime: "5 min read",
     cover: "/images/jobs/sub-zero-refrigerator-evaporator-leak/cover.webp",
     coverAlt: "Built-in Sub-Zero refrigerator repaired in Towson",
@@ -148,7 +149,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Humming, dead, leaking or draining slowly: what each disposal problem usually means, what you can safely check yourself and when a disposal needs replacing.",
     category: "Troubleshooting",
     appliance: { slug: "disposal", name: "Garbage Disposal" },
-    date: "Dec 13, 2026",
+    date: "Nov 21, 2026",
     readTime: "6 min read",
     cover: "/images/jobs/garbage-disposal-not-spinning/cover.webp",
     coverAlt: "New garbage disposal installed under a kitchen sink in Cockeysville",
@@ -163,7 +164,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "No ice, slow ice or an ice maker frozen solid? The quick checks to do first, why Samsung door ice makers ice up, and when the water valve is to blame.",
     category: "Troubleshooting",
     appliance: { slug: "icemaker", name: "Ice Maker" },
-    date: "Dec 13, 2026",
+    date: "Nov 17, 2026",
     readTime: "5 min read",
     cover: "/images/jobs/samsung-ice-maker-not-working/cover.webp",
     coverAlt: "Ice built up in a Samsung refrigerator door ice compartment in Reisterstown",
