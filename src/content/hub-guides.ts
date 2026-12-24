@@ -1,14 +1,12 @@
 import { HOURS } from "@/constants";
-import { joinList } from "@/shared/lib/utils";
 import type { ServiceGuideSection } from "@/types";
-import { TOWN_PAGES } from "./town-pages";
 
 /** Long-form copy for the hub pages (/brands, /service-area, /blog), 2026-12-13. Facts only. */
 export const BRANDS_GUIDE: ServiceGuideSection[] = [
   {
     heading: "Built-In and Everyday Brands",
     paragraphs: [
-      "Built-in and premium appliances, such as Sub-Zero, Wolf, Thermador and Viking, are made to fit their cabinetry, so repairing them in place is almost always the better value. Many of these repairs involve sealed refrigeration systems or gas ignition, which we handle under our EPA 608 certification.",
+      "Built-in and premium appliances, such as Sub-Zero, Wolf, Thermador and Viking, are made to fit their cabinetry, so repairing them in place is almost always the better value than replacing them and the cabinetry around them.",
       "Everyday brands, such as Whirlpool, Samsung, LG, GE, Maytag, Frigidaire, KitchenAid, Amana and Kenmore, make up most of the appliances in local homes. Their common failures are well known, and the parts are widely available.",
     ],
   },
@@ -35,14 +33,8 @@ export const AREA_GUIDE: ServiceGuideSection[] = [
   {
     heading: "How We Cover the Area",
     paragraphs: [
-      `We are based in Reisterstown and work ${HOURS.long}. Requests can be made online at any time, and same-day appointments are available when our schedule allows. Towns close to our base, such as Owings Mills and Pikesville, are among the quickest for us to reach, and we cover the rest of Baltimore County, Baltimore City and nearby parts of Carroll, Harford, Howard and Anne Arundel counties as well.`,
+      `We are based in Reisterstown and work ${HOURS.long}, with same-day appointments when our schedule allows. Towns close to our base, such as Owings Mills and Pikesville, are among the quickest for us to reach.`,
       "Every visit follows the same steps wherever you live: we diagnose the problem, give you a clear quote before any work begins, and repair it with genuine OEM parts. If a part has to be ordered, we schedule a return visit to finish the job.",
-    ],
-  },
-  {
-    heading: "Towns With Their Own Page",
-    paragraphs: [
-      `${joinList(TOWN_PAGES.map((page) => page.town))} each have their own page with the real repairs we have done there, the appliances we see most and the ZIP codes we cover. Open a town card above to see it. The other towns link straight to booking, and the full list of communities we cover is grouped by county above.`,
     ],
   },
 ];
@@ -51,7 +43,7 @@ export const BLOG_GUIDE: ServiceGuideSection[] = [
   {
     heading: "How These Guides Are Written",
     paragraphs: [
-      "Every guide here is based on real repairs in local homes. Each one starts with what is safe to check yourself, explains what usually causes the problem and shows examples from our own jobs, so you can tell a quick fix from a repair that needs a technician.",
+      "Our guides draw on the repairs we do in local homes. Each one starts with what is safe to check yourself and explains what usually causes the problem, so you can tell a quick fix from a repair that needs a technician.",
       "Safety comes first in every guide: unplug the appliance or switch off its breaker before touching anything inside, never put your hand into a garbage disposal, and leave gas work to a trained technician. If you smell gas, leave the house and call your gas utility or 911 from outside.",
     ],
   },

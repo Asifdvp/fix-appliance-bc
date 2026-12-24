@@ -333,7 +333,12 @@ export const APPLIANCE_PROBLEMS: Record<string, ApplianceProblems> = {
         sameDay: true,
       },
       { title: "Won’t turn on", description: "No sound at all.", fix: "Reset, switch, wiring", sameDay: true },
-      { title: "Slow draining", description: "Sink backs up when running.", fix: "Clear drain line", sameDay: true },
+      {
+        title: "Keeps tripping the reset",
+        description: "Stops mid-use, runs after a reset.",
+        fix: "Clear the jam, motor test",
+        sameDay: true,
+      },
       {
         title: "Loud grinding noise",
         description: "Metal on metal sounds.",

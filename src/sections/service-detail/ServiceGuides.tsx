@@ -17,7 +17,7 @@ export default function ServiceGuides({ slug, name }: { slug: string; name: stri
         id="guides-title"
         eyebrow="Expert advice & insights"
         title={`${name} Care & Repair Guides`}
-        description="Helpful maintenance tips, troubleshooting guides and energy-saving advice from real repairs in local homes."
+        description="Troubleshooting and maintenance guides for this appliance."
         descriptionClassName="lg:max-w-160"
         action={<TextLink href={ROUTES.blog}>View All Articles</TextLink>}
       />

@@ -34,8 +34,8 @@ export default function BrandsPage() {
       <GuideSections sections={BRANDS_GUIDE} label="About the brands we repair" />
       <CtaBanner
         id="brand-cta-title"
-        title="Don’t See Your Brand?"
-        description="We work on most residential kitchen and laundry brands, including older and discontinued models. Tell us the brand and model number and we will confirm before we come out."
+        title="Book Your Brand Repair"
+        description="Request an appointment online any time, or call us with the brand and model number."
       />
       <Faq path={ROUTES.brands} title="Brand Repair Questions" />
       <RevealOnScroll />

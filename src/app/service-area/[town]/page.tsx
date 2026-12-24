@@ -79,7 +79,7 @@ export default async function TownPage({ params }: { params: Promise<Params> }) 
       <TownLinks current={page.slug} />
       <CtaBanner
         id="town-cta-title"
-        title={`Need an Appliance Repair in ${page.town}?`}
+        title={`Need Appliance Repair in ${page.town}?`}
         description="Same-day appointments when our schedule allows. A clear quote before any work begins."
       />
       <Faq path={ROUTES.town(page.slug)} title={`Appliance Repair in ${page.town}: Questions`} />

@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_FEE, HOURS } from "@/constants";
+import { DIAGNOSTIC_FEE } from "@/constants";
 import type { ServiceGuideSection } from "@/types";
 
 /**
@@ -17,15 +17,15 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Refrigerator Repair Near You in Baltimore County",
       paragraphs: [
-        `If you searched for fridge repair near me or refrigerator repair near me from ${TOWNS}, you are in our regular service area. We are based in Reisterstown and work ${HOURS.long}, with same-day appointments when our schedule allows.`,
-        `Every refrigerator repair service visit starts with a diagnosis, not a guess. We check temperatures, fans, coils, the defrost system and the controls, then explain what failed and what it will cost before any work begins. ${FEE}`,
+        `We repair refrigerators and freezers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
+        `Every visit starts with a diagnosis: we check temperatures, fans, coils, the defrost system and the controls. ${FEE}`,
       ],
     },
     {
       heading: "Freezer Repair and Sealed-System Work",
       paragraphs: [
-        "We repair freezers in side-by-side, French-door, top-freezer and bottom-freezer refrigerators,. A freezer that will not freeze, builds up frost or runs nonstop usually has a fan, defrost or sealed-system problem.",
-        "Sealed-system work is the largest refrigerator repair. On a GE Monogram in Towson and a Viking in Severna Park, both refrigerators were low on refrigerant; we restored the charge and added a certified leak sealant.",
+        "We repair freezers in side-by-side, French-door, top-freezer and bottom-freezer refrigerators. A freezer that will not freeze, builds up frost or runs nonstop usually has a fan, defrost or sealed-system problem.",
+        "A sealed-system problem does not always mean a new compressor. A GE Monogram in Towson and a Viking in Severna Park were both low on refrigerant; restoring the charge and adding a certified leak sealant brought the cooling back without a larger repair so far.",
       ],
     },
     {
@@ -42,7 +42,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Repair or Replace Your Fridge?",
       paragraphs: [
-        "Fans, defrost heaters, sensors, valves and ice makers are usually worth repairing. Sealed-system work costs more, and on an older standard refrigerator it can come close to the price of a new one. Built-in refrigerators are different: replacing one often means changing the cabinetry, so repair usually makes sense. We tell you honestly which side of the line your fridge is on.",
+        "Usually, if it is under about 10 years old and the repair costs less than half the price of a comparable new one. Fans, defrost parts, sensors, valves and ice makers almost always pass that test; sealed-system work on an older standard refrigerator often does not. Built-in refrigerators are the exception: replacing one often means changing the cabinetry, so repair usually makes sense. We tell you honestly which side of the line your fridge is on.",
       ],
     },
   ],
@@ -50,14 +50,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Washer Repair Near You",
       paragraphs: [
-        `Looking for washer repair near me or washing machine repair near me? We cover ${TOWNS}, working ${HOURS.long}. Same-day appointments are available when our schedule allows.`,
-        `We repair top-load, front-load, high-efficiency and stackable washers. Every washing machine repair starts with finding the cause: a drain that is clogged is a different repair from a pump that has failed, even when the symptom looks the same. ${FEE}`,
+        `We repair washing machines in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
-      heading: "Front Load Washer Repair",
+      heading: "Front-Load Washer Repair",
       paragraphs: [
-        "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most of our front-load calls involve one of them. On an LG in Cockeysville and a Samsung FlexWash in Parkville, socks and small items had packed the drain filter. On a GE in Owings Mills, water leaked from the door boot seal, which we replaced with a genuine GE part.",
+        "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and half of our recent front-load jobs involved one of them. On a Samsung FlexWash in Parkville, socks and small items had packed the drain filter, and on an LG in Cockeysville a blocked filter meant taking the front panel off. On a GE in Owings Mills, water leaked from the door boot seal, which we replaced with a genuine GE part.",
       ],
     },
     {
@@ -73,7 +72,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Repair or Replace Your Washing Machine?",
       paragraphs: [
-        "Pumps, belts, lid locks, door seals and filters are usually worth repairing. A failed transmission or a cracked outer tub on an older machine can cost close to a new washer. We give you the quote and our honest opinion, and the choice is yours.",
+        "Usually repair. A washer lasts about 10 to 14 years, and most failures are a single part: pumps, belts, lid locks, door seals and filters are worth repairing. Worn drum bearings, a failed drive motor or a main control board on an older machine can cost close to a new washer, so we give you the quote and our honest opinion, and the choice is yours.",
       ],
     },
   ],
@@ -81,8 +80,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Dryer Repair Near You",
       paragraphs: [
-        `If you are searching for dryer repair near me in ${TOWNS}, we can usually help. Our dryer repair service covers electric and gas dryers, ${HOURS.long}, with same-day appointments when the schedule allows.`,
-        `Most dryer calls are about heat: the drum turns, but clothes stay damp. We test the heating circuit or the gas system to find the failed part. ${FEE}`,
+        `We repair electric and gas dryers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
@@ -112,8 +110,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Dishwasher Repair Near You",
       paragraphs: [
-        `Looking for dishwasher repair near me in ${TOWNS}? We repair built-in and panel-ready dishwashers, ${HOURS.long}, with same-day appointments when our schedule allows.`,
-        `Most dishwasher repairs come down to draining, washing, drying or leaking. We find which part is responsible before replacing anything. ${FEE}`,
+        `We repair dishwashers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
@@ -137,14 +134,14 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Dishwasher Leaking?",
       paragraphs: [
-        "Where the water shows up tells us where to look. A leak at the front of the door is usually the door gasket or overfilling. A puddle under the middle often comes from the drain pump seal, a loose hose clamp or the water inlet valve. A slow leak inside the cabinet can also trip the leak protection on brands like Bosch, which stops the dishwasher from running at all.",
+        "Most dishwasher leaks come from the door gasket, the drain pump seal, a loose hose clamp or the water inlet valve, and where the water shows up points to which. A leak at the front of the door is usually the gasket or overfilling; a puddle under the middle usually comes from the pump seal, a hose clamp or the inlet valve. A slow leak inside the cabinet can also trip the leak protection on brands like Bosch, which stops the dishwasher from running at all.",
         "Turn the water off under the sink if the leak is steady, and do not run the dishwasher again until it is fixed. Water under a dishwasher can damage the floor and cabinets without being seen.",
       ],
     },
     {
       heading: "Repair or Replace?",
       paragraphs: [
-        "Pumps, valves, latches and heaters are usually good repairs. A rusted-out tub or a dishwasher that needs a control board and a pump at the same time may not be worth it. We give you the numbers and our honest opinion.",
+        "Usually, if it is under about 8 years old. Pumps, valves, latches, filters, gaskets and heaters are good repairs; a rusted or leaking tub, or a dishwasher that needs a control board and a pump at the same time, may not be worth it. We give you the numbers and our honest opinion.",
       ],
     },
   ],
@@ -152,14 +149,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Stove Repair Near You",
       paragraphs: [
-        `Looking for stove repair near me? We repair gas and electric stoves and ranges across ${TOWNS}, ${HOURS.long}. Same-day appointments are available when our schedule allows.`,
-        `A range is two appliances in one: burners or elements on top, an oven below. We diagnose the part that failed, quote it and fix it with genuine OEM parts. ${FEE}`,
+        `We repair stoves and ranges in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
       heading: "Gas Stove Repair and Gas Range Repair",
       paragraphs: [
-        "On a gas stove, burners that click without lighting usually have a wet or dirty igniter, a cracked igniter or a spark module fault. An oven that will not light usually has a weak igniter that glows but never gets hot enough to open the gas valve. After any gas range repair we check the connections for leaks before we leave.",
+        "On a gas stove, a burner that still will not light once its cap is seated and its ports are clean and dry usually has a cracked igniter or a spark module fault. An oven that will not light usually has a weak igniter that glows but never gets hot enough to open the gas valve. After any gas range repair we check the connections for leaks before we leave.",
         "If you smell gas, do not touch any switches. Leave the house and call your gas utility or 911 from outside.",
       ],
     },
@@ -174,7 +170,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       list: [
         "Samsung stove repair: cracked glass tops, surface elements, oven sensors and controls",
         "GE stove repair: radiant elements, infinite switches and oven igniters",
-        "Viking range repair: igniters, spark modules and oven igniters on pro-style ranges",
+        "Viking range repair: spark modules and igniters for the burners and the oven on pro-style ranges",
         "Wolf range repair: burner ignition, dual-fuel ovens and convection fans",
       ],
       paragraphs: ["We repair every major range brand, from everyday models to pro-style:"],
@@ -191,14 +187,14 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Oven Repair Near You",
       paragraphs: [
-        `Looking for oven repair near me? We repair wall ovens, double ovens and range ovens across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows.`,
-        `Ovens fail in a small number of ways: no heat, the wrong temperature, an error code or a door that will not unlock. We test the parts, quote the repair and use genuine OEM parts. ${FEE}`,
+        `We repair wall ovens, double ovens and range ovens in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
+        `Ovens fail in a small number of ways: no heat, the wrong temperature, an error code or a door that will not unlock. ${FEE}`,
       ],
     },
     {
       heading: "Gas Oven Repair",
       paragraphs: [
-        "Gas oven repair is most often the igniter, one of the most common oven repairs we see. The gas valve and the safety thermostat can fail too. After any gas oven repair we check for leaks before we leave.",
+        "On a gas oven, the igniter is the part we replace most. The gas valve and the safety thermostat can fail too. After any gas oven repair we check for leaks before we leave.",
       ],
     },
     {
@@ -229,14 +225,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Cooktop and Stove Top Repair Near You",
       paragraphs: [
-        `We repair gas, electric glass, and induction cooktops across ${TOWNS}, ${HOURS.long}. Same-day appointments are available when our schedule allows.`,
-        `A cooktop or stove top that will not heat usually has one failed burner, element or control, and the rest still work. We find that part, quote it and replace it with a genuine OEM part. ${FEE}`,
+        `We repair gas, electric glass and induction cooktops in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
       heading: "Gas Cooktop Repair",
       paragraphs: [
-        "On a gas cooktop, burners that click nonstop, click without lighting or light unevenly usually have a wet or dirty igniter, a worn igniter, a stuck switch or a spark module fault. Cleaning sometimes fixes it; otherwise we replace the part.",
+        "On a gas cooktop, burners that click nonstop usually have moisture around the igniter or a stuck switch, and a worn igniter or spark module is the part that fails most. Letting the burner dry sometimes fixes it; otherwise we replace the part.",
       ],
     },
     {
@@ -274,8 +269,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Garbage Disposal Repair Near You",
       paragraphs: [
-        `Need garbage disposal repair near me? We repair and replace disposals across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows. We work on every disposal brand, InSinkErator included.`,
-        `We tell you before any work whether a repair or a new unit makes more sense. ${FEE}`,
+        `We repair and replace garbage disposals of every brand in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
     },
     {
@@ -288,7 +282,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Garbage Disposal Replacement and Installation",
       paragraphs: [
         "When a repair no longer makes sense, we remove the old unit and install a new one, connect it to the drain and the dishwasher hose, and test it for leaks. On a recent job in Cockeysville, corrosion had locked the grinding plate of an old disposal, so we installed a new unit, covered by a one-year warranty.",
-        "Every garbage disposal installation we do includes the dishwasher connection. When a new disposal is connected to a dishwasher, the knockout plug in the dishwasher inlet has to be removed, or the dishwasher will not drain.",
+        "Where the sink has a dishwasher, we connect it to the new disposal and remove the knockout plug in the disposal's dishwasher inlet; if the plug stays in, the dishwasher will not drain.",
       ],
     },
     {
@@ -318,8 +312,8 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Ice Maker Repair Near You",
       paragraphs: [
-        `Looking for ice maker repair near me? We repair refrigerator ice makers across ${TOWNS}, ${HOURS.long}, with same-day appointments when our schedule allows.`,
-        `Refrigerator ice maker repair starts with the water: supply, filter, inlet valve and fill tube. Then the ice maker itself. We find which part is responsible before replacing anything. ${FEE}`,
+        `We repair refrigerator ice makers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
+        `Ice maker repair starts with the water: supply, filter, inlet valve and fill tube, then the ice maker itself. ${FEE}`,
       ],
     },
     {
@@ -331,14 +325,14 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Whirlpool Ice Maker Repair",
       paragraphs: [
-        "Whirlpool, Maytag, KitchenAid and Amana ice makers share many parts. A common problem is a worn water inlet valve that lets in too much water, which freezes until the ice maker locks up. On a Maytag in Westminster, that is exactly what we found, and a new inlet valve fixed it.",
+        "Whirlpool, Maytag, KitchenAid and Amana ice makers share many parts. A worn water inlet valve is a common reason they freeze up; on a Maytag in Westminster, a new inlet valve fixed an ice maker that kept freezing.",
       ],
     },
     {
       heading: "Small Cubes, Hollow Cubes or Leaks",
       paragraphs: [
         "Small or hollow cubes usually mean the ice maker is not getting enough water: a clogged filter, low water pressure or a partly frozen fill tube. Water leaking around the ice maker or onto the freezer floor usually means a fill tube or valve problem, or an ice maker that is not level.",
-        "An ice maker that makes ice but will not dispense it often has a jammed auger, a frozen chute or a dispenser control problem. Clumped ice in the bin is a common cause and easy to clear.",
+        "An ice maker that makes ice but will not dispense it often has a jammed auger, a frozen chute or a dispenser control problem.",
       ],
     },
     {

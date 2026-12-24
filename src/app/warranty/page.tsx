@@ -34,7 +34,7 @@ export default function WarrantyPage() {
       <CtaBanner
         id="warranty-cta-title"
         title="Need a Repair You Can Count On?"
-        description="Every repair is quoted before any work and backed by our warranty."
+        description="Book a repair online any time, or call us during business hours."
       />
       <Faq path={ROUTES.warranty} title="Warranty Questions" />
       <RevealOnScroll />

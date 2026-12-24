@@ -13,7 +13,7 @@ export default function BlogGrid() {
       </h2>
       <ul className="mx-auto grid max-w-7xl grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {BLOG_POSTS.map((post) => (
-          <PostCard key={post.slug} post={post} appliance={post.appliance.name} />
+          <PostCard key={post.slug} post={post} appliance={post.appliance?.name} />
         ))}
       </ul>
     </section>

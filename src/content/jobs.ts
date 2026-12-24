@@ -29,11 +29,11 @@ const JOBS: JobSource[] = [
       "A Whirlpool electric dryer tumbled but left clothes damp. We replaced the burned-out heating element and cleared packed lint from the blower and cabinet.",
     problem: "The dryer still turned on and tumbled the clothes, but they came out damp at the end of a full cycle.",
     diagnosis:
-      "The heating element had burned out, and a thick layer of lint had built up under the drum and around the blower housing. The blower pulls air across the element and through the drum. When lint chokes that airflow, parts of the coil run hotter than others until one spot burns through. After that the drum keeps turning, but the dryer makes no heat.",
+      "When we opened the dryer, we found a burned-out heating element and a thick layer of lint under the drum and around the blower housing.",
     repair:
-      "We installed a new heating element and cleaned the inside of the dryer before reassembly: packed lint out of the blower wheel and housing, the internal air passages cleared and the cabinet floor vacuumed. This repair came with a 180-day warranty.",
+      "We installed a new heating element, then cleaned the inside of the dryer before putting it back together: we removed the packed lint from the blower wheel and housing, cleaned the internal air passages and vacuumed the cabinet floor beneath the drum.",
     parts: ["Heating element"],
-    tip: "Cleaning the lint screen after every load helps, but some lint still gets past it and builds up inside the cabinet. If drying times start to creep up, have the inside of the dryer cleaned before the heater fails.",
+    tip: "Use rigid or semi-rigid metal duct between the dryer and the wall, kept as short and straight as you can. Plastic and thin foil ducts crush easily and trap lint.",
     photos: [
       ["1", "Before", "Packed lint around the blower housing and drive motor"],
       ["2", "During", "Blower wheel and housing opened for cleaning"],
@@ -51,14 +51,13 @@ const JOBS: JobSource[] = [
     symptom: "Fresh food compartment getting warm",
     summary:
       "The fresh food side of a Samsung French-door refrigerator was getting warm. Ice had blocked the evaporator fan, so we defrosted it and restored airflow.",
-    problem:
-      "The fresh food compartment of the French-door refrigerator was getting warm, and it was no longer cooling the way it should.",
+    problem: "The fresh food compartment was getting warm and was no longer cooling the way it should.",
     diagnosis:
-      "On some Samsung models, the defrost system design can let frost build up over time near the top of the evaporator coil. Here the ice grew until it blocked the evaporator fan. The fan could not circulate cold air through the compartment, so the temperature there climbed.",
+      "When we checked the evaporator, ice had built up at the top of the coil and grown until it blocked the evaporator fan.",
     repair:
-      "We fully defrosted the evaporator, cleared the ice away from the fan and cleaned the area. The fan could spin freely again, which restored airflow and normal cooling in the fresh food compartment. No parts needed replacing.",
+      "We fully defrosted the evaporator, cleared the ice away from the fan and cleaned the area. With the fan spinning freely again, airflow and normal cooling returned to the fresh food compartment.",
     parts: [],
-    tip: "If the fresh food side starts to warm, check that food is not blocking the air vents inside. If warm spots keep coming back, have the evaporator area checked for frost, because ice can quietly choke off the airflow.",
+    tip: "Keep a thermometer in the fresh food section and glance at it now and then. Food stays safe at 40°F or below, and a reading that creeps above that lets you act before anything spoils.",
     photos: [
       ["1", "Before", "Ice built up at the top of the evaporator coil"],
       ["2", "During", "Evaporator coil fully defrosted"],
@@ -77,15 +76,14 @@ const JOBS: JobSource[] = [
     warranty: "180-day",
     symptom: "Water leaking from the front",
     summary:
-      "Water leaked from the front of a GE front-load washer during the wash cycle. We replaced the door boot seal with a genuine GE part and seated it evenly.",
+      "A GE front-load washer leaked water onto the floor during the wash. We replaced the leaking door boot seal with a genuine GE part.",
     problem:
       "Water was leaking from the front of the washer during the wash cycle and collecting on the floor below the door.",
-    diagnosis:
-      "We traced the leak to the door boot seal, the blue rubber gasket that presses against the door glass. This gasket keeps water inside the drum while the washer tumbles. When it wears out or no longer sits tight against the glass, water can escape around the door opening and run onto the floor.",
+    diagnosis: "We traced the leak to the door boot seal, the blue rubber gasket that seals against the door glass.",
     repair:
-      "We removed the front panel and the old gasket, then fitted a genuine (OEM) GE replacement onto the tub. After reinstalling the panel, we secured the outer edge of the gasket around the door opening so it sat evenly against the glass. This repair came with a 180-day warranty.",
+      "We removed the front panel and the old gasket, then fitted the new gasket onto the tub. After reinstalling the panel, we secured its outer edge around the door opening so it sat evenly against the glass.",
     parts: ["Door boot seal"],
-    tip: "Every so often, look over the rubber door seal for tears, trapped debris or stuck-on residue. Wiping it and keeping the area clean helps the glass meet the rubber evenly, which is what keeps the water inside.",
+    tip: "After each wash, wipe the door seal dry and leave the door slightly open so the rubber can air out.",
     photos: [
       ["1", "During", "Front panel off, exposing the door boot seal on the tub"],
       ["2", "During", "Door boot seal off the tub lip"],
@@ -103,11 +101,10 @@ const JOBS: JobSource[] = [
     model: "Electric dryer",
     symptom: "Dryer stopped producing heat",
     summary:
-      "A Whirlpool dryer stopped heating. A thermal cutoff bypassed in an earlier repair let the element burn out. We replaced the bad parts and restored the cutoff.",
-    problem:
-      "The electric dryer stopped heating after its heating element burned out. When we opened it up, the heater wiring turned out to have been altered in an earlier repair.",
+      "A Whirlpool dryer stopped heating: a thermal cutoff bypassed in an earlier repair let the element burn out. We replaced the bad parts and restored the cutoff.",
+    problem: "The electric dryer had stopped heating.",
     diagnosis:
-      "Someone had bypassed the heater’s thermal cutoff during an earlier repair. That device exists to cut power if the heater overheats. When the thermostat failed, the heater temperature climbed, and with the cutoff bypassed nothing interrupted the power. The element kept overheating until it burned out. Replacing the element alone would have left a bad thermostat and unsafe wiring.",
+      "When we inspected the heater assembly, we found that the heater’s thermal cutoff had been bypassed during an earlier repair. The thermostat had failed, and with the cutoff out of the circuit, nothing interrupted the power as the heater got hotter, so the element overheated until it burned out. Replacing the element alone would have left a bad thermostat and unsafe wiring.",
     repair:
       "We replaced the burned-out heating element and the failed thermostat with genuine OEM parts. We also restored the thermal cutoff to its proper place in the circuit, so the safety protection works again as designed.",
     parts: ["Heating element", "Thermostat"],
@@ -130,15 +127,15 @@ const JOBS: JobSource[] = [
     warranty: "180-day",
     symptom: "Drains slowly and shows a 5E error",
     summary:
-      "A Samsung front-load washer drained too slowly and finally showed a 5E error. We removed the front panel in a tight closet and replaced the drain pump.",
+      "A Samsung front-load washer drained too slowly and finally showed a 5E error. The drain pump was no longer strong enough, so we replaced it.",
     problem:
-      "The washer passed our first diagnostic tests with no error. With a full tub, though, the water left the drum much more slowly than it should. Eventually the display showed a 5E drain error.",
+      "The washer was not draining fully: water left the drum much more slowly than it should, and the display showed a 5E drain error.",
     diagnosis:
-      "The drain pump was still running, which made the fault easy to miss in a quick test. A weak pump can spin and still move too little water. With a full tub to empty, this one could not keep up, so the washer never finished draining or began the final spin. That slow flow is what triggers a drain error code on many washers.",
+      "The washer passed our first diagnostic tests without an error; the fault showed only when we tested it with a full tub. The drain pump was still running, which is why a quick test missed it, but it could not move that much water fast enough for the washer to finish draining and start its final spin.",
     repair:
-      "The dryer sat stacked above the washer in a narrow laundry closet, so we removed the washer’s front panel to reach the pump at the base. We replaced the failing drain pump, put the panel back and reassembled the unit. This repair came with a 180-day warranty.",
+      "The dryer sat stacked above the washer in a narrow laundry closet, so we removed the washer’s front panel to reach the pump at the base. We replaced the failing drain pump, put the panel back and reassembled the unit.",
     parts: ["Drain pump"],
-    tip: "A washer that finishes a small test load can still struggle with a full tub. If clothes come out sitting in water or drain times keep growing, have the drain pump checked before the washer stops mid-cycle.",
+    tip: "Use HE detergent in the amount on the label. Extra detergent makes extra suds in a front-load washer, and suds slow the draining.",
     photos: [
       ["cover", "Before", "Washer in a narrow laundry closet"],
       ["1", "During", "Front panel removed to reach the drain pump"],
@@ -157,14 +154,13 @@ const JOBS: JobSource[] = [
     symptom: "Built-in unit stopped cooling properly",
     summary:
       "A built-in Sub-Zero refrigerator stopped cooling properly because corrosion caused a refrigerant leak. We replaced the evaporator with a genuine Sub-Zero coil.",
-    problem:
-      "This built-in side-by-side refrigerator and freezer was no longer cooling properly. Both sections depend on one sealed refrigeration system, so a fault there affects the whole unit.",
+    problem: "The built-in side-by-side refrigerator and freezer was no longer cooling properly.",
     diagnosis:
-      "Corrosion had eaten into the evaporator coil and caused a refrigerant leak. The evaporator is the part inside the freezer that absorbs heat from the air. Once refrigerant escapes, the coil cannot pull heat out of the cabinet, and cooling drops. A leaking coil cannot be trusted to hold a charge, so it needed replacing.",
+      "Corrosion had eaten into the evaporator coil and caused a refrigerant leak. A corroded, leaking coil cannot be trusted to hold a charge, so it needed replacing.",
     repair:
-      "We opened the sealed-system compartment at the top and exposed the evaporator inside the freezer. We replaced the corroded coil with a genuine Sub-Zero evaporator, pulled a vacuum on the sealed system, then charged it with refrigerant using manifold gauges. This repair came with a one-year warranty.",
+      "We opened the sealed-system compartment at the top and exposed the evaporator inside the freezer. After swapping the corroded coil for the new one, we pulled a vacuum on the sealed system, then charged it with refrigerant using manifold gauges.",
     parts: ["Evaporator coil"],
-    tip: "A built-in refrigerator that slowly loses its cooling can point to a refrigerant leak. Leaks tend to grow, so having the sealed system checked early can keep a small problem from turning into a bigger one.",
+    tip: "If a built-in refrigerator starts losing its cold, book a check early rather than waiting. Leaks tend to grow, and catching one sooner keeps a small problem from turning into a bigger one.",
     photos: [
       ["cover", "Before", "Built-in Sub-Zero side-by-side refrigerator"],
       ["1", "During", "Top grille open on the built-in unit"],
@@ -189,11 +185,11 @@ const JOBS: JobSource[] = [
       "A GE refrigerator was getting warm because its condenser fan motor had failed. We replaced the motor with a genuine part and cleaned the condenser coil.",
     problem: "The refrigerator was getting warm inside, and food was no longer staying at its usual cold temperature.",
     diagnosis:
-      "A failed condenser fan motor was the cause. Without airflow across the condenser coil, the high-pressure side of the system could not release heat fast enough. The compressor overheated, and its thermal protector shut it off. With the compressor stopped, the evaporator on the low-pressure side warmed up and the temperature inside rose.",
+      "The condenser fan motor had failed. With no air moving across the condenser coil, the system could not release its heat fast enough: the compressor overheated and its thermal protector shut it off, so the inside of the refrigerator warmed up.",
     repair:
-      "We opened the machine compartment, removed the failed fan motor and replaced it with a genuine GE part. We also cleaned the condenser coil so air could flow freely again. This repair came with a one-year warranty.",
+      "We opened the machine compartment, took out the failed fan motor and installed the new GE motor, then cleaned the condenser coil so air could flow freely again.",
     parts: ["Condenser fan motor"],
-    tip: "Keep the coil area clear of dust and pet hair, and leave a little space behind the refrigerator for air to move. Good airflow helps the condenser release heat and keeps the compressor from working harder than it should.",
+    tip: "Vacuum the condenser coil once or twice a year, more often if you have pets, and leave a little space around the refrigerator for air to move.",
     photos: [
       ["cover", "During", "Machine compartment open at the back of the refrigerator"],
       ["1", "Old Part", "Failed condenser fan motor removed"],
@@ -210,15 +206,14 @@ const JOBS: JobSource[] = [
     model: "Gas dryer",
     symptom: "Lint packed around the gas burner",
     summary:
-      "We opened an LG gas dryer for service and found lint around the burner. We vacuumed beneath the drum and cleared the burner area and cabinet.",
+      "An LG gas dryer had lint packed around its burner. During a service visit we cleaned the inside of the cabinet, burner area included.",
     problem:
       "When we opened this LG gas dryer for service, we found lint built up around the burner, in a spot that cannot be seen from outside the machine.",
-    diagnosis:
-      "Lint collected around the gas burner and beneath the drum, out of sight inside the cabinet. The lint screen does not catch all of it, so some always gets past. Lint near the burner can ignite. A fire that starts inside the dryer can damage its wiring and other components, then spread beyond the appliance into the home.",
+    diagnosis: "Besides the burner area, lint had collected beneath the drum.",
     repair:
-      "With the dryer opened up, we vacuumed the lint from beneath the drum and cleared it from around the burner. We finished with the burner area clear and the cabinet clean. No parts were replaced. Cleaning removes the lint that routine filter cleaning leaves behind.",
+      "With the dryer opened up, we vacuumed the lint from beneath the drum and cleared it from around the burner, leaving the burner area and the cabinet floor clear.",
     parts: [],
-    tip: "Have the inside of a gas dryer cleaned every year or two. Lint near the burner is a fire hazard that cannot be seen from outside.",
+    tip: "Have the inside of a gas dryer professionally cleaned every year or two, even when it still dries well.",
     photos: [
       ["2", "Before", "Lint collected around the gas burner"],
       ["1", "During", "Vacuuming lint from beneath the drum"],
@@ -240,11 +235,11 @@ const JOBS: JobSource[] = [
     problem:
       "Waste stayed in the sink instead of going down the drain: the unit ran and made noise, but nothing was being ground.",
     diagnosis:
-      "Corrosion inside the unit was keeping the grinding plate from turning freely. The plate does the work of breaking food into small pieces. When rust and buildup lock it up, the motor can still run and make noise, but nothing gets ground.",
+      "When we checked the disposal under the sink, we found corrosion inside the unit keeping the grinding plate from turning freely.",
     repair:
-      "We removed the corroded disposal from under the sink and installed a new unit in its place. The replacement includes a one-year warranty.",
+      "We removed the corroded disposal from under the sink, installed a new unit in its place and connected it to the drain.",
     parts: ["New garbage disposal"],
-    tip: "Watch for rust marks or damp spots on and around the disposal under the sink. Moisture can be an early sign of corrosion, and catching it early gives you time to plan a replacement before the unit stops grinding.",
+    tip: "Use the disposal regularly, with cold water running for a few seconds before and after grinding. Parts that turn often are less likely to rust in place.",
     photos: [
       ["1", "Before", "Checking the old disposal under the sink"],
       ["2", "Old Part", "Corroded old disposal removed"],
@@ -267,11 +262,10 @@ const JOBS: JobSource[] = [
     problem:
       "Dishes were not drying. After the wash they stayed wet, and there was no steam when the dishwasher finished its cycle.",
     diagnosis:
-      "We checked the drying system and found everything working except the control board. We tested the board with a multimeter, and its heater relay was not functioning. A relay is an electric switch on the board. When the heater relay does not close, power may never reach the heating circuit, so there is no heat or steam.",
-    repair:
-      "We took the control board out of the door and replaced it with a new one. Because the fault was on the board, the rest of the drying system did not need to change. This repair comes with a one-year warranty.",
+      "We checked the drying system and found everything working except the control board. Testing the board with a multimeter showed that its heater relay was not functioning.",
+    repair: "We took the control board out of the door and installed a new one.",
     parts: ["Control board"],
-    tip: "If dishes come out wet and the dishwasher never feels warm at the end of a cycle, the heating circuit may not be getting power. Check that the rinse aid is filled first, then have the control checked if the dishes are still wet.",
+    tip: "Unload the bottom rack first. Cups and bowls on the top rack hold water in their bases, and unloading them first drips it onto the dishes below.",
     photos: [
       ["cover", "During", "Testing the control board with a multimeter"],
       ["1", "During", "Dishwasher control board out of the door"],
@@ -288,12 +282,11 @@ const JOBS: JobSource[] = [
     symptom: "Struggling to stay cold",
     summary:
       "A GE Monogram built-in refrigerator was struggling to stay cold because it was low on refrigerant. We restored the charge and added a certified leak sealant.",
-    problem:
-      "The built-in refrigerator could not keep its usual cold temperature. It was working, but it was struggling to stay cold.",
+    problem: "The built-in refrigerator was still working, but it could not keep its usual cold temperature.",
     diagnosis:
-      "The sealed system was low on refrigerant. The cooling system is a closed loop, so refrigerant that runs low usually points to a leak somewhere in the coil or tubing. We removed the evaporator cover in the freezer, checked the coil and tubing, and connected manifold gauges to read the system.",
+      "We removed the evaporator cover in the freezer, checked the coil and tubing and connected manifold gauges to read the system. It was low on refrigerant.",
     repair:
-      "We brought the refrigerant charge back to the proper level and added a leak sealant certified for sealed refrigeration systems. So far the homeowner has been able to avoid a more expensive sealed-system repair. No parts were replaced on this visit.",
+      "We brought the refrigerant charge back to the proper level and added a leak sealant certified for sealed refrigeration systems. So far the homeowner has been able to avoid a more expensive sealed-system repair.",
     parts: [],
     tip: "A sealant can be a lower-cost option for some slow leaks, but it is not a guaranteed permanent fix. If the refrigerator starts losing its cold again, let us know right away so we can recheck the sealed system.",
     photos: [
@@ -313,15 +306,12 @@ const JOBS: JobSource[] = [
     model: "Electric glass-top range",
     symptom: "Cracked glass cooktop on range",
     summary:
-      "The glass cooktop on a Samsung electric range was cracked. We installed a new glass top and tested every burner to confirm each one heats properly.",
-    problem:
-      "The range's glass top had cracked, which is more than a cosmetic problem: it should not be used until it is replaced.",
-    diagnosis:
-      "The glass itself was the damaged part, so replacing the glass top was the fix, with every burner tested once the new top was on.",
-    repair:
-      "We replaced the glass cooktop and installed the new glass top on the range. Once it was in place, we switched the burners on and tested them. All of the burners were heating on the new glass.",
+      "A Samsung electric range needed a new glass cooktop after the old one cracked. We replaced the glass top, and every burner heats properly on it.",
+    problem: "The range’s glass cooktop had cracked.",
+    diagnosis: "The glass itself was the damaged part.",
+    repair: "We fitted the replacement glass top to the range, then switched each burner on to check that it heated.",
     parts: ["Glass cooktop"],
-    tip: "Lift pots instead of sliding them, and keep heavy items off the glass when the cooktop is not in use. An impact near an edge is a common way glass tops crack.",
+    tip: "Keep heavy items off the glass when the cooktop is not in use, and do not use it as extra counter space.",
     photos: [
       ["1", "Before", "Cracked glass cooktop"],
       ["2", "After", "New glass top installed and heating"],
@@ -338,14 +328,14 @@ const JOBS: JobSource[] = [
     model: "Built-in dishwasher",
     symptom: "Dishes were not getting washed",
     summary:
-      "An LG dishwasher was not washing dishes. We pulled it out, tipped it to reach the base and replaced the circulation pump, then reinstalled the unit.",
+      "An LG dishwasher was not washing the dishes. We traced the problem to the circulation pump and replaced it with a new one.",
     problem: "Dishes were coming out of the dishwasher without being properly washed.",
     diagnosis:
-      "The circulation pump at the base of the dishwasher pushes water through the spray arms. Without enough force from that pump, the spray arms cannot wash well, and the dishes come out dirty. To check it, we pulled the dishwasher out of its space and tipped it back to reach the pump at the bottom.",
+      "To check the circulation pump, we pulled the dishwasher out of its space and tipped it back to reach the pump at the base. The fault was in the pump.",
     repair:
-      "We replaced the circulation pump with a new one while the dishwasher was pulled out and tipped. Then we reinstalled the dishwasher in its space. With a working pump, water can again move through the spray arms with the force needed to wash a load.",
+      "With the dishwasher still tipped back, we fitted the new circulation pump, then reinstalled the dishwasher in its space.",
     parts: ["Circulation pump"],
-    tip: "If dishes come out dirty even though the spray arms are clear and the filter is clean, the problem may be inside the dishwasher at the pump. Running more cycles will not fix a part that has failed.",
+    tip: "Scrape food scraps into the trash before loading. Bones, seeds and bits of broken glass that get past the filter can jam or damage the pump.",
     photos: [
       ["cover", "During", "Dishwasher pulled out and tipped to reach the pump"],
       ["1", "During", "Circulation pump at the base of the dishwasher"],
@@ -363,15 +353,13 @@ const JOBS: JobSource[] = [
     warranty: "180-day",
     symptom: "Oven bake element had failed",
     summary:
-      "A Maytag electric oven’s bake element had failed. We removed the oven floor and replaced the hidden element with a genuine OEM part, with a 180-day warranty.",
-    problem:
-      "The bake element in this electric oven had failed. The bake element is the main heater that warms the oven from below, so the oven could not do its normal baking.",
+      "A Maytag electric oven could not bake because its bake element had failed. We replaced the element, and the oven is back in service.",
+    problem: "The oven could no longer do its normal baking.",
     diagnosis:
-      "On this oven the bake element is hidden under the oven floor, so it cannot be seen or reached from inside the cavity. Bake elements work like a heavy coil. They get very hot every time you preheat, and over the years that heat and cycling can wear one out. We removed the oven floor to reach it.",
-    repair:
-      "We replaced the failed bake element under the oven floor with a genuine OEM part. After that the oven was back in service and the range was ready to use. The repair is covered by a 180-day warranty.",
+      "On this oven the bake element sits under the oven floor. We removed the floor to reach it and found that the element had failed.",
+    repair: "We fitted a genuine OEM bake element in place of the failed one, and the range was ready to use.",
     parts: ["Bake element"],
-    tip: "A bake element that is failing can leave an oven slow to heat or unable to heat at all. If your oven stops heating from the bottom, turn it off and have it checked rather than trying to pry up the floor panel.",
+    tip: "Don’t line the oven floor with aluminum foil. Manufacturers warn that it can trap heat and damage the oven.",
     photos: [
       ["1", "During", "Oven floor removed over the hidden bake element"],
       ["2", "During", "Replacing the bake element under the oven floor"],
@@ -389,14 +377,13 @@ const JOBS: JobSource[] = [
     model: "Front-load washer",
     symptom: "Front-load washer not draining",
     summary:
-      "An LG front-load washer was not draining. We opened the cabinet to reach the drain pump at the base and replaced it with a new pump.",
-    problem:
-      "The LG front-load washer in the laundry room was not draining. A washer that will not drain usually cannot finish its cycle, and the clothes inside stay wet.",
-    diagnosis: "The drain pump itself had failed, so the water had nowhere to go and the pump had to be replaced.",
+      "An LG front-load washer was not draining because its drain pump had failed, so we replaced the pump with a new one.",
+    problem: "The LG front-load washer in the laundry room was not draining.",
+    diagnosis: "The drain pump itself had failed, so the water had nowhere to go.",
     repair:
-      "We opened up the washer to reach the drain pump, took out the old pump and fitted a new drain pump in its place.",
+      "We opened up the washer to reach the drain pump at the base, took out the old pump and fitted the new one in its place.",
     parts: ["Drain pump"],
-    tip: "Standing water after a cycle, slow draining or a humming sound without draining are common warning signs. Booking a check early keeps the pump from straining against a blockage.",
+    tip: "Empty pockets before every wash. It is the simplest way to keep coins, keys and pins out of the drain system.",
     photos: [
       ["cover", "Before", "Front-load washer that would not drain"],
       ["1", "During", "Opening the washer to reach the drain pump"],
@@ -416,11 +403,11 @@ const JOBS: JobSource[] = [
       "A built-in Viking French-door refrigerator stopped cooling. We found it low on refrigerant, restored the charge and added sealant, and cooling came back.",
     problem: "Food in both the fresh food and freezer sections was no longer being kept cold.",
     diagnosis:
-      "The system was low on refrigerant. Refrigerant is the fluid that picks up heat from inside the compartments and carries it away. With too little of it in the loop, the evaporator cannot absorb enough heat, and the inside warms up. We emptied the freezer, took off the evaporator panel and inspected the coil and fan.",
+      "We emptied the freezer, took off the evaporator panel and inspected the coil and fan. The system was low on refrigerant.",
     repair:
-      "With the freezer cleared for service, we used manifold gauges to bring the refrigerant charge back to the proper level. We then added a leak sealant certified for sealed refrigeration systems. The refrigerator resumed cooling, and the homeowner avoided a more expensive repair for now.",
+      "Using manifold gauges, we restored the refrigerant charge to the proper level, then added a leak sealant certified for use in sealed systems. The refrigerator resumed cooling, and the homeowner avoided a more expensive repair for now.",
     parts: [],
-    tip: "Warm food, weak cooling or a freezer that no longer holds its cold can be early signs of low refrigerant. Note when it started and whether it is getting worse, because that history helps track down a slow leak.",
+    tip: "If the cooling starts to slip again, note when it started and whether it is getting worse. That history helps a technician track down a slow leak.",
     photos: [
       ["cover", "Before", "Built-in Viking French-door refrigerator"],
       ["1", "During", "Freezer emptied for service"],
@@ -439,14 +426,14 @@ const JOBS: JobSource[] = [
     model: "Electric dryer",
     symptom: "Dryer ran but gave no heat",
     summary:
-      "A Whirlpool electric dryer was not heating. We tested the heating circuit and replaced the heating element with a genuine Whirlpool factory-certified part.",
+      "A Whirlpool electric dryer ran but gave no heat. We traced the fault to the heating element and replaced it with a genuine Whirlpool part.",
     problem: "Clothes stayed wet no matter how long the cycle ran.",
     diagnosis:
       "We opened the dryer to reach the heater housing and tested the heating circuit with a multimeter. The test pointed to the heating element.",
     repair:
-      "We removed the old heating element and installed a new one in its place. The new part came in a box labeled Whirlpool Corporation Factory Certified Parts. We use only OEM parts, never aftermarket, so the dryer is fixed with the part it was built for.",
+      "We removed the old heating element and installed the new one, which came in a box labeled Whirlpool Corporation Factory Certified Parts. We use only OEM parts, never aftermarket.",
     parts: ["Heating element"],
-    tip: "Genuine OEM parts are made to match the original part’s fit and electrical rating. Aftermarket parts can look the same but may differ in size or specs. When you book a repair, ask which kind of part will be used.",
+    tip: "When you book any appliance repair, ask whether the parts will be genuine OEM or aftermarket. Aftermarket parts can look the same but may differ in fit or electrical rating.",
     photos: [
       ["cover", "During", "Dryer opened to reach the heater housing"],
       ["1", "During", "Testing the heating circuit with a multimeter"],
@@ -464,15 +451,14 @@ const JOBS: JobSource[] = [
     model: "Electric glass-top range",
     symptom: "One cooktop burner had failed",
     summary:
-      "One of the surface burners on a GE electric range with a glass cooktop had failed. We raised the glass top, replaced the surface element and tested it.",
-    problem:
-      "One of the surface burners on this electric range had failed. The range has a glass cooktop, so the burner element is hidden underneath the glass and cannot be reached from above.",
+      "One burner on a GE electric glass-top range had stopped heating. We replaced the failed radiant element under the glass, and the burner works again.",
+    problem: "One of the surface burners on the range’s glass cooktop had failed.",
     diagnosis:
-      "The failed burner was a radiant surface element, the coil that sits under the glass and glows red to heat the pan. On a glass cooktop these elements can wear out over time, and when one does, that burner stops working while the others may keep going. We raised the glass top to expose the elements underneath.",
+      "The elements sit under the glass and cannot be reached from above, so we raised the glass top to expose them. The failed part was the radiant surface element for that burner.",
     repair:
-      "With the glass cooktop raised and the elements exposed, we replaced the failed surface element with a new one. We then tested it. The new element glowed red after the repair, so the burner was heating again.",
+      "We fitted a new surface element in place of the failed one and switched it on to test it. The new element glowed red, so the burner was heating again.",
     parts: ["Surface element"],
-    tip: "If one burner on a glass cooktop stops heating while the others work, the element may be the cause. Do not lift or force the glass top yourself, since the elements underneath are wired to the range.",
+    tip: "Use flat-bottomed pans that match the size of the burner, as glass-top range manuals recommend. They heat faster and more evenly.",
     photos: [
       ["1", "During", "Glass cooktop raised to reach the surface elements"],
       ["2", "During", "Surface elements exposed under the glass top"],
@@ -489,15 +475,14 @@ const JOBS: JobSource[] = [
     model: "Refrigerator ice maker",
     symptom: "Refrigerator ice maker freezing up",
     summary:
-      "A Maytag refrigerator ice maker was freezing up. We removed the ice maker for inspection and replaced the water inlet valve behind the rear panel.",
-    problem:
-      "The ice maker in this Maytag refrigerator was freezing up. An ice maker relies on a steady, measured flow of water, so a freeze-up can point to a problem somewhere in the water supply.",
+      "A Maytag refrigerator ice maker was freezing up. The cause was its water inlet valve, which we replaced behind the refrigerator’s rear panel.",
+    problem: "The ice maker in the freezer was freezing up.",
     diagnosis:
-      "We took the ice maker assembly out of its compartment to inspect it. The fix was not the ice maker but the water inlet valve that feeds it.",
+      "We took the ice maker assembly out of its compartment to inspect it. The fault was not in the ice maker but in the water inlet valve that feeds it.",
     repair:
-      "We fitted a new water inlet valve behind the rear panel and made up the water line connections to it, then put the ice maker assembly back in its compartment.",
+      "We fitted the new water inlet valve and made up the water line connections to it, then put the ice maker assembly back in its compartment.",
     parts: ["Water inlet valve"],
-    tip: "If ice builds up around the ice maker, do not chip at it with a knife or other sharp tool. Switch the ice maker off and let it thaw first, because sharp tools can damage plastic parts and water lines.",
+    tip: "Don’t chip at ice in the ice maker area with a knife or other sharp tool. Switch the ice maker off and let the ice thaw instead, because sharp tools can damage plastic parts and water lines.",
     photos: [
       ["4", "Before", "Ice maker compartment in the freezer"],
       ["cover", "During", "Ice maker assembly removed for inspection"],
@@ -516,15 +501,14 @@ const JOBS: JobSource[] = [
     model: "FlexWash washer",
     symptom: "Drain filter clogged with a sock",
     summary:
-      "A clogged drain filter was the problem on a Samsung FlexWash washer. We pulled a sock, clothing tags and other small items out and cleaned the filter.",
+      "A Samsung FlexWash washer had a clogged drain filter. We cleared out a sock, clothing tags and other small items and cleaned the filter.",
     problem:
-      "The drain filter on this Samsung FlexWash washer was clogged. FlexWash is a front-load washer with a small second washer mounted on top. A clog in the filter can slow or stop draining.",
+      "The drain filter on this Samsung FlexWash, a front-load washer with a small second washer mounted on top, was clogged.",
     diagnosis:
-      "The filter was packed with a sock and lint, and more socks, clothing tags and small items came out of it. A blocked drain filter slows or stops draining, because water cannot pass through it.",
-    repair:
-      "We cleared the filter, pulled out the socks, tags and small items, and cleaned it before putting it back. No parts were replaced, because the blockage was the whole problem.",
+      "When we opened the filter, it was packed with a sock and lint, and more socks, clothing tags and small items came out with them.",
+    repair: "We cleared everything out of the filter, cleaned it and put it back in place.",
     parts: [],
-    tip: "Zip socks and other small items into mesh bags, and check pockets before each load.",
+    tip: "Wash socks and other small pieces in a zipped mesh laundry bag.",
     photos: [
       ["cover", "Before", "Samsung FlexWash washer"],
       ["1", "During", "Drain filter clogged with a sock and lint"],
@@ -542,14 +526,12 @@ const JOBS: JobSource[] = [
     model: "Side-by-side refrigerator",
     symptom: "Refrigerator stopped cooling",
     summary:
-      "An LG side-by-side refrigerator stopped cooling. We removed the freezer rear panel to reach the evaporator fan and replaced the evaporator fan motor.",
-    problem:
-      "When a fridge warms up, the compressor is not always the cause, so the first job was working out where the cold air was being lost.",
-    diagnosis:
-      "The evaporator fan motor had failed, so cold air was no longer being moved from the freezer into the fresh food side.",
-    repair: "With the freezer's rear panel off, we fitted the new fan motor, then put the panel back and secured it.",
+      "An LG side-by-side refrigerator stopped cooling. The evaporator fan motor in the freezer had failed, so we replaced it with a new one.",
+    problem: "The side-by-side refrigerator had stopped cooling.",
+    diagnosis: "We removed the freezer’s rear panel to reach the evaporator fan and found that its motor had failed.",
+    repair: "We fitted the new fan motor, then put the rear panel back and secured it.",
     parts: ["Evaporator fan motor"],
-    tip: "A new buzzing or scraping noise from the freezer, or food that warms up while the fridge still seems to run, can point to a fan problem. Keep the vents inside free of packages so cold air can move.",
+    tip: "Keep the air vents inside the freezer and fresh food sections clear of packages so cold air can move between them.",
     photos: [
       ["1", "During", "Freezer rear panel removed to reach the evaporator fan"],
       ["2", "During", "Replacing the evaporator fan motor"],
@@ -566,14 +548,12 @@ const JOBS: JobSource[] = [
     model: "Refrigerator door ice maker",
     symptom: "Door ice maker stopped making ice",
     summary:
-      "The ice maker in a Samsung refrigerator door stopped making ice. Ice had built up in its compartment, so we cleared the buildup and left it clear.",
-    problem: "The ice maker in the refrigerator door stopped working and was no longer making ice.",
-    diagnosis:
-      "We looked inside the ice maker compartment in the door and found ice built up in the bottom of it. On many Samsung French-door models, frost and ice buildup in that door compartment is a common reason the ice maker stops. Once ice packs up in that space, the ice maker can no longer work the way it should.",
-    repair:
-      "We cleared the ice buildup from the compartment in the door. When we finished, the compartment was clear. No parts were replaced on this job, because removing the buildup was the repair.",
+      "The ice maker in a Samsung refrigerator door stopped making ice. Ice had packed into the bottom of its compartment, and clearing it out was the repair.",
+    problem: "The ice maker in the refrigerator door had stopped making ice.",
+    diagnosis: "We looked inside the ice maker compartment in the door and found ice built up in the bottom of it.",
+    repair: "We removed all of the built-up ice from the compartment in the door.",
     parts: [],
-    tip: "If your door ice maker stops, look inside the compartment for ice stuck together at the bottom. Avoid chipping at it with knives or other sharp tools, since they can crack the plastic around it.",
+    tip: "Make sure the refrigerator doors close fully after each use and do not stay open longer than needed.",
     photos: [
       ["1", "Before", "Ice maker compartment in the refrigerator door"],
       ["cover", "Before", "Ice built up in the bottom of the ice compartment"],
@@ -589,14 +569,13 @@ const JOBS: JobSource[] = [
     model: "Induction range",
     symptom: "Oven needed a new temperature sensor",
     summary:
-      "The oven on a premium induction electric range needed a new temperature sensor, which we replaced from the back of the range.",
-    problem:
-      "The problem was in the oven of this premium induction range, not the cooktop. The range was installed in the kitchen, so the first step was getting safe access to the back of it.",
+      "The oven on a premium induction electric range had a faulty temperature sensor. We replaced the sensor, and the range is back in use.",
+    problem: "The problem was in the oven of this premium induction range, not the cooktop.",
     diagnosis: "We traced the fault to the oven temperature sensor.",
     repair:
-      "We pulled the range out and removed the rear panel to reach the sensor. Then we replaced the oven temperature sensor, refitted the panel and slid the range back into place. Afterward the range was back in use in the kitchen.",
+      "We pulled the range out and removed the rear panel to reach the sensor. After replacing it, we refitted the panel and slid the range back into place in the kitchen.",
     parts: ["Oven temperature sensor"],
-    tip: "If an oven bakes unevenly or runs hotter or cooler than the dial says, a sensor may be involved. If the display shows an error code, write it down before you call.",
+    tip: "If your oven’s display shows an error code, write it down or take a photo of it before you call. The code tells the technician where to start.",
     photos: [
       ["cover", "Before", "Pro-style induction range in the kitchen"],
       ["2", "During", "Range pulled out with the rear panel off"],
@@ -613,15 +592,14 @@ const JOBS: JobSource[] = [
     model: "Top-freezer refrigerator",
     symptom: "Defrost problem in the freezer",
     summary:
-      "A GE top-freezer refrigerator had a defrost problem. We repaired the defrost issue and also replaced the evaporator fan motor behind the freezer panel.",
-    problem:
-      "The trouble was in the freezer, where the evaporator coil and its defrost parts sit behind the rear panel.",
+      "A GE top-freezer refrigerator had a defrost problem. We repaired the defrost system and also replaced the evaporator fan motor behind the freezer panel.",
+    problem: "The freezer was not defrosting properly.",
     diagnosis:
       "We removed the rear evaporator cover in the freezer to reach the evaporator and the defrost components. Both the defrost system and the evaporator fan needed work.",
     repair:
       "With the cover off, we fixed the defrost fault and, as an additional repair, fitted a new evaporator fan motor, so cold air moves through the refrigerator the way it was designed to.",
     parts: ["Evaporator fan motor"],
-    tip: "Frost that builds up on the back wall of the freezer can be a sign of a defrost problem. If the fresh-food section starts to warm while the freezer still feels cold, the airflow between them may be the cause.",
+    tip: "Let hot leftovers cool and cover food before it goes in. Warm, uncovered food adds moisture that ends up as frost on the evaporator coil.",
     photos: [
       ["1", "Before", "Freezer with the evaporator cover in place"],
       ["cover", "During", "Evaporator and defrost parts exposed in the freezer"],
@@ -638,15 +616,14 @@ const JOBS: JobSource[] = [
     model: "Front-load washer with pedestal",
     symptom: "Blocked drain filter and pump housing",
     summary:
-      "A blocked drain filter was the problem on an LG front-load washer on a pedestal. Reaching it meant taking off the front panel, and no parts were needed.",
-    problem:
-      "This LG front-load washer, which sits on a pedestal, had a blocked drain filter. A blockage in that spot can slow or stop draining and make the drain pump work harder.",
+      "Clearing a blocked drain on an LG front-load washer on a pedestal meant taking out the drain pump and filter housing. We cleared both and cleaned them.",
+    problem: "The washer’s drain filter was blocked.",
     diagnosis:
       "To reach the drain system, we took off the front panel. We then pulled the drain pump and filter housing out of the washer to get at the blockage.",
     repair:
-      "With the pump and filter housing out, we cleared the blockage and cleaned the filter and the housing. No parts were replaced on this job, because clearing and cleaning the drain system was the whole repair.",
+      "With the pump and filter housing out, we removed what was blocking them and cleaned out the filter and the housing.",
     parts: [],
-    tip: "Checking the drain filter every few months catches coins, socks and hair ties before they build up into a blockage.",
+    tip: "Clean the drain filter every few months, even when the washer seems to drain well.",
     photos: [
       ["cover", "Before", "LG front-load washer on its pedestal"],
       ["2", "During", "Front panel removed to reach the drain system"],
@@ -663,14 +640,12 @@ const JOBS: JobSource[] = [
     model: "Front-load washer",
     symptom: "Front-load washer drum won’t spin",
     summary:
-      "The drum of an Electrolux front-load washer would not spin. We exposed the drum pulley, replaced the drive belt and set the washer back in place.",
+      "The drum of an Electrolux front-load washer would not spin because its drive belt had failed, so we replaced the belt.",
     problem: "The fault showed at the spin stage: the drum stayed still when it should have spun.",
-    diagnosis:
-      "A drive belt links the motor to the drum pulley, and on this washer the belt had failed, so the motor could no longer turn the drum.",
-    repair:
-      "We exposed the drum pulley and fitted a new drive belt around it. With the belt in place, we returned the washer to its spot and the job was done.",
+    diagnosis: "The drive belt between the motor and the drum pulley had failed.",
+    repair: "We exposed the drum pulley and fitted the new belt around it, then returned the washer to its spot.",
     parts: ["Drive belt"],
-    tip: "A squeal or burning-rubber smell during a spin can point to belt wear. Avoid overloading the drum, since heavy loads put extra strain on the belt.",
+    tip: "Don’t overload the drum. Heavy loads put extra strain on the drive belt.",
     photos: [
       ["1", "During", "Drum pulley exposed for the new drive belt"],
       ["cover", "After", "Washer back in place after the belt replacement"],
@@ -685,15 +660,13 @@ const JOBS: JobSource[] = [
     model: "Clothes dryer",
     symptom: "Heavy lint packed inside the cabinet",
     summary:
-      "We found heavy lint around the blower and motor and packed under the drum of a dryer, then vacuumed it out of the cabinet as routine dryer maintenance.",
-    problem:
-      "This was routine dryer maintenance, and a reminder of why it matters: lint that builds up inside the cabinet is out of sight.",
+      "A clothes dryer opened for routine maintenance had heavy lint packed inside the cabinet, well past the lint screen. We cleaned it all out.",
+    problem: "This was a routine maintenance visit for the dryer.",
     diagnosis:
-      "When we opened the cabinet, heavy lint had built up around the blower and motor, and more was packed beneath the drum: the places the lint screen does not protect.",
-    repair:
-      "We vacuumed all of it out of the cabinet. Nothing was replaced on this job; the work was a cleaning of the inside of the dryer.",
+      "When we opened the cabinet, heavy lint had built up around the blower and motor, and more was packed beneath the drum.",
+    repair: "We vacuumed all of the lint out of the cabinet.",
     parts: [],
-    tip: "Signs that the inside needs cleaning include longer drying times, clothes that come out hot but still damp, or a cabinet that feels hot to the touch.",
+    tip: "Make an inside cleaning part of your dryer’s regular upkeep, especially if it runs most days or you have pets, since pet hair adds to the lint.",
     photos: [
       ["cover", "Before", "Heavy lint around the blower and motor"],
       ["2", "Before", "Lint packed beneath the drum"],

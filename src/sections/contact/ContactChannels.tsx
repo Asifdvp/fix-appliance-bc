@@ -83,8 +83,8 @@ export default function ContactChannels() {
           aria-hidden="true"
           className="mt-1.5 size-2 shrink-0 animate-pulse-dot rounded-full bg-emergency motion-reduce:animate-none lg:mt-0"
         />
-        Smell gas? Leave the home right away and call your gas utility or 911 from outside. For a leak or a fridge that
-        stopped cooling, call us.
+        Smell gas? Leave the home right away and call your gas utility or 911 from outside. For a water leak or a
+        refrigerator that stopped cooling, call us during business hours.
       </p>
     </div>
   );

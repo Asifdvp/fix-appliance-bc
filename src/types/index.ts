@@ -230,7 +230,8 @@ export type BlogAuthor = Technician;
 
 /** A full blog post (listing + article). Extends the teaser fields used by `PostCard`. */
 export type BlogPost = Post & {
-  appliance: { slug: string; name: string };
+  /** The appliance the guide is about; left out for guides that cover every appliance (repair or replace). */
+  appliance?: { slug: string; name: string };
   /** Shorter search title when the headline runs past ~60 characters. */
   seoTitle?: string;
   author: BlogAuthor;

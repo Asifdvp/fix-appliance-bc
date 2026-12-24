@@ -11,7 +11,7 @@ export const TOWN_PAGES: TownPage[] = [
   {
     slug: "reisterstown",
     town: "Reisterstown",
-    lead: "Reisterstown is our home base, so it is the closest town we serve. Recent jobs here include a Whirlpool dryer that stopped heating after an earlier repair had bypassed its safety cutoff, and a Samsung door ice maker blocked by ice.",
+    lead: "Reisterstown is our home base, so it is the closest town we serve. Our recent jobs here were a Whirlpool dryer that stopped heating and a Samsung door ice maker.",
     description:
       "Appliance repair in Reisterstown, MD (21136), our home base. Dryers, refrigerators, ice makers and every major brand, open 7 days, with a clear quote first.",
     sections: [
@@ -25,14 +25,14 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Dryer and Ice Maker Repair in Reisterstown",
         paragraphs: [
-          "A dryer that runs but makes no heat usually needs a heating element, thermal fuse or thermostat, and lint is often what made it fail. Never bypass a thermal cutoff or any other safety device to get a dryer heating again: it is there to stop a fire. If you find one bypassed, stop using the dryer until it is put right.",
-          "When a door ice maker stops, look inside its compartment for ice stuck together at the bottom, and do not chip at it with a knife, which can crack the plastic. If ice keeps building up, the cause is usually a fan, a heater or a door seal, and that is what we test.",
+          "A dryer that runs but makes no heat usually needs a heating element, thermal fuse or thermostat. If a safety device such as a thermal cutoff has been bypassed, stop using the dryer until it is put right: it is there to stop a fire.",
+          "Do not chip at ice in a door ice maker with a knife, which can crack the plastic. If ice keeps building up, the cause is usually a fan, a heater or a door seal, and that is what we test.",
         ],
       },
       {
         heading: "Appliance Repair Near Reisterstown",
         paragraphs: [
-          "Because our base is in Reisterstown, the communities around it are among the quickest for us to reach, including Glyndon, Owings Mills, Upperco, Hampstead and Finksburg. We repair refrigerators, washers, dryers, dishwashers, ranges, ovens, cooktops, garbage disposals and ice makers from every major brand, from Whirlpool, Samsung, LG and GE to Sub-Zero and Viking.",
+          "Because our base is in Reisterstown, the communities around it are among the quickest for us to reach: Glyndon, Owings Mills, Upperco, Hampstead and Finksburg.",
         ],
       },
     ],
@@ -61,7 +61,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Appliance Repair Around Pikesville",
         paragraphs: [
-          "We also work in the communities around Pikesville, including Owings Mills, Randallstown and Woodlawn. Whatever the brand, from Whirlpool, Samsung, LG and GE to Bosch and Sub-Zero, we diagnose first and quote the repair before any work starts.",
+          "We also work in the communities around Pikesville, including Owings Mills, Randallstown and Woodlawn.",
         ],
       },
     ],
@@ -90,7 +90,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Appliance Repair Around Cockeysville",
         paragraphs: [
-          "We also cover the towns around Cockeysville, including Timonium, Lutherville, Hunt Valley, Sparks and Phoenix. We repair refrigerators, washers, dryers, dishwashers, ovens and more from every major brand, and every repair starts with a diagnosis and a clear quote.",
+          "We also cover the towns around Cockeysville, including Timonium, Lutherville, Hunt Valley, Sparks and Phoenix.",
         ],
       },
     ],
@@ -112,7 +112,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Refrigerator Repair and Dryer Repair in Towson",
         paragraphs: [
-          "Sealed-system work on refrigerators requires EPA 608 certification, which we have, so refrigerator repair in Towson can be done in place, built-ins included, even when the refrigerator is low on refrigerant or leaking. For dryers, we test the heating circuit and check the airflow on every visit, because a blocked vent or lint inside the cabinet will make a new element fail too.",
+          "Sealed-system work on refrigerators requires EPA 608 certification, which we have, so built-in refrigerators in Towson can be repaired in place instead of being pulled out of the cabinetry. For dryers, we test the heating circuit and check the airflow on every visit, because a blocked vent or lint inside the cabinet will make a new element fail too.",
         ],
       },
     ],
@@ -155,9 +155,9 @@ export const TOWN_PAGES: TownPage[] = [
         ],
       },
       {
-        heading: "Washer and Refrigerator Repair in Owings Mills",
+        heading: "Washer, Refrigerator and Dishwasher Repair in Owings Mills",
         paragraphs: [
-          "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and most front-load problems involve one of them. For refrigerators, a warm fresh food side with a cold freezer usually points to the evaporator fan or the defrost system.",
+          "Front-load washers have a drain filter, a door boot seal and a door lock that top-loaders do not, and many front-load problems involve one of them. For refrigerators, a warm fresh food side with a cold freezer usually points to the evaporator fan or the defrost system.",
           "Dishes coming out wet is not always a broken dishwasher. Check the rinse aid first. If dishes are still wet and there is no steam at the end of the cycle, the heater or the control that powers it needs testing.",
         ],
       },
@@ -181,7 +181,6 @@ export const TOWN_PAGES: TownPage[] = [
         heading: "Samsung Washer and Range Repair in Parkville",
         paragraphs: [
           "A Samsung washer with a 5E or 5C code has a drain problem: the filter, the hose or the pump. Clean the drain filter first; if the code comes back, the pump needs testing. A cracked glass cooktop should not be used until it is replaced, because spills can reach the elements and wiring underneath.",
-          "We repair every other brand in Parkville too, from Whirlpool, GE and LG to Bosch and KitchenAid. Whatever the brand, we diagnose first, quote the repair before any work and use genuine OEM parts. If a part has to be ordered, we schedule a return visit to finish the job.",
         ],
       },
     ],
@@ -203,7 +202,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Dryer and Refrigerator Repair in Severna Park",
         paragraphs: [
-          "Lint that gets past the screen settles inside the cabinet, where it slows drying and can catch fire near a heater or gas burner. If drying times have crept up, have the inside of the dryer cleaned before something fails. For built-in refrigerators like Viking, we repair in place, including sealed-system work under our EPA 608 certification.",
+          "Lint that gets past the screen settles inside the cabinet, where it slows drying and can catch fire near a heater or gas burner. If drying times have crept up, have the inside of the dryer cleaned before something fails.",
           "A simple routine prevents most of the dryer problems we found here: clean the lint screen after every load, have the vent duct cleaned at least once a year, and have the inside of the dryer cleaned every year or two, more often with a large family.",
         ],
       },

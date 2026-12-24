@@ -1,4 +1,3 @@
-import { DIAGNOSTIC_FEE } from "@/constants";
 import type { FaqItem } from "@/types";
 
 /**
@@ -22,7 +21,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "Do you repair Samsung, LG and Whirlpool refrigerators?",
       answer:
-        "Yes. We repair every major brand, including Samsung, LG, Whirlpool, GE, Frigidaire, KitchenAid, Maytag and Kenmore, and built-in brands like Sub-Zero, Thermador and Viking.",
+        "Yes. We repair every major brand, including Samsung, LG, Whirlpool, GE, Frigidaire, KitchenAid, Maytag and Kenmore.",
     },
     {
       question: "My freezer works but the fridge is warm. What is wrong?",
@@ -36,12 +35,8 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "What affects the cost of refrigerator repair?",
-      answer: `Mostly which part failed. A fan motor, defrost part or thermostat is a smaller repair; sealed-system work such as a compressor, evaporator or refrigerant leak is the largest. We quote after the ${DIAGNOSTIC_FEE} diagnosis, and the fee is credited when you approve the repair.`,
-    },
-    {
-      question: "Is it worth repairing a refrigerator?",
       answer:
-        "Usually, if it is under about 10 years old and the repair costs less than half the price of a comparable new one.",
+        "Mostly which part failed. A fan motor, defrost part or thermostat is a smaller repair; sealed-system work such as a compressor, evaporator or refrigerant leak is the largest.",
     },
   ],
   washer: [
@@ -67,12 +62,8 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "What affects the cost of washer repair?",
-      answer: `The part and how much of the machine has to come apart. A drain pump, door switch or belt is a smaller repair; a door boot seal takes longer, and worn tub bearings are the largest. You get a quote after the ${DIAGNOSTIC_FEE} diagnosis.`,
-    },
-    {
-      question: "Is it worth repairing an older washer?",
       answer:
-        "Often, yes. A washer usually lasts about 10 to 14 years, and most failures are a single part. Worn tub bearings on an older front-loader are the main exception.",
+        "The part and how much of the machine has to come apart. A drain pump, door switch or belt is a smaller repair; a door boot seal takes longer, and worn drum bearings are the largest.",
     },
   ],
   dryer: [
@@ -93,12 +84,12 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "What is the most common dryer failure?",
-      answer:
-        "No heat, most often a burned-out heating element or a blown thermal fuse, and lint inside the cabinet is often what made it fail.",
+      answer: "No heat, most often from a burned-out heating element or a blown thermal fuse.",
     },
     {
       question: "What affects the cost of dryer repair?",
-      answer: `Dryers are simple machines, so most repairs are one part: a heating element, thermal fuse, igniter or belt. Lint cleaning inside the cabinet is labor only. We quote after the ${DIAGNOSTIC_FEE} diagnosis.`,
+      answer:
+        "Dryers are simple machines, so most repairs are one part: a heating element, thermal fuse, igniter or belt.",
     },
     {
       question: "Is it worth repairing a dryer?",
@@ -123,12 +114,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     {
       question: "What is the most common dishwasher problem?",
       answer:
-        "Poor washing or drying, then draining. Washing problems usually trace to a pump or the spray arms, drying problems to the heater or its control.",
-    },
-    {
-      question: "Is it worth repairing a dishwasher?",
-      answer:
-        "Usually, if it is under about 8 years old. Pumps, filters and gaskets are reasonable repairs; a leaking tub or a second control board on an older unit is a sign to replace it.",
+        "Poor washing or drying, then draining. Washing problems usually trace to the circulation pump or blocked spray arms.",
     },
   ],
   range: [
@@ -139,8 +125,7 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "One burner on my electric stove stopped working. Is it worth fixing?",
-      answer:
-        "Usually, yes. It is most often a single surface element or its switch, and the rest of the stove keeps working.",
+      answer: "Usually, yes. It is a single-part repair, and the rest of the stove keeps working.",
     },
     {
       question: "Why is my gas stove clicking but not lighting?",
@@ -193,37 +178,26 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
       answer:
         "Yes. We repair built-in gas, electric and induction cooktops, including downdraft models from brands like Thermador, Wolf, JennAir and Bosch.",
     },
-    {
-      question: "Is it worth repairing a cooktop?",
-      answer:
-        "Usually. Igniters, switches, elements and even replacement glass cost much less than a new built-in cooktop and the countertop work that comes with it.",
-    },
   ],
   disposal: [
     {
       question: "My disposal hums but doesn't spin. What's wrong?",
       answer:
-        "Something is jamming the grinding plate, often a pit, a bone or a piece of glass. Free it with the hex key steps above; if the plate will not turn at all, it may have seized and need replacing.",
-    },
-    {
-      question: "Do you install and replace garbage disposals?",
-      answer:
-        "Yes. We replace failed disposals and install new ones, including the drain and dishwasher connections, and test for leaks.",
+        "Something is jamming the grinding plate, often a pit, a bone or a piece of glass, while the motor still gets power.",
     },
     {
       question: "Why is my disposal leaking?",
       answer:
-        "Most leaks come from worn seals or loose connections. If the housing itself is cracked, the unit needs replacing.",
+        "Most leaks come from a worn seal or a loose connection at the sink flange, the dishwasher hose or the drain pipe, and those can be fixed.",
     },
     {
       question: "Why does my disposal keep tripping its reset button?",
       answer:
-        "A grinding plate that is partly jammed or overloaded, a motor near the end of its life, or a problem at the switch or outlet. If the plate turns freely and the reset still trips, the motor is usually failing and the disposal needs replacing.",
+        "A grinding plate that is partly jammed or overloaded, a motor near the end of its life, or a problem at the switch or outlet.",
     },
     {
       question: "How long does a garbage disposal last?",
-      answer:
-        "Usually 8 to 15 years. A jam or a loose connection is worth fixing at any age; a leaking body or a burned-out motor on an older unit means replacement is the better buy.",
+      answer: "Usually 8 to 15 years, depending on the model and how it is used.",
     },
   ],
   icemaker: [

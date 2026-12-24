@@ -21,7 +21,7 @@ export function RelatedPosts({ posts }: { posts: BlogPost[] }) {
       />
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
-          <PostCard key={post.slug} post={post} appliance={post.appliance.name} />
+          <PostCard key={post.slug} post={post} appliance={post.appliance?.name} />
         ))}
       </ul>
     </Section>

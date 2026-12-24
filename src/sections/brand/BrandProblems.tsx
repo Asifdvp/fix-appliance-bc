@@ -47,7 +47,7 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
           {brand.tier === "built-in" ? "Built-in appliance repair" : "Fast local service"}
         </p>
         <h3 id="problems-aside-title" className="text-[22px] leading-7 font-extrabold lg:tracking-[-0.4px]">
-          Same-day visits across Baltimore County
+          Same-day visits when our schedule allows
         </h3>
         <ul className="flex flex-col gap-2.5 lg:gap-3">
           {promises.map((item) => (

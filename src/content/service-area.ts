@@ -149,7 +149,7 @@ export const isMainTown = (place: string) => SERVICE_TOWNS.some((town) => town.n
 /** Home / Contact section beside the map. */
 export const AREA_COPY = {
   intro:
-    "Based in Reisterstown, we repair home appliances in the communities below and the towns around them. Not sure if we cover your address? Give us a call.",
+    "We repair home appliances in the communities below and the towns around them. Not sure if we cover your address? Give us a call.",
   /** Last item of the town list. */
   nearby: "And nearby areas",
   /** Map chip: the town only, never an address. */
@@ -174,8 +174,8 @@ export const SERVICE_AREA_PAGE = {
   },
   hero: {
     eyebrow: "Service area",
-    title: "Appliance Repair Across Baltimore County & Maryland",
-    lead: "Based in Reisterstown, we repair home appliances across Baltimore County, Baltimore City and nearby parts of Carroll, Harford, Howard and Anne Arundel counties. Request an appointment online any time, or call us 7 AM – 9 PM Monday to Saturday and 8 AM – 8 PM on Sunday.",
+    title: "Appliance Repair Across Baltimore County & Central Maryland",
+    lead: "We repair home appliances across Baltimore County, Baltimore City and nearby parts of Carroll, Harford, Howard and Anne Arundel counties. Find your town below, or request an appointment online any time.",
     trust: ["Locally Owned & Operated", "Open 7 Days a Week", "Upfront Repair Quotes", WARRANTY.title],
     imageAlt: "Front-load washer being repaired in a customer’s home",
   },
@@ -193,7 +193,7 @@ export const SERVICE_AREA_PAGE = {
   services: {
     eyebrow: "Available in every town",
     title: "Services Across Our Service Area",
-    description: "Every appliance we repair is covered in every community we serve.",
+    description: "We repair all nine appliance types in every community on this page.",
   },
   cta: {
     title: "Don’t See Your Town?",

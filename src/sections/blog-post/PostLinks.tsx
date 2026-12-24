@@ -16,7 +16,8 @@ const LINK =
 export default function PostLinks({ post, sections }: { post: BlogPost; sections: BlogSection[] }) {
   const text = sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []), ...(s.list ?? []), s.tip ?? ""]).join(" ");
   const has = (name: string) => new RegExp(`\\b${name.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}\\b`).test(text);
-  const service = SERVICES.find((s) => s.slug === post.appliance.slug);
+  const appliance = post.appliance;
+  const service = appliance && SERVICES.find((s) => s.slug === appliance.slug);
   const links = [
     service && { href: ROUTES.service(service.slug), label: service.repairLabel },
     ...TOWN_PAGES.filter((t) => has(t.town)).map((t) => ({

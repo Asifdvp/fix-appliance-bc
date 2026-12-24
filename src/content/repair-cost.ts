@@ -11,7 +11,7 @@ export const REPAIR_COST_PAGE = {
   description: `What appliance repair costs with Fix Appliance: a ${DIAGNOSTIC_FEE} service call credited toward the repair, and a written quote before any work begins.`,
   hero: {
     eyebrow: "Pricing",
-    lead: `Every repair starts with a ${DIAGNOSTIC_FEE} service call and diagnosis, and is quoted in writing before any work begins. Here is how our pricing works and what makes a repair cost more or less.`,
+    lead: "Here is how our pricing works: what the service call covers, how we quote a repair and what makes a repair cost more or less.",
     trust: [`${DIAGNOSTIC_FEE} Service Call`, "Credited Toward the Repair", "Written Quote First", WARRANTY.title],
   },
   sections: [
@@ -25,7 +25,7 @@ export const REPAIR_COST_PAGE = {
     {
       heading: "How We Quote a Repair",
       paragraphs: [
-        "After the diagnosis, you get a written quote for the repair, parts and labor, before any work starts. Nothing is done until you approve it. If we think a repair is not worth it on your appliance, we say so.",
+        "After the diagnosis, you get a written quote for the repair, parts and labor, before any work starts. Nothing is done until you approve it.",
         "The repair is quoted after the diagnosis, not before, because the same symptom can come from a small part or a large one. A refrigerator that is warm inside can need a fan motor or a sealed-system repair; only testing tells which.",
       ],
     },
@@ -69,6 +69,6 @@ export const REPAIR_COST_FAQS: FaqItem[] = [
   {
     question: "Why is a sealed-system repair on a refrigerator one of the largest repairs?",
     answer:
-      "The sealed system is the compressor, the coils and the refrigerant lines between them. Repairing it means opening the system, fixing the leak or part, then evacuating and recharging the refrigerant, work that needs EPA 608 certification. We are EPA 608 certified.",
+      "Because it takes the most work: the sealed system (the compressor, the coils and the refrigerant lines between them) has to be opened, the leak or part fixed, then evacuated and recharged with refrigerant. That work needs EPA 608 certification, which we hold.",
   },
 ];

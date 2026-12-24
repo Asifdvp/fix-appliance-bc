@@ -22,7 +22,7 @@ export default function BlogPage() {
         crumbs={[{ label: "Home", href: ROUTES.home }, { label: "Blog" }]}
         eyebrow="Expert advice & insights"
         title="Appliance Care & Repair Guides"
-        lead="Maintenance tips, troubleshooting guides and energy-saving advice from your local appliance repair company."
+        lead="Troubleshooting guides and maintenance tips from your local appliance repair company."
         trust={["EPA 608 Certified", "Upfront Quotes", "Locally Owned", WARRANTY.title]}
         image="/images/photos/hero-technician-washer.jpg"
         imageAlt="Appliance repair in progress on a front-load washer"

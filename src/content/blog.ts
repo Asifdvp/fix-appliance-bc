@@ -52,10 +52,10 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "fridge-running-constantly",
-    seoTitle: "Refrigerator Running Constantly? 5 Common Causes",
-    title: "Why Is My Refrigerator Running Constantly? 5 Common Causes & Solutions",
+    seoTitle: "Refrigerator Running Constantly? 6 Common Causes",
+    title: "Why Is My Refrigerator Running Constantly? 6 Common Causes & Solutions",
     excerpt:
-      "Learn how dirty condenser coils, worn door gaskets, and faulty thermostats affect cooling efficiency and what you can safely check yourself.",
+      "Dirty condenser coils, worn door gaskets, a low thermostat setting, defrost or fan failures and low refrigerant: how each one keeps the compressor running, and what you can safely check yourself.",
     category: "Troubleshooting",
     appliance: { slug: "refrigerator", name: "Refrigerator" },
     date: "Mar 04, 2026",
@@ -85,7 +85,7 @@ export const BLOG_POSTS: BlogPost[] = [
     seoTitle: "How Often Should You Clean Your Dryer Vent?",
     title: "How Often Should You Clean Your Dryer Vent (and the Inside of the Dryer)?",
     excerpt:
-      "Why a clogged dryer vent is a fire risk, the warning signs, a simple cleaning schedule, and the lint we pull out of dryer cabinets.",
+      "Clean the lint screen after every load, the vent duct at least once a year and the inside of the dryer every year or two. Why it matters, the warning signs and the lint we find inside dryers.",
     category: "Maintenance",
     appliance: { slug: "dryer", name: "Dryer" },
     date: "Dec 13, 2026",
@@ -132,7 +132,6 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "What the 50/50 rule for appliances says and when it fits, the questions we ask before recommending a repair, and real jobs on both sides of the line.",
     category: "Homeowner Tips",
-    appliance: { slug: "refrigerator", name: "Refrigerator" },
     date: "Dec 13, 2026",
     readTime: "5 min read",
     cover: "/images/jobs/sub-zero-refrigerator-evaporator-leak/cover.webp",
@@ -241,11 +240,12 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       list: [
         "Clothes take more than one cycle to dry",
         "The top of the dryer or the clothes feel unusually hot",
-        "A burning smell while it runs",
         "The flap on the outside vent hood barely opens when the dryer is on",
         "Lint collecting around the outside vent or behind the dryer",
       ],
-      paragraphs: ["If you notice any of these, clean the vent before the next load:"],
+      paragraphs: [
+        "If you smell burning while the dryer runs, stop it, unplug it and call us. If you notice any of these, clean the vent before the next load:",
+      ],
     },
     {
       heading: "A simple schedule",
@@ -260,7 +260,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "When a dryer takes two cycles to dry",
       paragraphs: [
-        "A dryer that needs two cycles is usually short of airflow, not heat. Lint in the vent duct or inside the cabinet slows the air, so the moisture in the drum has nowhere to go. Clean the lint screen and the vent first; if it still takes two cycles, the airflow test below tells you whether the vent or the dryer is the problem. On a Whirlpool in Towson that ran but would not dry, the heating element had burned out under lint packed inside the cabinet.",
+        "A dryer that needs two cycles is usually short of airflow, not heat. Lint in the vent duct or inside the cabinet slows the air, so the moisture in the drum has nowhere to go. Clean the lint screen and the vent first; if it still takes two cycles, the airflow test below tells you whether the vent or the dryer is the problem. Left long enough, poor airflow also burns out parts: on a Whirlpool in Towson, lint packed inside the cabinet had burned out the heating element.",
       ],
     },
     {
@@ -410,7 +410,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Washer shaking violently during the spin",
       paragraphs: [
-        "A washer that shakes hard or walks across the floor is usually off balance, and it often stops spinning to protect itself. Spread the load evenly, then check that the washer sits level with all four feet on the floor and the lock nuts tight. On a new front-loader, make sure the shipping bolts were taken out of the back. If it still shakes with a balanced load, the suspension springs or shock absorbers on a front-loader, or the suspension rods on a top-loader, are likely worn.",
+        "If a washer still shakes hard or walks across the floor once the load is spread out (step 1), check that it sits level with all four feet on the floor and the lock nuts tight. On a new front-loader, make sure the shipping bolts were taken out of the back. If it still shakes with a balanced load, the suspension springs or shock absorbers on a front-loader, or the suspension rods on a top-loader, are likely worn.",
       ],
     },
     {
@@ -542,50 +542,45 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       heading: "Before you start",
       paragraphs: [
         "Unplug the washer. If the last cycle was hot, let the water cool before you open anything. Have towels and a shallow pan or baking dish ready, because whatever water is in the drum will come out through the filter.",
+        "A drain error code only tells you the washer saw the problem, not whether the cause is a clog, the hose or the pump; the Samsung and LG codes are covered below.",
       ],
     },
     {
       heading: "1. A clogged drain filter (front-load washers)",
       paragraphs: [
-        "This is the most common cause we see. Most front-load washers have a drain filter behind a small door at the bottom front. Socks, coins, hair ties and clothing tags slip past the door seal and collect there until water cannot get through.",
+        "Check this first: it is one of the most common causes we see. Most front-load washers have a drain filter behind a small door at the bottom front. Socks, coins, hair ties and clothing tags slip past the door seal and collect there until water cannot get through.",
         "If there is a small drain tube next to the filter, empty the water through it first. Then unscrew the filter slowly, let the water run into the pan and pull out whatever is caught in it.",
         "Some filters cannot be reached from the front. On an LG washer on a pedestal in Cockeysville, we had to take off the front panel and pull the pump and filter housing out to clear the blockage.",
       ],
       tip: "Check the drain filter every few months, and wash socks and small items in a mesh bag.",
     },
     {
-      heading: "2. A drain error code",
-      paragraphs: [
-        "Many washers stop and show a code when water does not drain in time; the Samsung and LG codes are covered below. The code tells you the washer saw the problem, not whether the cause is a clog, the hose or the pump, so check the filter and hose first.",
-      ],
-    },
-    {
-      heading: "3. A kinked or clogged drain hose",
+      heading: "2. A kinked or clogged drain hose",
       paragraphs: [
         "Pull the washer out carefully and look at the hose behind it. A kink from pushing the washer back against the wall is common. If the hose looks fine, take it off the standpipe and check it for a clog.",
         "If water backs up out of the standpipe while the washer drains, the clog is in the house drain, not the washer.",
       ],
     },
     {
-      heading: "4. A weak drain pump",
+      heading: "3. A weak drain pump",
       paragraphs: [
         "A pump can still run and make its usual sound while moving too little water, which is easy to miss. The washer drains more and more slowly, and the error often appears only with a full tub, so a small test load can drain fine.",
       ],
     },
     {
-      heading: "5. A failed drain pump",
+      heading: "4. A failed drain pump",
       paragraphs: [
         "If you hear nothing when the washer should drain, or only a hum, and the filter and hose are clear, the pump has likely failed. It sits at the base of the washer and is replaced as a unit.",
       ],
     },
     {
-      heading: "6. Top-load washers: lid switch or lock",
+      heading: "5. Top-load washers: lid switch or lock",
       paragraphs: [
         "Many top-load washers will not drain or spin unless they sense the lid is closed and locked. If the lid lock light blinks or the washer stops with water in it, the lid switch or lock may be the problem. Most top-loaders do not have a filter you can clean yourself.",
       ],
     },
     {
-      heading: "7. Too much detergent",
+      heading: "6. Too much detergent",
       paragraphs: [
         "Too much soap, or regular detergent in a high-efficiency washer, makes suds that slow draining and can trigger a suds code (5D or Sud on Samsung, Sud on LG) instead of a drain code. Use HE detergent in the amount on the label, and run a rinse cycle to clear the suds.",
       ],
@@ -700,7 +695,6 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
         "This is the first thing to check and the most common cause. Most newer dishwashers have a filter you clean by hand, at the bottom of the tub under the lower spray arm. It usually twists out.",
         "Rinse it under warm water and scrub it with a soft brush. Food, labels and small bits of glass collect here and slow the drain until it stops.",
       ],
-      tip: "Clean the filter once a month, or more often if you rinse dishes lightly before loading.",
     },
     {
       heading: "2. The garbage disposal",
@@ -764,10 +758,8 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
       paragraphs: ["A few habits prevent most drain problems:"],
       list: [
         "Scrape food into the trash before loading",
-        "Clean the filter once a month",
+        "Clean the filter once a month, or more often if you rinse dishes lightly",
         "Run the garbage disposal before you start the dishwasher",
-        "Use only dishwasher detergent, never dish soap",
-        "Keep things under the sink away from the drain hose",
       ],
     },
   ],
@@ -860,7 +852,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "First: how much running is normal?",
       paragraphs: [
-        "A refrigerator does not run all the time, but it does run more than most people expect: the compressor cycles on and off through the day, and runs longer in a warm kitchen or after the door has been open. Many newer refrigerators use variable-speed (inverter) compressors that are designed to run for long stretches at low speed, so a quiet hum most of the day can be normal.",
+        "Running for long stretches can be normal. The compressor cycles on and off through the day, and runs longer in a warm kitchen or after the door has been open. Many newer refrigerators use variable-speed (inverter) compressors that are designed to run for long stretches at low speed, so a quiet hum most of the day can be normal.",
         "What is not normal is a refrigerator that runs nonstop and still does not stay cold, runs much longer than it used to, or feels warm inside. Those point to one of the causes below.",
       ],
     },
@@ -898,14 +890,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "5. Failing evaporator or condenser fan",
       paragraphs: [
-        "These fans move air across the coils. A noisy, slow or stopped fan reduces cooling efficiency and keeps the compressor on. Fan motors are a common, affordable repair.",
-        "On a GE refrigerator in Westminster, the condenser fan motor had failed, so the compressor overheated and kept shutting off. A new fan motor and a coil cleaning brought it back to temperature.",
+        "These fans move air across the coils. A noisy, slow or stopped fan reduces cooling efficiency and keeps the compressor on. Fan motors are among the most common refrigerator repairs.",
       ],
     },
     {
       heading: "6. Low refrigerant",
       paragraphs: [
-        "If the coils are clean, the fans run and it still runs nonstop, the sealed system may have lost refrigerant through a leak. The refrigerator keeps running because it never reaches its set temperature. On a GE Monogram built-in in Towson, that was the cause, and restoring the charge fixed it. Sealed-system work requires EPA 608 certification.",
+        "If the coils are clean, the fans run and it still runs nonstop, the sealed system may have lost refrigerant through a leak. The refrigerator keeps running because it never reaches its set temperature. A GE Monogram built-in in Towson that was struggling to stay cold was low on refrigerant; restoring the charge and adding a certified leak sealant brought the cooling back. Sealed-system work requires EPA 608 certification.",
       ],
     },
     {
@@ -937,7 +928,7 @@ export const isWrittenPost = (slug: string) => slug in CUSTOM_BODIES;
 
 /** Written posts about one appliance (service-page guide cards). */
 export const getWrittenPosts = (applianceSlug: string) =>
-  BLOG_POSTS.filter((post) => post.appliance.slug === applianceSlug && isWrittenPost(post.slug));
+  BLOG_POSTS.filter((post) => post.appliance?.slug === applianceSlug && isWrittenPost(post.slug));
 
 export function getPostBody(post: BlogPost): BlogSection[] {
   return CUSTOM_BODIES[post.slug] ?? [];
@@ -946,9 +937,10 @@ export function getPostBody(post: BlogPost): BlogSection[] {
 /** Same appliance first, then same category, then newest — three posts (design rule). */
 export function getRelatedPosts(post: BlogPost, count = 3): BlogPost[] {
   const others = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+  const sameAppliance = (p: BlogPost) => !!post.appliance && p.appliance?.slug === post.appliance.slug;
   const ranked = [
-    ...others.filter((p) => p.appliance.slug === post.appliance.slug),
-    ...others.filter((p) => p.appliance.slug !== post.appliance.slug && p.category === post.category),
+    ...others.filter(sameAppliance),
+    ...others.filter((p) => !sameAppliance(p) && p.category === post.category),
     ...others,
   ];
   return ranked.filter((p, i) => ranked.indexOf(p) === i).slice(0, count);

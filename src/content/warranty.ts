@@ -10,14 +10,14 @@ export const WARRANTY_PAGE = {
   description: `Our appliance repair warranty: ${WARRANTY.short}, covering the parts we install and our work. What is covered and how to claim.`,
   hero: {
     eyebrow: "Our warranty",
-    lead: `${WARRANTY.terms} ${WARRANTY.covers}`,
+    lead: `Our warranty: ${WARRANTY.short}. Here is what it covers, what it does not and how to make a request.`,
     trust: [WARRANTY.title, "Parts & Labor Covered", WARRANTY.responseTitle, PARTS.title],
   },
   sections: [
     {
       heading: "What Our Warranty Covers",
       paragraphs: [
-        "If a part we installed fails, or the problem we repaired comes back because of our work, we fix it at no additional charge.",
+        `${WARRANTY.covers} If a part we installed fails, or the problem we repaired comes back because of our work, we fix it at no additional charge.`,
         `The period that applies to your repair is written on your invoice, so keep it with your appliance papers.`,
       ],
     },
@@ -36,10 +36,7 @@ export const WARRANTY_PAGE = {
     },
     {
       heading: "Parts, Fees and Quotes",
-      paragraphs: [
-        `${PARTS.terms} ${PARTS.customerParts}`,
-        `${FEE_TERMS} Every repair is quoted in writing before any work begins.`,
-      ],
+      paragraphs: [PARTS.terms, `${FEE_TERMS} Every repair is quoted in writing before any work begins.`],
     },
   ] satisfies ServiceGuideSection[],
 };
@@ -58,7 +55,6 @@ export const WARRANTY_FAQS: FaqItem[] = [
   },
   {
     question: "What if the problem is not covered by the warranty?",
-    answer:
-      "We tell you before any work and quote it like any other repair, so nothing is charged without your approval.",
+    answer: "Then it is a new repair: we diagnose it and quote it like any other, and you decide whether to go ahead.",
   },
 ];

@@ -15,7 +15,7 @@ export default function Certifications() {
         id="certifications-title"
         eyebrow="Qualifications"
         title="Our Certification"
-        description="Only the qualifications we hold. We are happy to show documentation on request."
+        description="We list only the certifications we hold, and we can show the documents on request."
         className="lg:[&_h2]:leading-10.5 [&>div]:gap-2 lg:[&>div]:gap-2.5"
         descriptionClassName="leading-5.5 lg:text-base lg:leading-6.25 lg:text-ink-600"
       />

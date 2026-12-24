@@ -111,7 +111,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     aboutTitle: "Garbage Disposal Repair & Replacement",
     intro: [
       "We repair jammed, leaking and humming garbage disposals and install new units when a repair no longer makes sense.",
-      "Jams and tripped resets are often fixed on the spot; a seized or leaking disposal is replaced.",
+      "Jams and tripped resets are often fixed on the spot.",
     ],
     types: ["Continuous feed", "Batch feed", "Under-sink"],
     problems: [

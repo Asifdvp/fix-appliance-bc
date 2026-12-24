@@ -1,4 +1,4 @@
-import { CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
+import { CONTACT, FEE_TERMS, HOURS, RATING, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, IconComponent } from "@/types";
 
@@ -36,7 +36,6 @@ export const STORY = {
   title: "Owner-Operated, Personally Accountable",
   paragraphs: [
     "We are not a call center or a national chain. When you call Fix Appliance, you deal directly with the person who will diagnose and repair your appliance.",
-    "Our approach is simple: carefully diagnose the problem, explain the available options, provide a clear repair quote, and complete the work professionally.",
     "We believe customers deserve honest recommendations, even when replacing an appliance makes more financial sense than repairing it.",
   ],
   /** Shown until `OWNER` is filled in. */
@@ -63,11 +62,11 @@ export type Value = { title: string; description: string };
 export const VALUES: Value[] = [
   {
     title: "Honest recommendations",
-    description: "We tell you what we find, what it will cost and whether the repair is worth it.",
+    description: "We recommend only the work your appliance actually needs.",
   },
   {
     title: "Transparent pricing",
-    description: `A clear quote before any work begins. If you go ahead, the ${DIAGNOSTIC_FEE} fee goes toward your repair.`,
+    description: "Our diagnostic fee is published, and every repair price is explained before you decide.",
   },
   {
     title: "Respectful communication",
@@ -79,8 +78,7 @@ export const VALUES: Value[] = [
   },
   {
     title: "Standing behind our repairs",
-    description:
-      "Our standard warranty is 180 days, with 1 year on selected repairs, and covered repairs cost nothing extra.",
+    description: "We answer for every repair we do, and we come back if something we fixed is not right.",
   },
 ];
 
@@ -157,7 +155,7 @@ export const ABOUT_FAQS: FaqItem[] = [
   {
     question: "Will you tell me if a repair is not worth it?",
     answer:
-      "Yes, after the diagnosis and before you pay for any repair. A common guide is the 50/50 rule: if the appliance is past half of its expected life and the repair costs more than half the price of a comparable new one, replacing it usually makes more sense.",
+      "Yes, after the diagnosis and before you pay for any repair. We weigh the quote against the appliance's age and the price of a comparable new one, and if replacing it makes more sense, we say so.",
   },
   {
     question: "What are your hours?",

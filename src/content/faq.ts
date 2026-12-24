@@ -9,7 +9,7 @@ import { SERVICES } from "./services";
 // `PAGE_FAQS` (faq-index.ts) fails the build if one repeats. Policy facts come from `@/constants`.
 
 /** Built from `SERVICE_TOWNS`, so the answer follows the owner's town list (2026-12-23). */
-const AREA_ANSWER = `We serve Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties from our base in Reisterstown. Our main towns are ${joinList(SERVICE_TOWNS.map((town) => town.name))}. Not listed? Call us: we cover many nearby communities too.`;
+const AREA_ANSWER = `We serve Baltimore County, Baltimore City and nearby parts of Carroll, Howard, Harford and Anne Arundel counties from our base in Reisterstown. Our main towns are ${joinList(SERVICE_TOWNS.map((town) => town.name))}.`;
 
 /** Published jobs per appliance, most repaired first (from `jobs.ts`, so the answer follows new jobs). */
 function countJobsByAppliance() {
@@ -36,7 +36,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     question: "How much does an appliance service call cost in Baltimore County?",
-    answer: `${FEE_TERMS} You always get a clear quote before any work begins.`,
+    answer: FEE_TERMS,
   },
   {
     question: "Do you offer same-day appliance repair?",
@@ -54,12 +54,12 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "Which brands do you service?",
     answer:
-      "Most major household brands, including Whirlpool, GE, Samsung, LG, Maytag, Bosch, KitchenAid, Frigidaire and Electrolux, plus built-in brands like Sub-Zero, Wolf, Thermador and Viking.",
+      "Every major household brand except Miele, including Whirlpool, GE, Samsung, LG, Maytag, Bosch, KitchenAid, Frigidaire and Electrolux, and built-in brands like Sub-Zero, Wolf, Thermador and Viking.",
   },
   {
     question: "Is it worth it to fix an appliance?",
     answer:
-      "Usually, when the appliance is less than halfway through its expected life and the repair costs less than half the price of a comparable new one (the 50/50 rule). Built-in and premium appliances are almost always worth repairing. If a repair does not make sense, we tell you.",
+      "Usually, yes. A common guide is the 50/50 rule: if the appliance is past half of its expected life and the repair costs more than half the price of a comparable new one, replacing it makes more sense; otherwise, repair it. Built-in and premium appliances are almost always worth repairing.",
   },
   {
     question: "Who has the best appliance repair service in Baltimore County?",
@@ -141,11 +141,6 @@ export const SERVICE_AREA_FAQS: FaqItem[] = [
   {
     question: "Do you serve Howard, Harford and Anne Arundel counties?",
     answer: `Yes, in the parts nearest to us. Main towns: ${joinList(townsIn("Howard County"))} in Howard County; ${joinList(townsIn("Harford County"))} in Harford County; ${joinList(townsIn("Anne Arundel County"))} in Anne Arundel County. The full list of ${SERVICE_COVERAGE.reduce((sum, { places }) => sum + places.length, 0)} communities is on this page.`,
-  },
-  {
-    question: "My town is not on the list. Can you still come out?",
-    answer:
-      "Often, yes. Call us or submit a request with your address and we will tell you honestly whether we can schedule a visit.",
   },
 ];
 

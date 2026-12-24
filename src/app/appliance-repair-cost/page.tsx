@@ -43,13 +43,13 @@ export default function RepairCostPage() {
       <ServiceLinks
         id="cost-services-title"
         eyebrow="By appliance"
-        title="What Affects the Cost for Each Appliance"
-        description="Each appliance page covers its common problems, what usually fails and how we fix it."
+        title="Common Repairs by Appliance"
+        description="Each appliance page lists the parts that fail most and how we repair them."
       />
       <RelatedPosts posts={GUIDES} />
       <CtaBanner
         id="cost-cta-title"
-        title="Get a Clear Quote Before Any Work"
+        title="Book Your Diagnosis"
         description="Book a diagnosis online or call us, and we come to your home across Baltimore County."
       />
       <Faq path={ROUTES.cost} title="Repair Cost Questions" />

@@ -69,12 +69,14 @@ export default function PostHero({ post }: { post: BlogPost }) {
               <Badge tone={CATEGORY_TONE[post.category] ?? "brand"} className="px-2.5 py-1 lg:tracking-[0.4px]">
                 {post.category}
               </Badge>
-              <Badge
-                tone="ink"
-                className="bg-white/16 px-2.5 py-1 sm:bg-ink sm:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] lg:tracking-[0.4px]"
-              >
-                {post.appliance.name}
-              </Badge>
+              {post.appliance && (
+                <Badge
+                  tone="ink"
+                  className="bg-white/16 px-2.5 py-1 sm:bg-ink sm:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] lg:tracking-[0.4px]"
+                >
+                  {post.appliance.name}
+                </Badge>
+              )}
             </div>
             <h1
               id="post-title"
