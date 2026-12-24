@@ -5,23 +5,17 @@ import type { FaqItem } from "@/types";
  * same-day visits and service area each have one home elsewhere (`PAGE_FAQS`). Answers lead with the direct answer
  * in one or two sentences, and job examples come only from `jobs.ts`. No repair prices: the owner quotes after the
  * diagnosis (2026-12-23).
+ *
+ * No question may restate what its own page already shows (2026-12-24): "do you repair X types / Y brands" questions
+ * repeated the type and brand lists, and several answers repeated the problem grid or the guide sections word for word,
+ * so they were removed. What stays adds a fact, a check or a judgement the page does not give elsewhere.
  */
 export const SERVICE_FAQS: Record<string, FaqItem[]> = {
   refrigerator: [
     {
-      question: "Do you repair built-in and high-end refrigerators?",
+      question: "Are you certified to work on refrigerant?",
       answer:
-        "Yes. We service built-in and premium refrigerators, including Sub-Zero, Thermador, Viking and GE Monogram, with the manufacturer's genuine parts.",
-    },
-    {
-      question: "Can you fix sealed-system problems?",
-      answer:
-        "Yes. We repair refrigerant leaks, compressors, evaporators and condensers. We are EPA Section 608 certified (Type I and Type II), which the law requires for any work that handles refrigerant.",
-    },
-    {
-      question: "Do you repair Samsung, LG and Whirlpool refrigerators?",
-      answer:
-        "Yes. We repair every major brand, including Samsung, LG, Whirlpool, GE, Frigidaire, KitchenAid, Maytag and Kenmore.",
+        "Yes. We hold EPA Section 608 certification for Type I and Type II, which federal law requires for any work that handles refrigerant, such as a leak repair or a new compressor.",
     },
     {
       question: "My freezer works but the fridge is warm. What is wrong?",
@@ -40,11 +34,6 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
   ],
   washer: [
-    {
-      question: "Do you repair both top-load and front-load washers?",
-      answer:
-        "Yes, both, including high-efficiency and stackable models from Whirlpool, Maytag, Samsung, LG, GE, Electrolux and Kenmore.",
-    },
     {
       question: "My washer shows an error code. Can you fix it?",
       answer:
@@ -68,28 +57,18 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
   ],
   dryer: [
     {
-      question: "Do you repair gas and electric dryers?",
-      answer:
-        "Yes. On gas dryers we repair igniters, flame sensors and gas valve coils; on electric dryers, heating elements and thermostats. Thermal fuses, belts and rollers we fix on both.",
-    },
-    {
-      question: "Why does my dryer take two cycles to dry?",
-      answer:
-        "Usually restricted airflow: a clogged vent or lint packed inside the cabinet. Sometimes a heater is starting to fail.",
-    },
-    {
       question: "Is a burning smell from the dryer dangerous?",
       answer:
         "It can be. Stop the dryer, unplug it and call us. A burning smell usually means lint near the heater or burner, or a belt or motor overheating.",
     },
     {
-      question: "What is the most common dryer failure?",
-      answer: "No heat, most often from a burned-out heating element or a blown thermal fuse.",
+      question: "What is the most common problem with a dryer?",
+      answer: "No heat. It was the problem in most of our recent dryer jobs; the others were lint cleanings.",
     },
     {
       question: "What affects the cost of dryer repair?",
       answer:
-        "Dryers are simple machines, so most repairs are one part: a heating element, thermal fuse, igniter or belt.",
+        "Mostly which part failed. A thermal fuse or belt is a smaller repair, a heating element or gas igniter costs more, and a control board is the largest. Clearing lint from inside the cabinet takes no parts at all.",
     },
     {
       question: "Is it worth repairing a dryer?",
@@ -104,25 +83,11 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
         "A clogged filter, a full garbage disposal, a kinked drain hose or a failed drain pump. Clean the filter and run the disposal first; if the water stays, the pump or hose needs checking.",
     },
     {
-      question: "Do you repair panel-ready dishwashers?",
-      answer: "Yes. We service built-in, panel-ready and drawer dishwashers from all major brands.",
-    },
-    {
-      question: "Which dishwasher brands do you repair?",
-      answer: "All major brands, including Bosch, GE, Whirlpool, LG, Samsung, KitchenAid and Thermador.",
-    },
-    {
-      question: "What is the most common dishwasher problem?",
-      answer:
-        "Poor washing or drying, then draining. Washing problems usually trace to the circulation pump or blocked spray arms.",
+      question: "How long does a dishwasher last?",
+      answer: "About 10 years for most models; heavy daily use shortens that.",
     },
   ],
   range: [
-    {
-      question: "Do you repair induction ranges?",
-      answer:
-        "Yes, both the induction cooking zones and the oven below them. Check first that your pans work on induction: a magnet should stick to the bottom.",
-    },
     {
       question: "One burner on my electric stove stopped working. Is it worth fixing?",
       answer: "Usually, yes. It is a single-part repair, and the rest of the stove keeps working.",
@@ -135,16 +100,8 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
   ],
   oven: [
     {
-      question: "Do you repair wall ovens?",
-      answer: "Yes. We repair single, double and built-in wall ovens, as well as the ovens in gas and electric ranges.",
-    },
-    {
       question: "My oven door is locked after self-clean. What should I do?",
       answer: "Let it cool fully and try again. If it stays locked, the lock motor or switch likely needs replacement.",
-    },
-    {
-      question: "Can you recalibrate my oven temperature?",
-      answer: "Yes. We test the actual temperature and replace or recalibrate sensors as needed.",
     },
     {
       question: "My gas oven takes a long time to light. Why?",
@@ -153,20 +110,14 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "Is it worth getting an oven repaired?",
-      answer:
-        "Usually. Ovens last 13 to 15 years, and the common failures are single parts: a bake element, an igniter or a temperature sensor.",
+      answer: "Usually. Ovens last 13 to 15 years, and most failures are a single part that can be replaced.",
     },
   ],
   cooktop: [
     {
-      question: "Do you repair induction cooktops?",
+      question: "Is it safe to use a cooktop with cracked glass?",
       answer:
-        "Yes. We test the coil, power board and controls for the zone that stopped working before ordering a part.",
-    },
-    {
-      question: "Can you replace a cracked glass cooktop?",
-      answer:
-        "Yes, on most models. Stop using it until it is replaced, since a crack can let spills reach the parts underneath.",
+        "No. Stop using it until the glass is replaced: a crack can let spills reach the elements and wiring underneath, and heat can make the crack spread.",
     },
     {
       question: "Why won't my gas cooktop burner light?",
@@ -181,14 +132,9 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
   ],
   disposal: [
     {
-      question: "My disposal hums but doesn't spin. What's wrong?",
+      question: "Why is my garbage disposal leaking from the bottom?",
       answer:
-        "Something is jamming the grinding plate, often a pit, a bone or a piece of glass, while the motor still gets power.",
-    },
-    {
-      question: "Why is my disposal leaking?",
-      answer:
-        "Most leaks come from a worn seal or a loose connection at the sink flange, the dishwasher hose or the drain pipe, and those can be fixed.",
+        "A leak from the bottom or the body of the disposal means an internal seal has failed, and the disposal needs replacing. A leak at the sink flange, the dishwasher hose or the drain pipe is usually a worn seal or a loose connection, and that can be fixed.",
     },
     {
       question: "Why does my disposal keep tripping its reset button?",
@@ -206,19 +152,9 @@ export const SERVICE_FAQS: Record<string, FaqItem[]> = {
       answer: "Most manufacturers recommend every 6 months. A clogged filter can slow ice production.",
     },
     {
-      question: "Do you repair Samsung and Whirlpool ice makers?",
-      answer:
-        "Yes. We repair refrigerator ice makers from Samsung, Whirlpool, LG, GE, Maytag, KitchenAid, Frigidaire and other brands.",
-    },
-    {
       question: "My ice maker is frozen solid. What causes that?",
       answer:
         "Usually a water inlet valve that does not shut off fully, or a freezer set far too cold. Switch the ice maker off until it is checked: thawing it helps only until the extra water freezes again.",
-    },
-    {
-      question: "Why did my ice maker stop making ice?",
-      answer:
-        "The most common causes are a frozen fill line, a failed water inlet valve or a clogged water filter. We test the valve and the fill line before replacing anything.",
     },
     {
       question: "Is it worth repairing an ice maker?",

@@ -1,4 +1,4 @@
-import { CONTACT, FEE_TERMS, PARTS, WARRANTY } from "@/constants";
+import { CONTACT, FEE_TERMS, PARTS, ROUTES, WARRANTY } from "@/constants";
 import type { FaqItem, ServiceGuideSection } from "@/types";
 
 /**
@@ -37,6 +37,7 @@ export const WARRANTY_PAGE = {
     {
       heading: "Parts, Fees and Quotes",
       paragraphs: [PARTS.terms, `${FEE_TERMS} Every repair is quoted in writing before any work begins.`],
+      link: { href: ROUTES.cost, label: "How we price a repair" },
     },
   ] satisfies ServiceGuideSection[],
 };

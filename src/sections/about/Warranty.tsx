@@ -1,6 +1,6 @@
-import { WARRANTY } from "@/constants";
+import { ROUTES, WARRANTY } from "@/constants";
 import { COMMITMENTS, WARRANTY_TERMS } from "@/content/about";
-import { CheckDisc, Eyebrow, Section } from "@/shared/ui";
+import { CheckDisc, Eyebrow, Section, TextLink } from "@/shared/ui";
 
 export default function Warranty() {
   return (
@@ -32,6 +32,13 @@ export default function Warranty() {
             </li>
           ))}
         </ul>
+        {/* The full terms, exclusions and how to claim live on /warranty (2026-12-24). */}
+        <TextLink
+          href={ROUTES.warranty}
+          className="self-start text-white hover:text-brand-100 focus-visible:outline-white"
+        >
+          Full warranty terms
+        </TextLink>
       </div>
 
       <div className="flex flex-col gap-3.5 rounded-mobile-card bg-surface px-5 py-6 shadow-card sm:p-9 lg:gap-4 lg:px-8 lg:py-9">

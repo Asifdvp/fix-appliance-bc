@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_FEE, FEE_TERMS, WARRANTY } from "@/constants";
+import { DIAGNOSTIC_FEE, FEE_TERMS, ROUTES, WARRANTY } from "@/constants";
 import type { FaqItem, ServiceGuideSection } from "@/types";
 
 /**
@@ -50,6 +50,7 @@ export const REPAIR_COST_PAGE = {
       paragraphs: [
         `Repairs carry our warranty: ${WARRANTY.short}. ${WARRANTY.covers} The period that applies is written on your invoice.`,
       ],
+      link: { href: ROUTES.warranty, label: "What the warranty covers" },
     },
   ] satisfies ServiceGuideSection[],
 };

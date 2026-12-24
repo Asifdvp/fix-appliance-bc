@@ -1,7 +1,7 @@
-import { CheckDisc, Section } from "@/shared/ui";
+import { CheckDisc, Section, TextLink } from "@/shared/ui";
 import type { ServiceGuideSection } from "@/types";
 
-/** Long-form copy blocks (service pages, town pages): an h2 each, paragraphs and an optional checked list. */
+/** Long-form copy blocks (service pages, town pages): an h2 each, paragraphs, an optional checked list and link. */
 export function GuideSections({ sections, label }: { sections?: ServiceGuideSection[]; label: string }) {
   if (!sections?.length) return null;
   return (
@@ -10,7 +10,7 @@ export function GuideSections({ sections, label }: { sections?: ServiceGuideSect
       padding="py-12 lg:py-16"
       containerClassName="grid gap-10 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-12"
     >
-      {sections.map(({ heading, paragraphs, list }, i) => {
+      {sections.map(({ heading, paragraphs, list, link }, i) => {
         const id = `guide-${i + 1}`;
         return (
           <section key={heading} aria-labelledby={id} className="flex flex-col gap-3.5" data-reveal>
@@ -34,6 +34,11 @@ export function GuideSections({ sections, label }: { sections?: ServiceGuideSect
                   </li>
                 ))}
               </ul>
+            )}
+            {link && (
+              <TextLink href={link.href} className="self-start">
+                {link.label}
+              </TextLink>
             )}
           </section>
         );

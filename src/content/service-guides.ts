@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_FEE } from "@/constants";
+import { DIAGNOSTIC_FEE, ROUTES } from "@/constants";
 import type { ServiceGuideSection } from "@/types";
 
 /**
@@ -11,6 +11,8 @@ import type { ServiceGuideSection } from "@/types";
 const TOWNS =
   "Reisterstown, Owings Mills, Towson, Catonsville, Baltimore City, Westminster, Columbia, Bel Air and Annapolis";
 const FEE = `Our ${DIAGNOSTIC_FEE} service call covers the trip and the diagnosis, and it is credited toward the repair if you go ahead with it.`;
+/** Goes under the block that states the fee, so each service page links to the full pricing explanation (2026-12-24). */
+const COST_LINK = { href: ROUTES.cost, label: "How we price a repair" };
 
 export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
   refrigerator: [
@@ -20,6 +22,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
         `We repair refrigerators and freezers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
         `Every visit starts with a diagnosis: we check temperatures, fans, coils, the defrost system and the controls. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Freezer Repair and Sealed-System Work",
@@ -52,6 +55,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair washing machines in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Front-Load Washer Repair",
@@ -82,6 +86,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair electric and gas dryers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Gas Dryer Repair",
@@ -112,6 +117,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair dishwashers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Bosch, GE, Whirlpool, LG, Samsung and KitchenAid Dishwasher Repair",
@@ -151,6 +157,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair stoves and ranges in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Gas Stove Repair and Gas Range Repair",
@@ -190,6 +197,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
         `We repair wall ovens, double ovens and range ovens in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
         `Ovens fail in a small number of ways: no heat, the wrong temperature, an error code or a door that will not unlock. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Gas Oven Repair",
@@ -227,6 +235,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair gas, electric glass and induction cooktops in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Gas Cooktop Repair",
@@ -271,6 +280,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       paragraphs: [
         `We repair and replace garbage disposals of every brand in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Humming or Silent? Try This First",
@@ -292,10 +302,10 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       ],
     },
     {
+      // A leak from the body is answered once, in the page FAQ (2026-12-24).
       heading: "Signs Your Disposal Needs Replacing",
       paragraphs: ["A repair is not worth it when you see any of these:"],
       list: [
-        "Water leaking from the bottom or the body of the disposal",
         "Rust on the housing and a grinding plate that will not turn",
         "A motor that keeps tripping the reset even after the jam is cleared",
         "Frequent jams on an old unit that has been repaired before",
@@ -315,6 +325,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
         `We repair refrigerator ice makers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
         `Ice maker repair starts with the water: supply, filter, inlet valve and fill tube, then the ice maker itself. ${FEE}`,
       ],
+      link: COST_LINK,
     },
     {
       heading: "Samsung Ice Maker Repair",
