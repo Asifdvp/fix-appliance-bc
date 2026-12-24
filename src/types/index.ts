@@ -68,14 +68,7 @@ export type BrandProfile = {
   logo?: Brand;
 };
 
-export type BrandProblem = {
-  title: string;
-  description: string;
-  fix: string;
-  sameDay: boolean;
-};
-
-/** Brand-page view of an appliance: headline issue + the six problems we fix most. */
+/** Brand-page view of an appliance: labels and the headline issue shown on its appliance card. */
 export type ApplianceProblems = {
   /** Plural label, e.g. "Ovens & Ranges" */
   label: string;
@@ -83,7 +76,6 @@ export type ApplianceProblems = {
   singular: string;
   issue: string;
   issueDetail: string;
-  problems: BrandProblem[];
 };
 
 export type JobPhotoTag = "Before" | "During" | "After" | "Old Part" | "New Part";

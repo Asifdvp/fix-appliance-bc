@@ -1,22 +1,20 @@
-import { BOOK_HREF, CONTACT, WARRANTY } from "@/constants";
-import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
-import { SERVICES } from "@/content/services";
-import { CheckDisc, Eyebrow, Section } from "@/shared/ui";
+import { BOOK_HREF, CONTACT, HOURS } from "@/constants";
+import { CheckDisc, Section, SectionHeader } from "@/shared/ui";
 import type { BrandProfile } from "@/types";
-import { ProblemTabs, type ProblemTab } from "./ProblemTabs";
 
-/** Common problems per appliance (tabs) beside a dark "book this brand" aside; the aside follows the tabs on phones. */
+/**
+ * The brand-specific heart of a brand page: what the brand is, the problems we see on it (from real jobs) and any
+ * closing notes, beside a dark "book this brand" aside that follows the content on phones.
+ *
+ * Generic per-appliance problem lists are not repeated here: they live once, on the service pages the appliance cards
+ * above link to, so each brand page carries mostly its own copy (2026-12-24).
+ */
 export default function BrandProblems({ brand }: { brand: BrandProfile }) {
-  const tabs: ProblemTab[] = brand.appliances.flatMap((slug) => {
-    const service = SERVICES.find((s) => s.slug === slug);
-    const app = APPLIANCE_PROBLEMS[slug];
-    return service && app ? [{ slug, label: app.label, image: service.image, problems: app.problems }] : [];
-  });
+  // Complements the hero's trust row (experience, OEM parts, quote, warranty) instead of repeating it.
   const promises = [
-    "Careful diagnosis and clear findings",
-    `Experience with ${brand.name} appliances`,
-    "Clear quote before any work begins",
-    WARRANTY.title,
+    brand.tier === "built-in" ? "Built-in units repaired in place" : "Repairs done in your home",
+    HOURS.short,
+    "Book online any time",
   ];
 
   return (
@@ -24,19 +22,31 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
       id="problems"
       tone="subtle"
       aria-labelledby="problems-title"
-      containerClassName="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12"
+      containerClassName="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12"
     >
-      <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-        <div className="flex flex-col gap-2 lg:gap-1">
-          <Eyebrow>Common problems</Eyebrow>
-          <h2
-            id="problems-title"
-            className="text-[28px] leading-8.25 font-extrabold tracking-[-0.7px] text-pretty text-ink lg:text-4xl lg:leading-10 lg:tracking-[-0.9px]"
-          >
-            Common {brand.name} Problems We Fix
-          </h2>
-        </div>
-        <ProblemTabs tabs={tabs} />
+      <div className="flex min-w-0 flex-col gap-5 lg:gap-6">
+        <SectionHeader
+          id="problems-title"
+          eyebrow={`About ${brand.name} repair`}
+          title={`Common ${brand.name} Problems We Fix`}
+          description={brand.about}
+        />
+        <ul className="grid gap-3 sm:grid-cols-2 lg:gap-5">
+          {brand.issues.map(({ title, text }) => (
+            <li
+              key={title}
+              className="flex flex-col gap-2 rounded-callout bg-surface p-5 shadow-ring lg:rounded-panel lg:p-6"
+            >
+              <h3 className="text-base leading-5.5 font-extrabold text-ink lg:text-lg lg:leading-6">{title}</h3>
+              <p className="text-sm leading-5.5 text-ink-500">{text}</p>
+            </li>
+          ))}
+        </ul>
+        {brand.more?.map((text) => (
+          <p key={text.slice(0, 40)} className="text-base leading-6.75 text-pretty text-ink-700">
+            {text}
+          </p>
+        ))}
       </div>
 
       <aside

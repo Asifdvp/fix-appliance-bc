@@ -1,13 +1,22 @@
-import { BOOK_HREF, ROUTES } from "@/constants";
+import { ROUTES } from "@/constants";
 import { APPLIANCE_PROBLEMS } from "@/content/brand-problems";
 import { JobCoverCard } from "@/sections/shared/JobCoverCard";
 import { Section, SectionHeader, TextLink } from "@/shared/ui";
 import type { BrandProfile, JobLogEntry } from "@/types";
 
-type BrandJobsProps = { brand: BrandProfile; jobs: JobLogEntry[] };
+type BrandJobsProps = {
+  brand: BrandProfile;
+  jobs: JobLogEntry[];
+  /** The jobs are on the same appliances, not on this brand (no job for the brand is published yet). */
+  related?: boolean;
+};
 
-/** "Real repairs in your community": the brand's finished jobs, or an empty state that still offers booking. */
-export default function BrandJobs({ brand, jobs }: BrandJobsProps) {
+/**
+ * "Real repairs in your community": the brand's finished jobs or, until one is published, recent jobs on the same
+ * appliances. Hidden when there is neither.
+ */
+export default function BrandJobs({ brand, jobs, related = false }: BrandJobsProps) {
+  if (!jobs.length) return null;
   return (
     <Section
       id="jobs"
@@ -19,35 +28,22 @@ export default function BrandJobs({ brand, jobs }: BrandJobsProps) {
       <SectionHeader
         id="jobs-title"
         eyebrow="Real repairs in your community"
-        title={`Recent ${brand.name} Repair Jobs`}
-        description="Real repairs we finished in local homes."
+        title={related ? "Recent Repairs on the Same Appliances" : `Recent ${brand.name} Repair Jobs`}
+        description={
+          related
+            ? `We have not published a ${brand.name} job yet. These are recent repairs on the same kinds of appliances.`
+            : "Real repairs we finished in local homes."
+        }
         action={<TextLink href={ROUTES.jobs}>View All Recent Jobs</TextLink>}
         className="[&_h2]:text-pretty"
       />
-      {jobs.length ? (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {jobs.map((job) => (
-            <li key={job.slug}>
-              <JobCoverCard job={job} label={APPLIANCE_PROBLEMS[job.appliance]?.singular ?? job.appliance} showDate />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="flex flex-col gap-4 rounded-card bg-surface px-5 py-6 shadow-[inset_0_0_0_1px_var(--color-brand-100)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-8 lg:px-8 lg:py-7">
-          <p className="flex max-w-155 flex-col gap-1">
-            <span className="text-lg font-extrabold text-ink">No {brand.name} job photos published yet</span>
-            <span className="text-sm leading-5.25 text-ink-600">
-              Photos and details will appear here as we add completed repairs.
-            </span>
-          </p>
-          <a
-            href={BOOK_HREF}
-            className="inline-flex h-11 items-center justify-center self-start rounded-full bg-brand px-5.5 text-sm font-bold text-white hover:bg-brand-hover hover:text-white sm:self-auto"
-          >
-            Book a Repair
-          </a>
-        </div>
-      )}
+      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {jobs.map((job) => (
+          <li key={job.slug}>
+            <JobCoverCard job={job} label={APPLIANCE_PROBLEMS[job.appliance]?.singular ?? job.appliance} showDate />
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

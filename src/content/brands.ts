@@ -1,4 +1,4 @@
-import type { Brand, BrandProfile } from "@/types";
+import type { Brand, BrandProfile, JobLogEntry } from "@/types";
 import { JOB_LOG } from "./jobs";
 
 /**
@@ -434,6 +434,19 @@ export const BRAND_PROFILES: BrandProfile[] = PROFILES.map((p) => ({ ...p, logo:
 export const getBrand = (slug?: string) => (slug ? BRAND_PROFILES.find((b) => b.slug === slug) : undefined);
 
 export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand === slug);
+
+/**
+ * Jobs for a brand page: the brand's own jobs or, while none is published, recent jobs on the same appliances
+ * (`related: true`), so the section shows real work instead of an empty placeholder. Related jobs follow the order of
+ * `brand.appliances`, so the page's main appliance comes first.
+ */
+export function getBrandPageJobs(brand: BrandProfile, count = 4) {
+  const own = getBrandJobs(brand.slug);
+  if (own.length) return { jobs: own, related: false };
+  const rank = (job: JobLogEntry) => brand.appliances.indexOf(job.appliance);
+  const related = JOB_LOG.filter((job) => rank(job) >= 0).sort((a, b) => rank(a) - rank(b));
+  return { jobs: related.slice(0, count), related: true };
+}
 
 const AREA = "in Baltimore County";
 
