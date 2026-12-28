@@ -38,7 +38,7 @@
 - [x] "Licensed & Insured": lisenziya var, qalır (RTH, 2026-12-13)
 - [x] 27 işin şəhərləri sahibdən gəldi (2026-12-13)
 - [ ] Sahibdən: işlərin tarixləri (istəyə bağlı; Article/`datePublished` üçün)
-- [ ] **Açılışdan əvvəl: bloq tarixləri.** Yazılarda indi 17 noyabr – 22 dekabr 2026 tarixləri var (sahibin istəyi, 2026-12-24), sayt isə hələ yayımda deyil. Google-a görə görünən tarix və `datePublished` səhifənin real yayım və ya yenilənmə günü olmalıdır, gələcək tarix olmaz. Açılış günü hər yazının `date`-i açılış gününə (və ya ondan sonrakı real yayım gününə) çəkilir; sonra yeni yazılar real günü ilə, hər 1–2 həftədən bir
+- [x] (2026-12-28: 11 yazı açılış gününə çəkildi) **Açılışdan əvvəl: bloq tarixləri.** Yazılarda indi 17 noyabr – 22 dekabr 2026 tarixləri var (sahibin istəyi, 2026-12-24), sayt isə hələ yayımda deyil. Google-a görə görünən tarix və `datePublished` səhifənin real yayım və ya yenilənmə günü olmalıdır, gələcək tarix olmaz. Açılış günü hər yazının `date`-i açılış gününə (və ya ondan sonrakı real yayım gününə) çəkilir; sonra yeni yazılar real günü ilə, hər 1–2 həftədən bir
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
 - [ ] **Canlı Google reytinqi (2026-12-24):** kod hazırdır (`src/shared/lib/google-rating.ts`, SerpApi `google_maps`, `data_cid`). Hosting-də `SERPAPI_API_KEY` mühit dəyişəni verilməlidir (kodda və çatda yox). Səhifələr gündə ən çox bir dəfə yenilənir (`revalidate = 86400`, ayda ~30 sorğu, pulsuz plan 250). Açar yoxdursa və ya sorğu alınmırsa sayt `RATING`-dəki yoxlanmış rəqəmi göstərir və server logunda `[google-rating]` xəbərdarlığı çıxır. Real açarla yoxlandı (2026-12-24): `data_cid` işləyir, cavab 5.0 / 193. Ofis şəbəkəsində Node SerpApi-yə qoşula bilmir (HTTPS "Offices_Decryption_CERT" ilə yoxlanır), ona görə lokal dev ehtiyat rəqəmi göstərə bilər; hosting-də bu problem yoxdur
@@ -208,7 +208,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] Home kartları `JOB_LOG`-un ilk 3 işini göstərir (`RECENT_JOBS` silindi)
 
 ## Contact / Legal
-- [ ] Privacy Policy və Terms of Service mətnləri **qaralamadır** (`src/content/legal.ts`) — sahibkar və ya hüquqşünas yoxlamalıdır (diagnostika haqqı, zəmanət şərtləri, ləğv qaydası)
+- [x] (2026-12-28: sahib təsdiqlədi) Privacy Policy və Terms of Service mətnləri **qaralamadır** (`src/content/legal.ts`) — sahibkar və ya hüquqşünas yoxlamalıdır (diagnostika haqqı, zəmanət şərtləri, ləğv qaydası)
 - [x] ~~"We reply within 2 business hours", "Warranty Issues Resolved Free", diagnostika haqqının kreditə sayılması — sahibkar təsdiqləməlidir~~ (müştərinin 2026-12-23 rəyi: zəmanət təmiri pulsuz, $79 təsdiqdə çıxılır; "2 business hours" saytda yoxdur)
 
 ## Dizayn / məzmun
