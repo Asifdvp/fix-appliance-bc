@@ -11,8 +11,10 @@ booking form (review, 2026-12-23).
 ## Requirements
 
 - Booking requests and feedback reach the owner's Telegram chat as one readable message each.
-- The booking form takes up to 5 optional photos (camera or gallery), with previews and remove buttons. Photos are
-  resized in the browser (longest side 1600 px, JPEG) and arrive as a reply to the request message.
+- The booking form takes up to 3 optional photos (camera or gallery), with previews and remove buttons. Photos are
+  resized in the browser (longest side 1600 px, JPEG, at most 3 MB each) and arrive as a reply to the request message.
+  (Was 5 photos of up to 8 MB; lowered 2026-12-27. The server counts body bytes as they arrive and refuses more than
+  10 MB for a booking and 64 KB for feedback.)
 - The bot token never reaches the browser or the repository: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set on
   the host (`.env.example` explains how).
 - A lead is never lost silently: without a bot, production answers with an error (the form tells the visitor to

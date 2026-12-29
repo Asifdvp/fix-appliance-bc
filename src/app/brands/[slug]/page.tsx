@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BOOK_HREF, CONTACT, PARTS, ROUTES, WARRANTY } from "@/constants";
-import { BRAND_PROFILES, brandHeading, brandTitle, getBrand, getBrandJobs, getBrandPageJobs } from "@/content/brands";
+import { BRAND_PROFILES, brandHeading, brandTitle, getBrand, getBrandJobs } from "@/content/brands";
 import { heroPhoto, jobPhoto } from "@/content/jobs";
 import BrandAppliances from "@/sections/brand/BrandAppliances";
 import BrandJobs from "@/sections/brand/BrandJobs";
@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: BrandPageProps): Promise<Meta
 export default async function BrandPage({ params }: BrandPageProps) {
   const brand = getBrand((await params).slug);
   if (!brand) notFound();
-  // The hero photo comes only from the brand's own jobs, never from a related job on another brand.
-  const photo = heroPhoto(getBrandJobs(brand.slug)[0]);
-  const { jobs, related } = getBrandPageJobs(brand);
+  // Hero photo and jobs section come only from the brand's own jobs, never from a job on another brand.
+  const jobs = getBrandJobs(brand.slug);
+  const photo = heroPhoto(jobs[0]);
   const path = ROUTES.brand(brand.slug);
 
   return (
@@ -83,7 +83,7 @@ export default async function BrandPage({ params }: BrandPageProps) {
       />
       <BrandAppliances brand={brand} />
       <BrandProblems brand={brand} />
-      <BrandJobs brand={brand} jobs={jobs} related={related} />
+      <BrandJobs brand={brand} jobs={jobs} />
       <Faq path={path} title={`${brand.name} Repair FAQ`} />
       <OtherBrands current={brand.slug} />
       <RevealOnScroll />

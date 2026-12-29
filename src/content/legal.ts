@@ -36,7 +36,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: "How we share information",
       paragraphs: [
         "We do not sell your personal information. We share it only with service providers who help us run the business (for example scheduling, messaging, hosting and payment tools), with parts suppliers or manufacturers when needed for a repair or warranty claim, and when the law requires it.",
-        "Booking requests and feedback sent through this website, including attached photos, reach our team through the Telegram messaging service.",
+        "Booking requests and feedback sent through this website, including attached photos, reach us through the Telegram messaging service.",
       ],
     },
     {

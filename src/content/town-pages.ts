@@ -26,7 +26,7 @@ export const TOWN_PAGES: TownPage[] = [
       {
         heading: "Dryer and Ice Maker Repair in Reisterstown",
         paragraphs: [
-          "A dryer that runs but makes no heat usually needs a heating element, thermal fuse or thermostat. If a safety device such as a thermal cutoff has been bypassed, stop using the dryer until it is put right: it is there to stop a fire.",
+          "A dryer that runs but makes no heat usually needs a heating element, thermal cutoff or thermostat. If a safety device such as a thermal cutoff has been bypassed, stop using the dryer until it is put right: it is there to stop a fire.",
           "Do not chip at ice in a door ice maker with a knife, which can crack the plastic. If ice keeps building up, the cause is usually a fan, a heater or a door seal, and that is what we test.",
         ],
       },

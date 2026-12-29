@@ -52,11 +52,36 @@ export function isRateLimited(request: Request, now = Date.now()): boolean {
 }
 
 /**
- * True when the declared body is larger than `maxBytes`, checked before the body is read into memory. A body sent
- * without Content-Length is read as usual and still meets the per-field limits.
+ * Reads the form data, counting the bytes as they arrive: a body over `maxBytes` is refused whether or not it declares
+ * its size in Content-Length, and the rest of it is never read into memory.
+ * Returns "too-large", the form data, or null when the body is not form data.
  */
-export const isTooLarge = (request: Request, maxBytes: number) =>
-  Number(request.headers.get("content-length") ?? 0) > maxBytes;
+export async function readForm(request: Request, maxBytes: number): Promise<FormData | "too-large" | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > maxBytes) return "too-large";
+  if (!request.body) return null;
+
+  let received = 0;
+  let tooLarge = false;
+  const counted = request.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        received += chunk.byteLength;
+        if (received > maxBytes) {
+          tooLarge = true;
+          controller.error(new Error("Request body too large"));
+          return;
+        }
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+  const headers = { "content-type": request.headers.get("content-type") ?? "" };
+  try {
+    return await new Response(counted, { headers }).formData();
+  } catch {
+    return tooLarge ? "too-large" : null;
+  }
+}
 
 /** Sends the message, then the photos as a reply to it. Photos that fail do not undo the request. */
 export async function deliver(html: string, photos: readonly File[] = []): Promise<Response> {

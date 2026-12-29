@@ -137,11 +137,14 @@ export const HONEYPOT_FIELD = "leave_empty";
 
 /** Photos a customer can attach to a booking request (spec 026). They are resized in the browser before upload. */
 export const BOOKING_PHOTOS = {
-  max: 5,
+  max: 3,
   /** Longest side after resizing, in pixels: enough to read a model sticker or an error code. */
   maxSide: 1600,
-  /** Largest photo the server forwards, in bytes (Telegram accepts up to 10 MB per photo). */
-  maxBytes: 8 * 1024 * 1024,
+  /**
+   * Largest photo the browser adds and the server forwards, in bytes. A photo resized to 1600px is usually well under
+   * 1 MB, so this only stops originals the browser could not shrink.
+   */
+  maxBytes: 3 * 1024 * 1024,
   /**
    * Formats the server forwards. The browser re-encodes what it can decode to JPEG; anything it cannot (HEIC outside
    * Safari, for example) is counted as not accepted instead of risking the whole photo album.

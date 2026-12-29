@@ -1,4 +1,4 @@
-import type { Brand, BrandProfile, JobLogEntry } from "@/types";
+import type { Brand, BrandProfile } from "@/types";
 import { JOB_LOG } from "./jobs";
 
 /**
@@ -85,6 +85,9 @@ const PROFILES: ProfileInput[] = [
         text: "We check airflow, fans and the defrost system before looking at the sealed system.",
       },
     ],
+    more: [
+      "Thermador has been part of BSH, the company behind Bosch, since 1998. Its dishwashers share much of their design with Bosch, error codes included, while ranges, ovens and cooktops use parts made for Thermador alone. The Star burner is shaped like a five-point star to spread the flame further around the pan; when one burns unevenly, a cap sitting crooked or blocked ports are the usual reason.",
+    ],
     description:
       "Thermador repair in Baltimore County: Star burner ranges, wall ovens, cooktops and refrigerators. The exact part for your model confirmed first, OEM parts.",
   },
@@ -102,11 +105,19 @@ const PROFILES: ProfileInput[] = [
       {
         title: "E24 or E25, water left in the tub",
         text: "A blocked filter, a kinked drain hose or debris in the drain pump. Most of these are cleared without new parts.",
+        service: "dishwasher",
       },
       {
         title: "Dishes not drying",
         text: "Low rinse aid is the most common cause on condensation-dry models. If that is not it, we check the heater and the drying system.",
       },
+      {
+        title: "E15, dishwasher will not start",
+        text: "Water has reached the base pan under the tub, and the leak sensor has shut the dishwasher down. We find where the water came from, often a hose, the pump or a door seal, and dry the base before resetting it.",
+      },
+    ],
+    more: [
+      "Bosch dishwasher model numbers start with SH, followed by letters and digits for the series and finish. The full number is on the rating label on the inside edge of the door; a photo of that label with your booking lets us check the part before the visit.",
     ],
     description:
       "Bosch repair in Baltimore County: dishwasher E15, E24 and E25 errors, leaks, drying problems, plus Bosch ranges, cooktops and washers. Clear quote first.",
@@ -152,8 +163,13 @@ const PROFILES: ProfileInput[] = [
       "Whirlpool also makes Maytag, KitchenAid and Amana, so many parts carry over between those brands. Most of our recent Whirlpool jobs were dryers that ran but made no heat, in Towson and Reisterstown.",
     issues: [
       {
+        title: "Refrigerator not cooling",
+        text: "Heavy frost on the freezer's rear panel means a defrost part has failed; a warm, quiet freezer usually means the evaporator or condenser fan motor has stopped. Both are common Whirlpool refrigerator repairs, done in your kitchen.",
+        service: "refrigerator",
+      },
+      {
         title: "Dryer runs but will not heat",
-        text: "A failed heating element, thermal fuse or thermal cutoff. Lint build-up is often what made it fail, so we clean the cabinet too.",
+        text: "A failed heating element, thermal cutoff or cycling thermostat. Lint build-up is often what made it fail, so we clean the cabinet too.",
       },
       {
         title: "Clothes taking two cycles to dry",
@@ -178,6 +194,11 @@ const PROFILES: ProfileInput[] = [
     about:
       "Samsung is one of the brands we repair most. Many Samsung appliances report a fault with a code on the display, so write the code down before you call; it tells us where to start.",
     issues: [
+      {
+        title: "Ice maker not making ice",
+        text: "We start with the water: an overdue filter, a frozen fill tube or a weak inlet valve leaves the ice maker dry even when it works. On French-door models, frost packed into the door compartment is the other usual cause, and a door that does not seal fully is often behind it.",
+        service: "icemaker",
+      },
       {
         title: "Fresh food section getting warm",
         text: "On some models, frost builds up on the evaporator until it blocks the fan. A full defrost and a check of the defrost system fix it.",
@@ -205,6 +226,11 @@ const PROFILES: ProfileInput[] = [
     about:
       "LG makes nearly every kind of home appliance, and our recent LG jobs cover most of them: washers, a refrigerator, a dishwasher and a gas dryer.",
     issues: [
+      {
+        title: "Dryer slow to dry or not heating",
+        text: "On LG gas dryers, lint can pack around the burner where it cannot be seen from outside; on a recent job in Severna Park we cleared it from the burner area and from under the drum. If a dryer makes no heat at all, we test the igniter and gas valve on gas models, or the heating element on electric ones, before ordering a part.",
+        service: "dryer",
+      },
       {
         title: "Front-load washer not draining (OE)",
         text: "A clogged drain filter or a failed drain pump. We clear the filter first and replace the pump only if it has failed.",
@@ -236,6 +262,7 @@ const PROFILES: ProfileInput[] = [
       {
         title: "Front-load washer leaking at the door",
         text: "A torn or worn door boot seal. We replace the seal and check the drain path before closing up.",
+        service: "washer",
       },
       {
         title: "Glass-top burner not heating",
@@ -261,7 +288,7 @@ const PROFILES: ProfileInput[] = [
       },
       {
         title: "Dryer not heating",
-        text: "A heating element, thermal fuse or a lint-blocked vent. We check airflow as well as the heater.",
+        text: "A heating element, a high-limit thermostat or a lint-blocked vent. We check airflow as well as the heater.",
       },
       {
         title: "Refrigerator ice or water problems",
@@ -282,6 +309,11 @@ const PROFILES: ProfileInput[] = [
     about:
       "KitchenAid is made by Whirlpool, so many of its parts are shared with Whirlpool and Maytag models. That usually makes the right part easier to find.",
     issues: [
+      {
+        title: "Dishwasher not cleaning or draining",
+        text: "Most newer KitchenAid dishwashers use a filter you clean by hand, under the lower spray arm. A clogged one leaves grit on the dishes and water in the tub, so we check it first, then the drain pump and the wash motor.",
+        service: "dishwasher",
+      },
       {
         title: "Refrigerator ice or water dispenser not working",
         text: "A water inlet valve, a frozen line or a dispenser control fault.",
@@ -310,6 +342,11 @@ const PROFILES: ProfileInput[] = [
       "Maytag has been part of Whirlpool since 2006, so it shares many parts with Whirlpool models. Our recent Maytag jobs were an electric oven in Pikesville and an ice maker in Westminster.",
     issues: [
       {
+        title: "Washer not draining or not spinning",
+        text: "A front-loader that leaves water in the drum often has a blocked pump filter behind its lower access panel, which we clear first. On top-loaders, a lid lock that fails to lock stops the spin cycle. If neither is the cause, we test the drain pump and the drive parts before quoting.",
+        service: "washer",
+      },
+      {
         title: "Oven not heating",
         text: "On many electric models the bake element sits under the oven floor, so it is not visible when it fails. We remove the floor and replace it.",
       },
@@ -331,6 +368,11 @@ const PROFILES: ProfileInput[] = [
     lead: "Frigidaire refrigerators, ice makers and ranges diagnosed and repaired in your home.",
     about: "Frigidaire is part of Electrolux and one of the most common refrigerator and range brands in homes.",
     issues: [
+      {
+        title: "Fresh food side warm, freezer still cold",
+        text: "Cold air is not getting from the freezer to the fresh food side. On Frigidaire refrigerators that usually means a failed evaporator fan, frost from a defrost fault or an air damper stuck closed, and we check all three before quoting.",
+        service: "refrigerator",
+      },
       {
         title: "Ice maker not making ice",
         text: "A frozen fill line, a water inlet valve or the ice maker assembly.",
@@ -362,8 +404,15 @@ const PROFILES: ProfileInput[] = [
       },
       {
         title: "Dryer runs but no heat",
-        text: "A thermal fuse, thermal cutoff or heating element, often after lint build-up.",
+        text: "A heating element, thermal cutoff or cycling thermostat, often after lint build-up. If the dryer will not start at all, the thermal fuse on the blower housing is a common cause on these Whirlpool-built models.",
       },
+      {
+        title: "Top-load washer will not spin",
+        text: "Newer Amana top-loaders lock the lid before they spin, so a lid lock that cannot engage keeps the drum still. A clogged pump or a worn drive part does the same; we test the lid lock first because it is the quickest to rule out.",
+      },
+    ],
+    more: [
+      "Amana model numbers tell us which design we are working on: washers usually start with NTW, electric dryers with NED, gas dryers with NGD and top-freezer refrigerators with ART. The sticker is under the washer lid, inside the dryer door frame and on an inside wall of the refrigerator.",
     ],
     description:
       "Amana repair in Baltimore County: refrigerators that will not cool, top-load washers that will not spin, dryers with no heat. Whirlpool-family OEM parts.",
@@ -381,12 +430,17 @@ const PROFILES: ProfileInput[] = [
       "Kenmore was the Sears house brand, and other manufacturers built its appliances, including Whirlpool, LG and Frigidaire. The first digits of the model number show who made yours, so we can match it to the right genuine part.",
     issues: [
       {
+        title: "Refrigerator warm or not cooling",
+        text: "Start with the model number: on a Kenmore refrigerator, 106 at the front means Whirlpool built it, 253 means Frigidaire and 795 means LG. Each maker has its own weak spots, so knowing which one points us to the likely fan, defrost part or control.",
+        service: "refrigerator",
+      },
+      {
         title: "Washer not draining or spinning",
         text: "A clogged pump or filter, a lid switch or lid lock, or a worn drive part, depending on who built the machine.",
       },
       {
         title: "Dryer runs but will not heat",
-        text: "A heating element, thermal fuse or igniter on gas models. Lint build-up inside the cabinet is often what made it fail.",
+        text: "A heating element, a thermal cutoff or, on gas models, the igniter. Lint build-up inside the cabinet is often what made it fail.",
       },
       {
         title: "Ice maker not making ice",
@@ -422,6 +476,7 @@ const PROFILES: ProfileInput[] = [
     ],
     more: [
       "When we install a new disposal, we connect it to the drain and the dishwasher, remove the dishwasher knockout plug when needed and test everything for leaks before we leave.",
+      "Badger models are InSinkErator's basic line; Evolution models grind in two or three stages and run quieter. Most of them fit the same Quick Lock sink mount, so a worn-out InSinkErator can usually be swapped for a new one without changing the sink flange. A unit that leaks from its own rusted housing cannot be resealed, and that is when we replace it.",
     ],
     description:
       "InSinkErator disposal repair in Baltimore County: humming, jammed, leaking or dead disposals cleared, repaired or replaced. Clear quote before any work.",
@@ -433,25 +488,11 @@ export const BRAND_PROFILES: BrandProfile[] = PROFILES.map((p) => ({ ...p, logo:
 
 export const getBrand = (slug?: string) => (slug ? BRAND_PROFILES.find((b) => b.slug === slug) : undefined);
 
-export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand === slug);
-
 /**
- * Jobs for a brand page: the brand's own jobs or, while none is published, recent jobs on the same appliances
- * (`related: true`), so the section shows real work instead of an empty placeholder. Related jobs follow the order of
- * `brand.appliances`, so the page's main appliance comes first.
+ * The brand's own finished jobs. A brand without one shows no jobs section: the stand-in cards from other brands that
+ * used to fill it were the same four cards on seven brand pages (pre-deploy audit, 2026-12-27).
  */
-export function getBrandPageJobs(brand: BrandProfile, count = 4) {
-  const own = getBrandJobs(brand.slug);
-  if (own.length) return { jobs: own, related: false };
-  // One job per appliance line in turn (fridge, washer, dryer, fridge…), so the stand-ins cover what the brand page
-  // talks about instead of filling every slot with the first appliance.
-  const byAppliance = brand.appliances.map((appliance) => JOB_LOG.filter((job) => job.appliance === appliance));
-  const related: JobLogEntry[] = [];
-  for (let round = 0; related.length < count && byAppliance.some((jobs) => jobs.length > round); round++) {
-    for (const jobs of byAppliance) if (jobs[round] && related.length < count) related.push(jobs[round]);
-  }
-  return { jobs: related, related: true };
-}
+export const getBrandJobs = (slug: string) => JOB_LOG.filter((job) => job.brand === slug);
 
 const AREA = "in Baltimore County";
 

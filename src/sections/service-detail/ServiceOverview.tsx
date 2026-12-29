@@ -16,7 +16,8 @@ type ServiceOverviewProps = { service: Service; detail: ServiceDetail };
 
 /** "About the service": copy, types we service, product panel and primary actions. */
 export default function ServiceOverview({ service, detail }: ServiceOverviewProps) {
-  // Brand pages that cover this appliance: links that tie the service to "brand + appliance" searches.
+  // Brand pages that cover this appliance: links that tie the service to "brand + appliance" searches. Brands without
+  // a page (Whirlpool ovens, for example) are repaired too, which the line under the chips says.
   const brands = BRAND_PROFILES.filter((brand) => brand.appliances.includes(service.slug));
 
   return (
@@ -74,6 +75,8 @@ export default function ServiceOverview({ service, detail }: ServiceOverviewProp
                   </li>
                 ))}
               </ul>
+              {/* The chips are only the brands with their own page; without this line the list reads as complete. */}
+              <p className="text-sm text-ink-500">Plus every other major brand, except Miele.</p>
             </div>
           )}
           <div className="order-last flex gap-3 pt-2.5 max-lg:hidden">

@@ -18,11 +18,11 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
     guide: "dryer-not-heating",
   },
   "samsung-refrigerator-evaporator-ice": {
-    why: "Frost-free refrigerators regularly melt the frost off the evaporator coil with a defrost heater. If a defrost cycle does not clear all of it, a little frost stays behind each time and slowly turns into a block of ice. On some Samsung models, the design of the defrost system can let frost build up this way over time. Once the ice reaches the evaporator fan, cold air stops moving into the fresh food section, even though the freezer may stay cold for a while.",
+    why: "Many Samsung French-door refrigerators cool the fresh food section with its own evaporator coil and fan, behind the rear panel of that section, separate from the freezer's. A defrost heater melts the frost off the coil on a schedule. If a defrost cycle does not clear all of it, a little frost stays behind each time and slowly turns into a block of ice. On some Samsung models, the design of the defrost system can let frost build up this way over time. Once the ice reaches the evaporator fan, cold air stops moving through the fresh food section, while the freezer, which has its own coil, keeps working normally.",
     signs: [
       "The fresh food section warms up while the freezer still feels cold",
-      "Frost or ice on the back wall inside the freezer",
-      "A scraping or ticking sound from the fan behind the freezer panel",
+      "Frost or ice behind the vents on the back wall of the fresh food section",
+      "A scraping or ticking sound from the fan behind that rear panel",
       "Water dripping under the crisper drawers after the ice melts",
     ],
     diy: "Partly: a full manual defrost, with the refrigerator unplugged and the doors open for many hours, can bring the cooling back for a while. If the ice returns, a defrost part needs testing by a technician.",
@@ -183,7 +183,7 @@ export const JOB_EXPLAINERS: Record<string, JobExplainer> = {
     guide: "refrigerator-not-cooling",
   },
   "whirlpool-dryer-heating-element": {
-    why: "An electric dryer element is a long coil of resistance wire that glows hot every cycle. After years of heating and cooling, the wire can break, and once it does, the circuit is open and the dryer makes no heat at all. A blown thermal fuse or a failed thermostat opens the same circuit and causes the same symptom, so the element is not always the cause. Poor airflow from a clogged vent also shortens element life.",
+    why: "An electric dryer element is a long coil of resistance wire that glows hot every cycle. After years of heating and cooling, the wire can break, and once it does, the circuit is open and the dryer makes no heat at all. A tripped thermal cutoff or a worn-out cycling thermostat breaks that same heating circuit with the same result, so the element is not always the cause. (On this design the thermal fuse is wired to the motor, not the heater: when it goes, the drum does not turn at all.) Poor airflow from a clogged vent also shortens element life.",
     signs: [
       "The drum turns but the air stays cold from the start",
       "No heat on any heat setting",

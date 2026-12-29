@@ -1,6 +1,7 @@
-import { CONTACT, FEE_TERMS, HOURS, SITE_NAME, WARRANTY } from "@/constants";
+import { CONTACT, DIAGNOSTIC_FEE, FEE_TERMS, HOURS, SITE_NAME, WARRANTY } from "@/constants";
 import { ShieldCheckIcon } from "@/shared/icons";
 import type { FaqItem, GoogleRating, IconComponent } from "@/types";
+import { SERVICE_TOWNS } from "./service-area";
 
 // Layout: About — REVISED export (2026-11-06). Facts follow the client's email, which overrides the export where they
 // differ: EPA 608 certified, $79 fully credited to an approved repair. Warranty (180 days / 1 year) and genuine OEM
@@ -11,7 +12,9 @@ import type { FaqItem, GoogleRating, IconComponent } from "@/types";
 export const ABOUT_HERO = {
   eyebrow: "About Fix Appliance",
   title: "A Local Appliance Repair Company Built on Trust.",
-  lead: `At ${SITE_NAME}, we believe appliance repair should be straightforward, honest, and dependable. As a locally owned business, we take personal responsibility for the quality of our work and the experience of every customer we serve.`,
+  // Answer-first (pre-deploy audit, 2026-12-27): who and where in the first sentence, so a quoted lead stands on its
+  // own. Replaces "we believe appliance repair should be…", which never said what the business is or where it works.
+  lead: `${SITE_NAME} is a locally owned, owner-operated appliance repair business in Reisterstown, MD, serving ${SERVICE_TOWNS.length} main towns across Baltimore County and nearby counties. We take personal responsibility for every repair, and the ${DIAGNOSTIC_FEE} diagnostic fee is credited toward any repair you approve.`,
   trust: [
     "Locally Owned & Operated",
     "Licensed & Insured",

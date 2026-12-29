@@ -1,7 +1,50 @@
 import type { NextConfig } from "next";
 
+/**
+ * Content Security Policy: the browser only loads scripts, styles, fonts and requests from this site, map tiles from
+ * OpenStreetMap, and lets no other site frame the pages. Inline scripts stay allowed because Next.js writes them into
+ * every statically rendered page (nonces would make each page dynamic). `blob:` covers the booking photo previews.
+ * When analytics (GA4) is added, add its hosts to script-src, img-src and connect-src.
+ */
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://tile.openstreetmap.org",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+/**
+ * Security headers on every response (pre-deploy audit 2026-12-27). HSTS is not set here: nginx terminates TLS and
+ * sends it. The CSP is left out in development, where React and hot reload need eval and websockets.
+ */
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  // The default in modern browsers, stated explicitly; OpenStreetMap's tile policy needs the Referer.
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  },
+  ...(process.env.NODE_ENV === "production"
+    ? [{ key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY }]
+    : []),
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Do not announce the framework in an "X-Powered-By: Next.js" header.
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
   images: {
     // AVIF first (smaller), WebP fallback. q50 is used under the heavy dark overlays of the page heroes.
     formats: ["image/avif", "image/webp"],

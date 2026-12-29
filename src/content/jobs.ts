@@ -424,10 +424,12 @@ const JOBS: JobSource[] = [
     appliance: "dryer",
     brand: "whirlpool",
     model: "Electric dryer",
-    symptom: "Dryer ran but gave no heat",
+    // The owner's note only says "only OEM parts"; the rest follows the photos (heater housing open, meter test, old
+    // element beside the new one in its Whirlpool box). Owner confirmation of the symptom is still welcome.
+    symptom: "Dryer not heating",
     summary:
-      "A Whirlpool electric dryer ran but gave no heat. We traced the fault to the heating element and replaced it with a genuine Whirlpool part.",
-    problem: "Clothes stayed wet no matter how long the cycle ran.",
+      "A Whirlpool electric dryer was not heating. We traced the fault to the heating element and replaced it with a genuine Whirlpool part.",
+    problem: "The dryer was not heating, so the heating circuit had to be checked.",
     diagnosis:
       "We opened the dryer to reach the heater housing and tested the heating circuit with a multimeter. The test pointed to the heating element.",
     repair:
@@ -659,9 +661,10 @@ const JOBS: JobSource[] = [
     appliance: "dryer",
     model: "Clothes dryer",
     symptom: "Heavy lint packed inside the cabinet",
+    // The owner's note is a maintenance reminder; the details follow the photos (lint at the blower, motor and drum).
     summary:
-      "A clothes dryer opened for routine maintenance had heavy lint packed inside the cabinet, well past the lint screen. We cleaned it all out.",
-    problem: "This was a routine maintenance visit for the dryer.",
+      "Inside this clothes dryer, heavy lint had packed the cabinet well past the lint screen. We vacuumed it all out.",
+    problem: "Lint had built up inside the dryer cabinet, where the lint screen cannot catch it.",
     diagnosis:
       "When we opened the cabinet, heavy lint had built up around the blower and motor, and more was packed beneath the drum.",
     repair: "We vacuumed all of the lint out of the cabinet.",

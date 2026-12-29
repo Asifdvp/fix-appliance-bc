@@ -49,8 +49,11 @@ export type BrandProfile = {
   lead: string;
   /** Unique copy for the brand page (spec 021): what the brand is and what we have seen on real jobs. */
   about: string;
-  /** Problems typical of this brand, in our words. */
-  issues: { title: string; text: string }[];
+  /**
+   * Problems typical of this brand, in our words. `service` links the card to that appliance's service page; the
+   * card for the `focus` appliance comes first and carries it, so the page backs up its title (2026-12-27).
+   */
+  issues: { title: string; text: string; service?: string }[];
   /** Extra paragraphs under the problems: models, repair or replace, what to check (optional). */
   more?: string[];
   /** Meta description, 110–158 characters. */

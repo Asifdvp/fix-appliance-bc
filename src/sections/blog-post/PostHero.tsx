@@ -55,10 +55,12 @@ export default function PostHero({ post }: { post: BlogPost }) {
                   Blog
                 </Link>
               </li>
-              <li className="flex items-center gap-2">
-                <ChevronRightIcon className="size-3 text-white/60" />
-                <span aria-current="page" className="font-semibold text-white">
-                  {post.category}
+              {/* The post itself, as in the BreadcrumbList above (the category is the badge below). */}
+              <li className="flex min-w-0 items-center gap-2">
+                <ChevronRightIcon className="size-3 shrink-0 text-white/60" />
+                {/* line-clamp, not truncate: nowrap would widen the hero column to the whole title on phones. */}
+                <span aria-current="page" className="line-clamp-1 font-semibold text-white">
+                  {post.title}
                 </span>
               </li>
             </ol>

@@ -1,4 +1,4 @@
-import { DIAGNOSTIC_FEE, ROUTES } from "@/constants";
+import { ROUTES } from "@/constants";
 import type { ServiceGuideSection } from "@/types";
 
 /**
@@ -10,8 +10,10 @@ import type { ServiceGuideSection } from "@/types";
 /** A spread of main towns across the whole area (owner list, 2026-12-23); the full list is on /service-area. */
 const TOWNS =
   "Reisterstown, Owings Mills, Towson, Catonsville, Baltimore City, Westminster, Columbia, Bel Air and Annapolis";
-const FEE = `Our ${DIAGNOSTIC_FEE} service call covers the trip and the diagnosis, and it is credited toward the repair if you go ahead with it.`;
-/** Goes under the block that states the fee, so each service page links to the full pricing explanation (2026-12-24). */
+/**
+ * Goes under the first block, so each service page links to the full pricing explanation (2026-12-24). The fee itself
+ * is stated once, in the page lead (`SERVICE_SEO.lead`); the same fee sentence used to repeat here on all nine pages.
+ */
 const COST_LINK = { href: ROUTES.cost, label: "How we price a repair" };
 
 export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
@@ -20,7 +22,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Refrigerator Repair Near You in Baltimore County",
       paragraphs: [
         `We repair refrigerators and freezers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
-        `Every visit starts with a diagnosis: we check temperatures, fans, coils, the defrost system and the controls. ${FEE}`,
+        `Every visit starts with a diagnosis: we check temperatures, fans, coils, the defrost system and the controls.`,
       ],
       link: COST_LINK,
     },
@@ -53,7 +55,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Washer Repair Near You",
       paragraphs: [
-        `We repair washing machines in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair washing machines in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -84,7 +86,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Dryer Repair Near You",
       paragraphs: [
-        `We repair electric and gas dryers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair electric and gas dryers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -115,7 +117,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Dishwasher Repair Near You",
       paragraphs: [
-        `We repair dishwashers in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair dishwashers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -155,7 +157,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Stove Repair Near You",
       paragraphs: [
-        `We repair stoves and ranges in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair stoves and ranges in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -195,7 +197,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Oven Repair Near You",
       paragraphs: [
         `We repair wall ovens, double ovens and range ovens in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
-        `Ovens fail in a small number of ways: no heat, the wrong temperature, an error code or a door that will not unlock. ${FEE}`,
+        `Ovens fail in a small number of ways: no heat, the wrong temperature, an error code or a door that will not unlock.`,
       ],
       link: COST_LINK,
     },
@@ -233,7 +235,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Cooktop and Stove Top Repair Near You",
       paragraphs: [
-        `We repair gas, electric glass and induction cooktops in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair gas, electric glass and induction cooktops in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -278,7 +280,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
     {
       heading: "Garbage Disposal Repair Near You",
       paragraphs: [
-        `We repair and replace garbage disposals of every brand in homes across ${TOWNS}, with same-day appointments when our schedule allows. ${FEE}`,
+        `We repair and replace garbage disposals of every brand in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
       ],
       link: COST_LINK,
     },
@@ -323,7 +325,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuideSection[]> = {
       heading: "Ice Maker Repair Near You",
       paragraphs: [
         `We repair refrigerator ice makers in homes across ${TOWNS}, with same-day appointments when our schedule allows.`,
-        `Ice maker repair starts with the water: supply, filter, inlet valve and fill tube, then the ice maker itself. ${FEE}`,
+        `Ice maker repair starts with the water: supply, filter, inlet valve and fill tube, then the ice maker itself.`,
       ],
       link: COST_LINK,
     },

@@ -1,4 +1,7 @@
-import { BOOK_HREF, CONTACT, HOURS } from "@/constants";
+import Link from "next/link";
+import { BOOK_HREF, CONTACT, HOURS, ROUTES } from "@/constants";
+import { SERVICES } from "@/content/services";
+import { ArrowRightIcon } from "@/shared/icons";
 import { CheckDisc, Section, SectionHeader } from "@/shared/ui";
 import type { BrandProfile } from "@/types";
 
@@ -32,15 +35,27 @@ export default function BrandProblems({ brand }: { brand: BrandProfile }) {
           description={brand.about}
         />
         <ul className="grid gap-3 sm:grid-cols-2 lg:gap-5">
-          {brand.issues.map(({ title, text }) => (
-            <li
-              key={title}
-              className="flex flex-col gap-2 rounded-callout bg-surface p-5 shadow-ring lg:rounded-panel lg:p-6"
-            >
-              <h3 className="text-base leading-5.5 font-extrabold text-ink lg:text-lg lg:leading-6">{title}</h3>
-              <p className="text-sm leading-5.5 text-ink-500">{text}</p>
-            </li>
-          ))}
+          {brand.issues.map(({ title, text, service }) => {
+            const linked = service ? SERVICES.find((s) => s.slug === service) : undefined;
+            return (
+              <li
+                key={title}
+                className="flex flex-col gap-2 rounded-callout bg-surface p-5 shadow-ring lg:rounded-panel lg:p-6"
+              >
+                <h3 className="text-base leading-5.5 font-extrabold text-ink lg:text-lg lg:leading-6">{title}</h3>
+                <p className="text-sm leading-5.5 text-ink-500">{text}</p>
+                {linked && (
+                  <Link
+                    href={ROUTES.service(linked.slug)}
+                    className="mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-1 text-sm font-bold text-brand-hover hover:text-brand lg:min-h-9"
+                  >
+                    {linked.repairLabel}
+                    <ArrowRightIcon className="size-3.75" />
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
         {brand.more?.map((text) => (
           <p key={text.slice(0, 40)} className="text-base leading-6.75 text-pretty text-ink-700">

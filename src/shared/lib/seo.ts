@@ -164,8 +164,14 @@ export function articleJsonLd({
     image: absoluteUrl(image),
     datePublished: isoDate(date),
     mainEntityOfPage: absoluteUrl(path),
-    author: { "@id": BUSINESS_ID },
-    publisher: { "@id": BUSINESS_ID },
+    // Named in full, not only by @id: Google reads author.name and publisher.logo from the Article itself.
+    author: { "@type": "Organization", "@id": BUSINESS_ID, name: SITE_NAME, url: absoluteUrl("/") },
+    publisher: {
+      "@type": "Organization",
+      "@id": BUSINESS_ID,
+      name: SITE_NAME,
+      logo: { "@type": "ImageObject", url: absoluteUrl("/images/brand/logo.png") },
+    },
   };
 }
 

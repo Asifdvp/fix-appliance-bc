@@ -495,7 +495,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "A blocked vent or lint inside the cabinet",
       paragraphs: [
-        "When air cannot move, the dryer overheats, a safety fuse blows and the heat stops. Lint that gets past the screen also builds up inside the cabinet, around the blower and under the drum. On two dryers in Severna Park, one of them an LG gas model, we vacuumed heavy lint out of the cabinet; on the gas dryer it had collected around the burner.",
+        "When air cannot move, the dryer overheats, a safety cutoff trips and the heat stops. Lint that gets past the screen also builds up inside the cabinet, around the blower and under the drum. On two dryers in Severna Park, one of them an LG gas model, we vacuumed heavy lint out of the cabinet; on the gas dryer it had collected around the burner.",
         "Lint near a heater or burner is a fire risk, not just a drying problem. If drying times have been creeping up, have the inside of the dryer cleaned before something fails.",
       ],
       tip: "Clean the lint screen after every load and have the vent duct cleaned at least once a year.",
@@ -510,7 +510,7 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Thermal fuses and safety cutoffs",
       paragraphs: [
-        "These parts cut the power to the heater when it gets too hot. A blown fuse usually means something else, often a blocked vent, made the dryer overheat. Replacing the fuse without fixing the cause means it will blow again.",
+        "A thermal cutoff and a high-limit thermostat cut the power to the heater when it gets too hot, so a blown cutoff leaves the drum turning with no heat. The thermal fuse works differently from brand to brand: on Samsung dryers it is in the heater circuit, but on Whirlpool-built electric dryers it cuts the motor, so a blown fuse stops the dryer from starting at all. Either way, a blown safety part usually means something else, often a blocked vent, made the dryer overheat, and replacing it without fixing the cause means it will blow again.",
         "Never bypass one. On a Whirlpool in Reisterstown, someone had wired around the thermal cutoff in an earlier repair. When the thermostat later failed, nothing stopped the heater, and the element overheated until it burned out. We replaced the bad parts and restored the cutoff.",
       ],
     },
@@ -523,13 +523,13 @@ const CUSTOM_BODIES: Record<string, BlogSection[]> = {
     {
       heading: "Samsung dryer not heating",
       paragraphs: [
-        "A Samsung dryer that stops heating often shows an HE or hE code, which means the heater did not reach temperature in time. The usual causes are the same as on other brands: a blown thermal fuse, a failed heating element or a restricted vent. Many newer Samsung dryers also have a vent sensor that shows a warning when the duct is restricted; if that warning is on, have the vent cleaned before any part is replaced.",
+        "A Samsung dryer that stops heating often shows an HE or hE code, which means the heater did not reach temperature in time. On Samsung electric dryers the thermal fuse is in the heater circuit, so a blown thermal fuse, a failed heating element or a restricted vent are the usual causes. Many newer Samsung dryers also have a vent sensor that shows a warning when the duct is restricted; if that warning is on, have the vent cleaned before any part is replaced.",
       ],
     },
     {
       heading: "Maytag dryer not heating",
       paragraphs: [
-        "A Maytag electric dryer that tumbles without heat usually has a blown thermal fuse, a failed heating element or a failed thermostat. Maytag has been part of Whirlpool since 2006, and most Maytag dryers share Whirlpool's designs and parts, so the Whirlpool jobs above apply. On many of these models the thermal fuse sits on the blower housing at the back, behind the rear panel, and with the dryer unplugged it can be checked for continuity with a meter.",
+        "A Maytag electric dryer that tumbles without heat usually has a failed heating element, a blown thermal cutoff or a failed cycling thermostat. Maytag has been part of Whirlpool since 2006, and most Maytag dryers share Whirlpool's designs and parts, so the Whirlpool jobs above apply. On these models the thermal fuse sits on the blower housing at the back and cuts the motor, so a blown fuse shows up as a dryer that will not start rather than one with no heat. With the dryer unplugged, each of these parts can be checked for continuity with a meter.",
       ],
     },
     {

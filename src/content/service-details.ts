@@ -1,5 +1,6 @@
-import { DIAGNOSTIC_FEE } from "@/constants";
+import { DIAGNOSTIC_FEE, SITE_NAME } from "@/constants";
 import type { ServiceDetail } from "@/types";
+import { JOB_LOG } from "./jobs";
 
 // Content from the Service Detail design export. Guide cards come from written blog posts (`getWrittenPosts`).
 
@@ -47,7 +48,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     ],
     types: ["Electric", "Natural gas", "Front-load", "Stackable", "Ventless"],
     problems: [
-      { title: "No heat", description: "Failed heating element, igniter or thermal fuse." },
+      { title: "No heat", description: "Failed heating element, igniter, thermal cutoff or thermostat." },
       { title: "Takes too long to dry", description: "Restricted venting or a weak heat source." },
       { title: "Squeaking or thumping", description: "Worn drum rollers, idler pulley or belt." },
       { title: "Won't start", description: "Door switch, start switch or fuse failure." },
@@ -164,60 +165,78 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
  * Titles lead with the main keyword and stay short because the layout template appends " | Fix Appliance".
  * Descriptions open with the homeowner's problem and name one concrete offer (the service call fee policy).
  */
+const jobsFor = (appliance: string) => JOB_LOG.filter((job) => job.appliance === appliance);
+const washerJobs = jobsFor("washer");
+const washerDrainJobs = washerJobs.filter((job) => job.slug.includes("drain"));
+
 /**
  * Title, description and schema type per service page. The title and H1 lead with the plan's primary keyword
  * (SEO plan, "Açar söz strategiyası", 2026-12-23); `heading` replaces the default H1 "{name} Repair in Baltimore
  * County" where that keyword needs other words.
+ *
+ * `lead` is the paragraph under the H1 (pre-deploy audit, 2026-12-27): who repairs it, where, one real job and the fee,
+ * so search snippets and AI answers that quote the first lines of the page get the whole answer. Each lead is written
+ * for its own page, with its own facts: one shared template would repeat the same block at the top of nine pages.
+ * Counts come from `JOB_LOG`, so they stay true as jobs are added; towns and jobs named here are in `jobs.ts`.
  */
 export const SERVICE_SEO: Record<
   string,
-  { title: string; heading?: string; description: string; serviceType: string }
+  { title: string; heading?: string; lead: string; description: string; serviceType: string }
 > = {
   refrigerator: {
     title: "Refrigerator Repair in Baltimore County, MD",
+    lead: `${SITE_NAME} repairs refrigerators and freezers from its base in Reisterstown, including built-in Sub-Zero and Viking units that need EPA 608 sealed-system work. Refrigerators make up ${jobsFor("refrigerator").length} of its ${JOB_LOG.length} published repairs. The ${DIAGNOSTIC_FEE} diagnostic is credited toward the repair you approve.`,
     description: `Fridge not cooling, leaking or icing up? Refrigerator and freezer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Refrigerator repair",
   },
   washer: {
     title: "Washer & Washing Machine Repair in Baltimore County",
+    lead: `Drain problems are the most common washer call: ${washerDrainJobs.length} of the ${washerJobs.length} washer repairs ${SITE_NAME} has published, in Parkville, Owings Mills and Cockeysville, were failed pumps or clogged filters. Front-load or top-load, the ${DIAGNOSTIC_FEE} service call is credited toward the repair once you approve it.`,
     description: `Washer won't drain, spin or stop leaking? Front-load and top-load washer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
     serviceType: "Washing machine repair",
   },
   dryer: {
     title: "Gas & Electric Dryer Repair in Baltimore County",
+    lead: `No heat and lint packed inside the cabinet are the two dryer problems ${SITE_NAME} finds most often, on gas and electric models alike, from Towson and Reisterstown to Severna Park. The ${DIAGNOSTIC_FEE} visit is credited toward the repair when you approve it.`,
     description: `Dryer running but not heating, or clothes still damp? Gas and electric dryer repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Dryer repair",
   },
   dishwasher: {
     title: "Dishwasher Repair in Baltimore County, MD",
+    lead: `${SITE_NAME}, based in Reisterstown, repairs built-in and panel-ready dishwashers that won’t drain, wash or dry, like a Whirlpool in Owings Mills whose control board had stopped powering the heater. Every visit starts with a ${DIAGNOSTIC_FEE} diagnosis, credited toward the repair if you approve it.`,
     description: `Dishwasher not draining, cleaning or drying? Dishwasher repair for all major brands across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Dishwasher repair",
   },
   range: {
     title: "Gas Stove Repair in Baltimore County, MD",
     heading: "Gas & Electric Stove Repair in Baltimore County",
+    lead: `${SITE_NAME}, a Reisterstown business, repairs gas, electric and induction stoves in your kitchen: recently a cracked Samsung glass top in Parkville and a failed GE surface element in White Marsh. The ${DIAGNOSTIC_FEE} call fee is credited toward the repair you approve.`,
     description: `Gas burner won't light or electric element out? Gas and electric stove repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Stove repair",
   },
   oven: {
     title: "Oven Repair in Baltimore County, MD",
+    lead: `For wall, double and range ovens, ${SITE_NAME} tracks down the failed element, igniter or sensor and quotes the repair before any work; a Maytag in Pikesville needed a bake element hidden under its oven floor. Diagnosis is ${DIAGNOSTIC_FEE}, credited toward the repair you approve.`,
     description: `Oven not heating evenly or showing an error code? Wall oven and range oven repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
     serviceType: "Oven repair",
   },
   cooktop: {
     title: "Gas Cooktop Repair in Baltimore County, MD",
     heading: "Gas, Electric & Induction Cooktop Repair in Baltimore County",
+    lead: `${SITE_NAME} repairs gas, radiant glass and induction cooktops from its base in Reisterstown, from a burner that clicks without lighting to an element that stays cold. A cracked glass top needs replacing rather than patching, and the ${DIAGNOSTIC_FEE} service call is credited toward an approved repair.`,
     description: `Gas burner clicking or glass top not heating? Gas, electric and induction cooktop repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward repair.`,
     serviceType: "Cooktop repair",
   },
   disposal: {
     title: "Garbage Disposal Repair in Baltimore County",
+    lead: `Reisterstown-based ${SITE_NAME} clears jammed, humming and leaking garbage disposals, and replaces units that are past saving, like one in Cockeysville where corrosion had stopped the grinding plate from turning. If you go ahead with the work, the ${DIAGNOSTIC_FEE} service call is credited toward it.`,
     description: `Garbage disposal humming, jammed or leaking? Disposal repair and replacement across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Garbage disposal repair",
   },
   icemaker: {
     title: "Refrigerator Ice Maker Repair in Baltimore County",
     heading: "Refrigerator Ice Maker Repair in Baltimore County",
+    lead: `${SITE_NAME} repairs ice makers built into refrigerators, not freestanding machines: a Samsung door unit in Reisterstown had iced up, and a Maytag in Westminster needed a new water inlet valve. The ${DIAGNOSTIC_FEE} diagnosis counts toward the repair if you go ahead.`,
     description: `Refrigerator ice maker not making ice or freezing up? Built-in ice maker repair across Baltimore County. ${DIAGNOSTIC_FEE} service call, credited toward your repair.`,
     serviceType: "Ice maker repair",
   },

@@ -42,6 +42,15 @@
 - [x] Brend səhifələri (spec 021): hamısı unikal mətn; Wolf → Sub-Zero & Wolf; Kenmore əlavə, Miele silindi
 - [ ] GA4 ID və key event-lər (telefon, WhatsApp, forma)
 - [ ] **Canlı Google reytinqi (2026-12-24):** kod hazırdır (`src/shared/lib/google-rating.ts`, SerpApi `google_maps`, `data_cid`). Hosting-də `SERPAPI_API_KEY` mühit dəyişəni verilməlidir (kodda və çatda yox). Səhifələr gündə ən çox bir dəfə yenilənir (`revalidate = 86400`, ayda ~30 sorğu, pulsuz plan 250). Açar yoxdursa və ya sorğu alınmırsa sayt `RATING`-dəki yoxlanmış rəqəmi göstərir və server logunda `[google-rating]` xəbərdarlığı çıxır. Real açarla yoxlandı (2026-12-24): `data_cid` işləyir, cavab 5.0 / 193. Ofis şəbəkəsində Node SerpApi-yə qoşula bilmir (HTTPS "Offices_Decryption_CERT" ilə yoxlanır), ona görə lokal dev ehtiyat rəqəmi göstərə bilər; hosting-də bu problem yoxdur
+- [x] **Deploy öncəsi audit (2026-12-27):**
+  - Təhlükəsizlik header-ləri (`next.config.ts`): CSP, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy; `X-Powered-By` söndürüldü. 83 səhifədə CSP heç nəyi bloklamır. HSTS nginx-də olacaq.
+  - Brend səhifələri: title-dakı cihazın kartı (LG quruducu, Whirlpool soyuducu və s.) birinci gəlir, xidmət səhifəsinə link verir. Xidmət səhifələrində "Brands we repair" altında "Plus every other major brand, except Miele".
+  - Xidmət səhifələri, /services və /about başlıq altında hər səhifəyə ayrıca yazılmış giriş cümləsi ilə açılır (kim, harada, real iş, $79). Təkrarlanan $79 cümləsi xidmət bələdçilərindən silindi.
+  - Bloq: görünən breadcrumb JSON-LD ilə eynidir (Home > Blog > yazının adı); Article schema-da author və publisher ad və loqo ilə.
+  - Öz işi olmayan brendlər (Bosch, KitchenAid, Frigidaire, Kenmore, Amana, Thermador, InSinkErator): başqa brendlərin 4 iş kartı çıxarıldı; Amana, Thermador, Bosch və InSinkErator-a brendə aid mətn əlavə olundu (model nömrəsi, E15, Star burner, Badger/Evolution).
+  - Fakt düzəlişləri: dryer thermal fuse (Whirlpool tipli elektrik dryer-lərdə fuse mühərriki kəsir, dryer işə düşmür; istilik olmaması = element, thermal cutoff, thermostat), Samsung izahı (buz fresh food evaporator-undadır), `legal.ts` "our team" → "us", job-13 və job-26 yalnız fotoda görünənə endirildi.
+  - Hamısı `specs/027-keyword-titles` "Follow-up" bölməsində.
+- [ ] Sahibdən təsdiq (istəyə bağlı): job-13 (Whirlpool dryer, "isitmirdi") və job-26 (Severna Park, kabinetdə lint) — mətn fotolara əsaslanır
 - [x] Müştərinin rəyi (2026-12-23), zəmanət və şərtlər (spec 025): 180 gün / 1 il, hissə və iş əhatə olunur, əlaqəsiz sonrakı nasazlıqlar, tıxanmadan sonra təkrar tıxanma və sui-istifadə əhatə olunmur, müraciətə 3 iş günü ərzində baxılır, müddət invoysda yazılır, müştərinin gətirdiyi hissə taxılmır, $79 təsdiqdə çıxılır, imtinada yalnız $79 ödənilir — `WARRANTY`, `PARTS`, `FEE_TERMS` (constants) → Terms, About, Home FAQ
 
 Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələlik `#`, stub və ya default dəyərlə qalıb.
@@ -140,7 +149,7 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 - [x] $79: təsdiqlənən təmirdə tam çıxılır, əlavə ödəniş deyil — "Free diagnostics with repair"
 - [x] Sealed-system təmiri soyuducu səhifəsində, kartda və FAQ-da açıq yazıldı
 - [ ] Blog kateqoriya filtri (cihaz növünə görə) — müştəri təklifi, istəyə bağlı
-- [x] Fotolar booking formunda yüklənir (5-ə qədər, brauzerdə kiçildilir) və sorğu ilə Telegram-a gedir (spec 026)
+- [x] Fotolar booking formunda yüklənir (3-ə qədər, hər biri ≤ 3 MB, brauzerdə kiçildilir) və sorğu ilə Telegram-a gedir (spec 026; 2026-12-27: 5 → 3 foto, server gələn baytları sayır, booking ≤ 10 MB, feedback ≤ 64 KB)
 ### Növbəti (dizayn / material / qərar)
 - [ ] Xidmət kartlarında şəkil böyüdülməsi (yuxarıdakı Home dizayn yeniləməsinə bax)
 - [x] Xidmət kartlarında nişan yerinin götürülməsi (2026-11-05)

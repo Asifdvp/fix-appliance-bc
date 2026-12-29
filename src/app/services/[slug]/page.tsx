@@ -76,6 +76,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<Pa
         reviewsHref={REVIEWS_HREF}
         size="sm"
         title={seo?.heading ?? `${detail.name} Repair in Baltimore County`}
+        lead={seo?.lead}
         trust={TRUST}
         image={photo.url}
         imageAlt={photo.alt}

@@ -1,5 +1,5 @@
 import { FEEDBACK_TOPICS, RATING_LABELS } from "@/content/contact";
-import { deliver, fail, isBot, isRateLimited, isTooLarge, ok, textField } from "@/shared/lib/formEndpoint";
+import { deliver, fail, isBot, isRateLimited, ok, readForm, textField } from "@/shared/lib/formEndpoint";
 import { telegramMessage } from "@/shared/lib/telegram";
 
 /** Text fields only, so anything near this size is not a real feedback form. */
@@ -8,9 +8,9 @@ const MAX_BODY_BYTES = 64 * 1024;
 /** Customer feedback from the Contact page, sent to Telegram (spec 026). */
 export async function POST(request: Request) {
   if (isRateLimited(request)) return fail("Too many requests.", 429);
-  if (isTooLarge(request, MAX_BODY_BYTES)) return fail("The request is too large.", 413);
 
-  const data = await request.formData().catch(() => null);
+  const data = await readForm(request, MAX_BODY_BYTES);
+  if (data === "too-large") return fail("The request is too large.", 413);
   if (!data) return fail("Expected form data.", 400);
   if (isBot(data)) return ok();
 
