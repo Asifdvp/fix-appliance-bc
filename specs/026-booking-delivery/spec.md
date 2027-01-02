@@ -27,4 +27,4 @@ booking form (review, 2026-12-23).
 
 ## Out of scope
 
-Email delivery, a CRM, and storing requests on the server.
+Email delivery (added later, spec 034), a CRM, and storing requests on the server.

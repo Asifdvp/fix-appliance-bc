@@ -265,3 +265,14 @@ export type GoogleRating = { value: string; count: string; source: string };
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 
 export type LegalDocument = { title: string; updated: string; intro: string; sections: LegalSection[] };
+
+/** A submitted form as the owner receives it, before a channel (Telegram, email) gives it its format. */
+export type FormNotice = {
+  title: string;
+  /** Email subject. It names the customer so Gmail does not fold separate requests into one conversation. */
+  subject: string;
+  /** What the customer typed as their email; used for Reply only when it is an address. */
+  replyTo: string;
+  /** Empty values are left out. */
+  rows: ReadonlyArray<readonly [label: string, value: string]>;
+};

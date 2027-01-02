@@ -9,14 +9,14 @@ const asClauses = (items: readonly string[]) => items.map((item, i) => `${item}$
 
 export const PRIVACY_POLICY: LegalDocument = {
   title: "Privacy Policy",
-  updated: "December 23, 2026",
+  updated: "January 2, 2027",
   intro: `This policy explains what information ${SITE_NAME} collects when you visit our website, book a repair or contact us, how we use it, and the choices you have.`,
   sections: [
     {
       heading: "Information we collect",
       paragraphs: ["We only collect information that helps us schedule, carry out and follow up on your repair."],
       list: [
-        "Booking requests: appliance type, name, phone number, optional email, ZIP code, brand, preferred time, a description of the problem and any photos you attach.",
+        "Booking requests: appliance type, name, phone number, optional email, ZIP code, optional street address, brand, preferred time, a description of the problem and any photos you attach.",
         "Feedback messages: topic, rating, name, phone or email, date of service, invoice number and your message.",
         "Calls and WhatsApp messages you send us, including any photos of the appliance or model sticker.",
         "Basic technical data your browser sends automatically, such as device type, pages visited and approximate location derived from your IP address.",
@@ -36,7 +36,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       heading: "How we share information",
       paragraphs: [
         "We do not sell your personal information. We share it only with service providers who help us run the business (for example scheduling, messaging, hosting and payment tools), with parts suppliers or manufacturers when needed for a repair or warranty claim, and when the law requires it.",
-        "Booking requests and feedback sent through this website, including attached photos, reach us through the Telegram messaging service.",
+        "Booking requests and feedback sent through this website, including attached photos, reach us through the Telegram messaging service and by email.",
       ],
     },
     {

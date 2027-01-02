@@ -129,8 +129,11 @@ export const ROUTES = {
 
 export const BOOK_HREF = "#book";
 
-/** The site's form endpoints (spec 026). Both deliver to the owner's Telegram chat. */
+/** The site's form endpoints (spec 026). Both deliver to the owner's Telegram chat and email. */
 export const FORM_ENDPOINTS = { booking: "/api/book", feedback: "/api/feedback" } as const;
+
+/** Sender of the form emails (spec 034). The domain is verified in Resend; nobody reads replies to this address. */
+export const EMAIL_FROM = "Fix Appliance Website <requests@fixappliancebc.com>";
 
 /** A field people never see; a form that arrives with it filled was sent by a bot (spec 026). */
 export const HONEYPOT_FIELD = "leave_empty";

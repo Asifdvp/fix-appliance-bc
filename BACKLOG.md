@@ -227,5 +227,6 @@ Bütün səhifələr hazırdır (`specs/001`–`018`). Aşağıdakılar hələli
 ## Deploy
 - [x] `deploy.yml`: server yolu `/var/www/fix-appliance`, pm2 adı `fix-appliance`
 - [ ] Server və GitHub secrets yeni layihə üçün qurulmalıdır
+- [ ] **Resend (spec 034):** `fixappliancebc.com` Resend-də təsdiqlənməlidir (DNS Cloudflare-də), GitHub secrets: `RESEND_API_KEY`, `NOTIFY_EMAIL`. Onlarsız sorğular yalnız Telegram-a gedir
 - [ ] GitHub secrets: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SERPAPI_API_KEY` (`deploy.yml`: SerpApi açarı həm build-ə, həm serverin `.env.local`-ına gedir). Google Maps secrets artıq lazım deyil (2026-12-24)
 - [x] Next.js 16.4.6-ya yeniləndi, `npm audit` 0 (2026-12-12)

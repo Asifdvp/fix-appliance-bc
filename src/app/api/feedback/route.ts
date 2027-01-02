@@ -1,11 +1,10 @@
 import { FEEDBACK_TOPICS, RATING_LABELS } from "@/content/contact";
 import { deliver, fail, isBot, isRateLimited, ok, readForm, textField } from "@/shared/lib/formEndpoint";
-import { telegramMessage } from "@/shared/lib/telegram";
 
 /** Text fields only, so anything near this size is not a real feedback form. */
 const MAX_BODY_BYTES = 64 * 1024;
 
-/** Customer feedback from the Contact page, sent to Telegram (spec 026). */
+/** Customer feedback from the Contact page, sent to Telegram and email (spec 026). */
 export async function POST(request: Request) {
   if (isRateLimited(request)) return fail("Too many requests.", 429);
 
@@ -21,8 +20,11 @@ export async function POST(request: Request) {
   if (!topic || !name || !contact || !message) return fail("Topic, name, contact and message are required.", 400);
 
   const rating = Number(textField(data, "rating", 1));
-  return deliver(
-    telegramMessage(`Customer feedback: ${topic.label}`, [
+  return deliver({
+    title: `Customer feedback: ${topic.label}`,
+    subject: `Customer feedback: ${topic.label}, ${name}`,
+    replyTo: contact,
+    rows: [
       ["Rating", rating >= 1 && rating <= 5 ? `${"★".repeat(rating)} ${RATING_LABELS[rating]}` : ""],
       ["Name", name],
       ["Phone or email", contact],
@@ -30,6 +32,6 @@ export async function POST(request: Request) {
       ["Invoice", textField(data, "invoice", 40)],
       ["Call back", data.get("callback") === "on" ? "Yes, please" : "No"],
       ["Message", message],
-    ]),
-  );
+    ],
+  });
 }

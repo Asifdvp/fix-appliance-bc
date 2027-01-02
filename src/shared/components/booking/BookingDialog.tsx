@@ -277,6 +277,19 @@ export function BookingDialog({ open, rating, prefill, onClose }: BookingDialogP
                       className={FIELD}
                     />
                   </label>
+                  <label className={cn(LABEL, "sm:col-span-2")}>
+                    <span className={LABEL_TEXT}>
+                      Street address<span className="font-medium text-ink-500"> (optional)</span>
+                    </span>
+                    <input
+                      name="address"
+                      type="text"
+                      autoComplete="street-address"
+                      maxLength={200}
+                      placeholder="123 Main St, Apt 2, Towson"
+                      className={FIELD}
+                    />
+                  </label>
                   <label className={LABEL}>
                     <span className={LABEL_TEXT}>
                       Brand<span className="font-medium text-ink-500"> (optional)</span>

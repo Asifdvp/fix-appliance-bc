@@ -3,6 +3,8 @@
  * environment (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID) and never reaches the browser.
  */
 
+import type { FormNotice } from "@/types";
+
 const API = "https://api.telegram.org";
 const TIMEOUT_MS = 15_000;
 
@@ -18,7 +20,7 @@ export const isTelegramConfigured = () => credentials() !== null;
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** A bold title, then one "Label: value" line per filled row. Values are escaped; labels are our own text. */
-export function telegramMessage(title: string, rows: ReadonlyArray<readonly [label: string, value: string]>) {
+export function telegramMessage({ title, rows }: FormNotice) {
   const lines = rows.filter(([, value]) => value).map(([label, value]) => `<b>${label}:</b> ${escapeHtml(value)}`);
   return [`<b>${title}</b>`, ...lines].join("\n");
 }

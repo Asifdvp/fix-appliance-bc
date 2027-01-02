@@ -39,12 +39,14 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          envs: TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID,SERPAPI_API_KEY
+          envs: TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID,SERPAPI_API_KEY,RESEND_API_KEY,NOTIFY_EMAIL
           script: |
             mkdir -p ${{ env.DEPLOY_PATH }}
             find ${{ env.DEPLOY_PATH }} -mindepth 1 -delete
@@ -55,7 +57,10 @@ jobs:
             TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN
             TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID
             SERPAPI_API_KEY=$SERPAPI_API_KEY
+            RESEND_API_KEY=$RESEND_API_KEY
+            NOTIFY_EMAIL=$NOTIFY_EMAIL
             EOF
+            chmod 600 .env.local
             if pm2 describe fix-appliance > /dev/null 2>&1; then
               pm2 restart fix-appliance
             else

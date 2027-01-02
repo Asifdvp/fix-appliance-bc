@@ -1,14 +1,13 @@
 import { BOOKING_PHOTOS } from "@/constants";
 import { BOOKING_APPLIANCES, BOOKING_TIMES } from "@/content/booking";
 import { deliver, fail, isBot, isRateLimited, ok, readForm, textField } from "@/shared/lib/formEndpoint";
-import { telegramMessage } from "@/shared/lib/telegram";
 
 /** The largest request worth reading: every photo at its size limit (3 × 3 MB), plus room for the text fields. */
 const MAX_BODY_BYTES = BOOKING_PHOTOS.max * BOOKING_PHOTOS.maxBytes + 1024 * 1024;
 
 const PHOTO_TYPES: readonly string[] = BOOKING_PHOTOS.types;
 
-/** Booking requests from the booking dialog: the form fields plus up to 3 photos, sent to Telegram (spec 026). */
+/** Booking requests from the booking dialog: the fields and up to 3 photos, sent to Telegram and email (spec 026). */
 export async function POST(request: Request) {
   if (isRateLimited(request)) return fail("Too many requests.", 429);
 
@@ -25,23 +24,30 @@ export async function POST(request: Request) {
     return fail("Appliance, name, phone and ZIP code are required.", 400);
   }
 
+  const email = textField(data, "email", 120);
   const time = textField(data, "time", 60);
   const page = textField(data, "page", 200);
   const { photos, rejected } = acceptedPhotos(data.getAll("photos"));
 
   return deliver(
-    telegramMessage("New booking request", [
-      ["Appliance", appliance],
-      ["Name", name],
-      ["Phone", phone],
-      ["Email", textField(data, "email", 120)],
-      ["ZIP", zip],
-      ["Brand", textField(data, "brand", 60)],
-      ["Preferred time", BOOKING_TIMES.includes(time) ? time : ""],
-      ["Problem", textField(data, "issue", 1000)],
-      ["Photos", photoSummary(photos.length, rejected)],
-      ["Sent from", page.startsWith("/") ? page : ""],
-    ]),
+    {
+      title: "New booking request",
+      subject: `New booking: ${appliance}, ${zip}, ${name}`,
+      replyTo: email,
+      rows: [
+        ["Appliance", appliance],
+        ["Name", name],
+        ["Phone", phone],
+        ["Email", email],
+        ["ZIP", zip],
+        ["Address", textField(data, "address", 200)],
+        ["Brand", textField(data, "brand", 60)],
+        ["Preferred time", BOOKING_TIMES.includes(time) ? time : ""],
+        ["Problem", textField(data, "issue", 1000)],
+        ["Photos", photoSummary(photos.length, rejected)],
+        ["Sent from", page.startsWith("/") ? page : ""],
+      ],
+    },
     photos,
   );
 }

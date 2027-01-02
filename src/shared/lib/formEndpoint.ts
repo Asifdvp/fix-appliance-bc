@@ -1,11 +1,13 @@
 import { HONEYPOT_FIELD } from "@/constants";
-import type { SubmitResult } from "@/types";
-import { isTelegramConfigured, sendMessage, sendPhotos } from "./telegram";
+import type { FormNotice, SubmitResult } from "@/types";
+import { after } from "next/server";
+import { isEmailConfigured, plainText, sendEmail } from "./email";
+import { isTelegramConfigured, sendMessage, sendPhotos, telegramMessage } from "./telegram";
 
 /**
  * What the form endpoints (/api/book, /api/feedback) share (spec 026): reading fields, spam and rate checks, and
- * delivery to Telegram. A request is never lost silently: without a bot it fails in production and is logged in
- * development, so the forms can still be tried locally.
+ * delivery to Telegram and email. A request is never lost silently: with no channel it fails in production and is
+ * logged in development, so the forms can still be tried locally.
  */
 
 export const ok = () => Response.json({ ok: true } satisfies SubmitResult);
@@ -83,30 +85,42 @@ export async function readForm(request: Request, maxBytes: number): Promise<Form
   }
 }
 
-/** Sends the message, then the photos as a reply to it. Photos that fail do not undo the request. */
-export async function deliver(html: string, photos: readonly File[] = []): Promise<Response> {
-  if (!isTelegramConfigured()) {
+/**
+ * Sends the request to every configured channel at once: Telegram and email (specs 026, 034). The visitor gets "sent"
+ * as soon as one of them has it, and an error only when none does. The slower channel and the Telegram photos finish
+ * after the response, so they do not keep the visitor waiting; their failures are logged.
+ */
+export async function deliver(notice: FormNotice, photos: readonly File[] = []): Promise<Response> {
+  const telegram = isTelegramConfigured() ? sendMessage(telegramMessage(notice)) : null;
+  const email = isEmailConfigured() ? sendEmail(notice, photos) : null;
+  const attempts = [telegram, email].filter((attempt) => attempt !== null);
+
+  if (attempts.length === 0) {
     if (process.env.NODE_ENV === "production") {
-      console.error("[forms] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set: a form request could not be sent.");
+      console.error("[forms] Neither Telegram nor email is configured: a form request could not be sent.");
       return fail("Online requests are unavailable right now.", 503);
     }
-    console.info(`[forms] Telegram is not configured; this request was not sent:\n${html}\n(${photos.length} photos)`);
+    console.info(`[forms] No delivery channel is configured; this request was not sent:\n${plainText(notice)}`);
     return ok();
   }
 
-  let messageId: number;
-  try {
-    messageId = await sendMessage(html);
-  } catch (error) {
-    console.error("[forms] The request could not be sent to Telegram.", error);
-    return fail("The request could not be sent.", 502);
-  }
+  after(async () => {
+    await Promise.all([
+      telegram?.then(
+        // The message already says how many photos were attached, so the owner knows to ask for them.
+        (messageId) => sendPhotos(photos, messageId).catch(logFailure("The photos could not be sent to Telegram.")),
+        logFailure("The request could not be sent to Telegram."),
+      ),
+      email?.catch(logFailure("The request could not be sent by email.")),
+    ]);
+  });
 
   try {
-    await sendPhotos(photos, messageId);
-  } catch (error) {
-    // The message already says how many photos were attached, so the owner knows to ask for them.
-    console.error("[forms] The photos could not be sent to Telegram.", error);
+    await Promise.any(attempts);
+    return ok();
+  } catch {
+    return fail("The request could not be sent.", 502);
   }
-  return ok();
 }
+
+const logFailure = (text: string) => (error: unknown) => console.error(`[forms] ${text}`, error);
